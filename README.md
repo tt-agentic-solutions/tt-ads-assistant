@@ -1,0 +1,59 @@
+# TT Ads Assistant
+
+A Claude plugin that helps advertisers launch and diagnose TikTok ads by chatting. It bundles one connector (the TikTok Ads MCP server) and one skill that orchestrates it, so you describe a goal in one sentence instead of picking from hundreds of tools.
+
+## What it does
+
+**Launch.** The skill walks through nine short stages: understand your business and goal, show a "your situation" card you can correct, read your ad account to list what you have and what is missing, recommend one ad product with alternatives and an upgrade path, present a plan sheet, find creatives, build the campaign as a paused draft, read it back, and turn it on only after you say so. It covers seven advertiser types: TikTok Shop sellers, DTC web stores, non-ecommerce websites, app growth, content apps, lead generation, and brand reach.
+
+**Diagnose.** For ads that are already running (results dropped, no spend, want to scale, rejected), the skill reads reports, shows a diagnosis card with the most likely cause, proposes exactly one action, and applies it after you confirm.
+
+## What is inside
+
+| Component | Name | Purpose |
+| --- | --- | --- |
+| Skill | `tt-ads-launch-diagnose` | Conversation flow, seven advertiser cards, ten ad-product parameter sheets, guardrails |
+| Connector | `tiktok-ads` | Remote MCP server at `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-flat` |
+
+The skill instructions are written in Chinese. The skill replies in the language you write in.
+
+## Install
+
+Claude Code, one step:
+
+```
+claude plugin install tt-ads-assistant --marketplace tt-agentic-solutions/tt-ads-assistant
+```
+
+Inside a session:
+
+```
+/plugin install tt-ads-assistant --marketplace tt-agentic-solutions/tt-ads-assistant
+```
+
+Cowork: Customize, then Plugins, then Add marketplace, enter `tt-agentic-solutions/tt-ads-assistant`, and install TT Ads Assistant.
+
+After installing, open Connectors and sign in to the TikTok Ads connector once with the TikTok for Business account that owns your ad accounts.
+
+## Try it
+
+- "I just opened a TikTok Shop and want to run ads to sell. Where do I start?"
+- "I have a Shopify store with the Pixel installed. Build me a conversion campaign at 50 dollars a day."
+- "My ROAS dropped this week. What happened?"
+- "This ad group is not spending. Can you check it?"
+
+## Data and safety
+
+- The plugin connects to one destination only: the TikTok Ads MCP server at `business-api.tiktok.com`. It sends nothing to any other service.
+- Sign-in uses OAuth in your Claude client. The plugin contains no credentials and never asks for passwords or tokens.
+- Through the connector, Claude reads the ad account data needed for the task (account info, campaigns, ad groups, ads, pixels, catalogs, reports) and, when you ask, creates or updates campaigns, ad groups and ads in your account.
+- Everything the skill builds is created paused. Turning anything on, changing budgets or bids, and other spend-affecting changes each need your explicit confirmation. GMV Max campaigns have no paused state, so the skill tells you this and waits for your go-ahead before creating one.
+- The plugin has no hooks, scripts, or local programs, and stores no data of its own.
+
+## Privacy
+
+Data handled through the connector is processed by TikTok under the TikTok Privacy Policy: https://www.tiktok.com/legal/page/global/privacy-policy/en
+
+## License
+
+MIT. See `LICENSE`.

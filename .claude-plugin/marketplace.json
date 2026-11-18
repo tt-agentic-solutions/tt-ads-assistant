@@ -1,0 +1,14 @@
+{
+  "name": "tt-agentic-solutions",
+  "description": "Agentic solutions for TikTok advertising: Claude plugins that pair TikTok MCP connectors with orchestration skills.",
+  "owner": {
+    "name": "TT Agentic Solutions"
+  },
+  "plugins": [
+    {
+      "name": "tt-ads-assistant",
+      "source": "./",
+      "description": "Launch and diagnose TikTok ads by chatting: one TikTok Ads MCP connector plus one orchestration skill."
+    }
+  ]
+}
