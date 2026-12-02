@@ -1,47 +1,49 @@
-# GMV Max（TikTok Shop）
+# GMV Max (TikTok Shop)
 
-## 前置检查（顺序固定）
+## Pre-checks (fixed order)
 
-1. gmv_max_store_list_get：选 is_gmv_max_available=true 的店，记下 store_id、store_authorized_bc_id。看 exclusive_authorized_advertiser_info：为空 → 用户确认后 gmv_max_exclusive_authorization_create 授权给本账户（不花钱）；是本账户 → 直接用；是别的账户 → 不动，告诉用户去改授权或换账户，这张卡到此为止。
-2. Product 全店：gmv_max_store_shop_ad_usage_check_check 看 promote_all_products_allowed；不允许就改指定商品。
-3. 指定商品：store_product_get（ad_creation_eligible=GMV_MAX），只取 status=AVAILABLE 且 gmv_max_ads_status=UNOCCUPIED 的 item_group_id，最多 400。
-4. 身份：gmv_max_identity_get。Product 可不传（用商品图）；传就取 product_gmv_max_available=true 的，0 到 20 个。Live 必须恰好 1 个 live_gmv_max_available=true 的身份。
-5. gmv_max_bid_recommend_get 取 roas_bid 和 budget 推荐值。
+1. gmv_max_store_list_get: pick the store with is_gmv_max_available=true and note its store_id and store_authorized_bc_id. Check exclusive_authorized_advertiser_info: empty → after the user confirms, run gmv_max_exclusive_authorization_create to authorize this account (costs nothing); this account → use it directly; a different account → do not touch it, tell the user to change the authorization or switch accounts, and this card ends here.
+2. Product, all products (store-wide): gmv_max_store_shop_ad_usage_check_check and look at promote_all_products_allowed; if not allowed, switch to selected products.
+3. Selected products: store_product_get (ad_creation_eligible=GMV_MAX); take only item_group_id values with status=AVAILABLE and gmv_max_ads_status=UNOCCUPIED, up to 400.
+4. Identity: gmv_max_identity_get. Product can be left out (product images are used); if passed, take identities with product_gmv_max_available=true, 0 to 20 of them. Live must have exactly 1 identity with live_gmv_max_available=true.
+5. gmv_max_bid_recommend_get for the recommended roas_bid and budget values.
+6. Payment: campaign_gmv_max_create needs a valid payment method on the ad account and returns "Complete payment to continue." without one (same for PRODUCT and LIVE). Two different things: no payment method blocks creation; a zero balance with a payment method does not (see Pause handling). If the account has no payment method, or the create call returns that message, show the payment_setup_ui card with intent SETUP_PAYMENT_METHOD (advertiser_id + bc_id, SKILL.md "UI tools") and create only after they come back and say it's done; don't resend the call before that. No card available → give the Ads Manager billing path.
+7. Identity for hand-picked posts: with product_video_specific_type CUSTOM_SELECTION, every entry in item_list needs its identity_info; a post whose account has no identity can't be used. Show the tiktok_identity_connect_ui card, then confirm with identity_get / gmv_max_identity_get before using it. For LIVE, the identity must also have live_gmv_max_available=true; scanning the code doesn't guarantee that, so read it back.
 
-## 参数预设 · Product
+## Parameter presets - Product
 
-| 参数 | 值 |
+| Parameter | Value |
 |---|---|
 | shopping_ads_type | PRODUCT |
-| optimization_goal | VALUE（唯一可选） |
-| deep_bid_type | VO_MIN_ROAS（唯一可选），roas_bid 必填，一位小数 |
-| roas_bid | 推荐值；用户给盈亏线时取其 1.2 倍起，不高于推荐值很多 |
-| budget | 日预算，不低于推荐最低值；用户坚持更低就照用户的并说明影响 |
-| product_specific_type | ALL（全店）或 CUSTOMIZED_PRODUCTS + item_group_ids |
-| product_video_specific_type | AUTO_SELECTION（identity_list 可选）；用户点名用指定帖子才 CUSTOM_SELECTION + item_list |
-| schedule_type / schedule_start_time | SCHEDULE_FROM_NOW，当前 UTC 时间 "YYYY-MM-DD HH:MM:SS" |
-| request_id | 新的 64 位整数字符串 |
-| campaign_name | 商品名或"全店" + 日期 |
-| store_id / store_authorized_bc_id | 来自 store_list |
+| optimization_goal | VALUE (the only allowed value) |
+| deep_bid_type | VO_MIN_ROAS (the only allowed value); roas_bid required, one decimal place |
+| roas_bid | Recommended value; if the user gives a break-even point, start at 1.2x that, and don't go much above the recommended value |
+| budget | Daily budget, not below the recommended minimum; if the user insists on less, use the user's number and explain the impact |
+| product_specific_type | ALL (store-wide) or CUSTOMIZED_PRODUCTS + item_group_ids |
+| product_video_specific_type | AUTO_SELECTION (identity_list optional); only when the user explicitly asks for specific posts use CUSTOM_SELECTION + item_list |
+| schedule_type / schedule_start_time | SCHEDULE_FROM_NOW, current UTC time "YYYY-MM-DD HH:MM:SS" |
+| request_id | A new 64-bit integer as a string |
+| campaign_name | Product name or "All products" + date |
+| store_id / store_authorized_bc_id | From store_list |
 
-Live 只改：shopping_ads_type=LIVE，identity_list 恰好一个直播身份，不传 product_* 参数。
+For Live, change only: shopping_ads_type=LIVE, identity_list with exactly one LIVE identity, and do not pass any product_* parameters.
 
-## 暂停处理
+## Pause handling
 
-campaign_gmv_max_create 没有 operation_status，建即进入投放。所以：
-- 预算和 ROAS 必须在建之前得到用户确认（"让用户看到要建什么"和"用户明确说开"合在这一步，说清"建了就会开始花钱"）。
-- 余额为 0 的账户可以先建，不会消耗；提醒充值后自动开始。
-- 用户要先建后看：建完立刻 campaign_gmv_max_info_get 读回，再问是否暂停；暂停用 campaign_gmv_max_update 改状态（该参数待验证，失败就如实说并给 Ads Manager 路径）。
+campaign_gmv_max_create has no operation_status; the campaign starts delivering as soon as it is created. Therefore:
+- Budget and ROAS must be confirmed by the user before creation ("let the user see what will be created" and "the user explicitly says go" are merged into this one step; make it clear that "it starts delivering and spending as soon as it's created").
+- An account with a balance of 0 can create first; it will not spend. Remind the user that delivery starts automatically after they top up.
+- If the user wants to create first and review afterwards: right after creation, read back with campaign_gmv_max_info_get, then ask whether to pause; pause by changing the status with campaign_gmv_max_update (this parameter is unverified; if it fails, say so honestly and give the Ads Manager path).
 
-## 读回和运营
+## Read-back and operations
 
-- 读回：campaign_gmv_max_info_get 核对 product 范围、budget、roas_bid、status。
-- 报表：gmv_max_report_get，按 campaign 和商品各拉一次。
-- 改预算 / ROAS：campaign_gmv_max_update，一次只改一项，预算单次 ≤ 30%。
-- 加视频：gmv_max_creative_update。
+- Read-back: campaign_gmv_max_info_get to verify product scope, budget, roas_bid and status.
+- Reports: gmv_max_report_get, pulled once per campaign and once per product.
+- Change budget / ROAS: campaign_gmv_max_update, one item per change, budget change ≤ 30% per step.
+- Add videos: gmv_max_creative_update.
 
-## 已知坑
+## Known pitfalls
 
-- Smart+ 没有 PRODUCT_SALES 目标，API 直接拒（40002）。Shop 卖货只能走 GMV Max。
-- 店铺独家授权给了别的广告账户就建不了，先换账户或改授权。
-- 商品被其他 GMV Max campaign 占用（gmv_max_ads_status 非 UNOCCUPIED）不能再选。
+- Smart+ has no PRODUCT_SALES objective; the API rejects it outright (40002). Selling on TikTok Shop can only go through GMV Max.
+- If the store's exclusive authorization has been given to a different ad account, nothing can be created; switch accounts or change the authorization first.
+- Products occupied by another GMV Max campaign (gmv_max_ads_status not UNOCCUPIED) cannot be selected again.

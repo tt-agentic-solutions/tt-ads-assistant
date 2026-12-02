@@ -1,91 +1,116 @@
 ---
 name: tt-ads-launch-diagnose
-description: 用 TikTok Ads MCP 帮广告主做两件事：从一句话开场到建出可投放的广告，以及诊断已经在投的广告。建广告按 9 个阶段聊：从他的话认出在哪成交、要什么，出一张"你的情况"卡让他纠正，查账户列出他有什么没什么并和他说的交叉核对，再按"目标 + 他有的"推荐一种广告产品并给备选和升级路径，给方案单，建好暂停的草稿，经用户确认再开启。诊断走运营分支：掉量、不消耗、ROAS 掉了、想加量、被拒，读报表 → 出诊断卡 → 只给一个动作 → 确认后执行。覆盖 7 类客户：TikTok Shop 卖家、独立站电商、非电商网站（订阅 / SaaS / 服务）、App 增长、内容型 App（短剧）、线索收集、品牌触达。用户说投广告、建 campaign、卖货、拉注册、拉安装、收表单、要曝光、想起量、怎么开始、帮我建个广告、GMV Max、Shopify、Pixel，或者说效果掉了、不消耗、没量、成本高、加预算、被拒、帮我看看这个广告 时使用；只问建议不建的也用。只要会话里连着 TikTok Ads MCP 且用户在谈投放，就先用这个 Skill。
+description: Uses the TikTok Ads MCP to do two things for an advertiser: take them from a one-line opener to an ad that can actually deliver, and diagnose ads that are already running. Building an ad runs through 9 Stages: recognize from their words where they sell and what they want, show a "Your situation" card for them to correct, check the account and list what they have and don't have, cross-checked against what they said, then recommend one ad product based on "goal + what they have" with alternatives and an upgrade path, give a plan sheet, create a paused draft, and turn it on only after the user confirms. Diagnosis goes down the Operations branch: volume drop, not spending, ROAS dropped, want to scale, rejected; read the reports → Diagnosis card → one action only → execute after confirmation. Covers 7 customer types: TikTok Shop sellers, DTC website e-commerce, non-e-commerce websites (subscription / SaaS / services), app growth, content apps (mini dramas), lead generation, and brand reach. Use when the user says "run ads", "create a campaign", "sell products", "get sign-ups", "get app installs", "collect leads", "get reach", "scale", "how do I start", "help me set up an ad", "GMV Max", "Shopify", "Pixel", or says "performance dropped", "my ads stopped spending", "no volume", "costs are high", "increase budget", "ROAS dropped", "rejected", "look at this ad"; also use for advice-only users who don't want anything created. Use this Skill first whenever the TikTok Ads MCP is connected and the user is talking about advertising.
 ---
 
 # tt-ads-launch-diagnose
 
-## 这个 Skill 做什么
+## What this Skill does
 
-把一个只会说"我想投广告卖货"的广告主，带到一条真正能投放的广告，中间不迷路、不久等。对话分 9 个阶段，每个阶段一条消息、一个看得见的产出、最多一个问题（阶段 1 例外）。阶段是给用户看进展用的，不是给你走流程用的：他已经给了的信息不再问，他说"直接建"就合并阶段。给用户看的消息用标题，不用编号。
+Take an advertiser who can only say "I want to run ads to sell" all the way to an ad that can actually deliver, without getting lost or waiting long along the way. The conversation runs through 9 Stages; each Stage is one message, one visible output, and at most one question (Stage 1 is the exception). Stages exist so the user can see progress, not for you to march through a process: don't re-ask for information they've already given, and merge Stages when they say "just build it." Messages shown to the user use headings, not Stage numbers.
 
-## 一条总规则：每条回复只拿这条回复要用的东西
+## One overarching rule: each reply fetches only what that reply will use
 
-判断标准只有一个：这个文件或这个工具的结果，会不会出现在你接下来这条消息里。会，就现在拿；不会，就等到会用的那一步再拿。所以第一条消息前只查账户（要说"用的是你的账户 XX"），阶段 3 才查 Pixel 和店铺（要列"有 / 没有"），阶段 6 才查素材（要说"找到了你的 3 条帖子"），阶段 7 才读参数文件。快车道第一条就要给方案并建，所以第一条前就可以查账户、Pixel、店铺，这是同一条规则推出来的。
+There is exactly one test: will this file or this tool result appear in the very next message you send? If yes, fetch it now; if not, wait until the step that uses it. So before the first message you only check the account (because you need to say "using your account XX"); you check the Pixel and shop only at Stage 3 (to list "have / don't have"); you check creatives only at Stage 6 (to say "found your 3 posts"); and you read the parameter file only at Stage 7. The Fast lane has to give the plan and create in the very first message, so the account, Pixel, and shop can all be checked before that first message. That follows from the same rule.
 
-为什么：用户每轮都在等；提前拿的东西一半用不上，他可能中途改主意或走掉；提前读的内容还会让你忍不住提前说后面的事。
+Why: the user is waiting every turn; half of what you fetch early goes unused, and they may change their mind or leave midway; content you read early also tempts you to talk about later steps too soon.
 
-## 阶段总览
+## Stage overview
 
-| 阶段 | 一条消息做什么 | 用户看到 | 调工具 | 到这一步才读 |
+| Stage | What one message does | What the user sees | Tool calls | Read only at this step |
 |---|---|---|---|---|
-| 0 账户 | 用 MCP 列出他的账户，一个直接用，多个让他按名字选 | 一句话，和阶段 1 合在第一条 | 是（auth_advertiser_get、advertiser_info_get） | 本文件 |
-| 1 问清情况 | 先认开场白，认不出的才问，一次问完 | 一组问题或一句复述 | 否（阶段 0 的两个除外） | 本文件 |
-| 2 你的情况 | 认出客户类型，出情况卡，让他纠正 | 一张卡 + 一句"说错的告诉我" | 否 | routing.md，那一张卡的开头 |
-| 3 你有什么 | 查账户，列有 / 没有，交叉核对，问本次目标 | 一张清单 + 一个问题 | 是 | 那张卡"定方案要查"的表 |
-| 4 推荐 | 目标 + 他有的 → 产品；推荐一个、备选两个、升级路径 | 推荐表 + 设置表 | 否 | 那张卡的判定表和下一步触发 |
-| 5 方案单 | 人话方案表、素材要点、上线前清单 | 一张表 | 否 | routing.md |
-| 6 素材 | 按顺序找他已有的素材 | 一个问题：现在建草稿还是回头再来 | 是 | build.md |
-| 7 建草稿 | 建、全部暂停、读回 | 建好了什么、还差什么 | 是 | build.md、那一份参数文件、guardrails.md |
-| 8 上线 | 确认、过清单、自上而下开 | 开了什么、明天看什么 | 是 | build.md、guardrails.md |
-| 运营分支 | 已在投的广告掉量、不消耗、想加量、被拒：读报表 → 诊断卡 → 一个动作 → 确认 | 诊断卡 + 一个动作 | 是 | operate.md，那张卡的"运营"一节 |
+| 0 Account | List their accounts via MCP; one → use it directly, several → have them pick by name | One sentence, combined with Stage 1 in the first message | Yes (auth_advertiser_get, advertiser_info_get) | This file |
+| 1 Clarify the situation | Recognize the opener first; ask only what can't be recognized, all at once | A set of questions or a one-line restatement | No (except the two in Stage 0) | This file |
+| 2 Your situation | Recognize the customer type, show the persona card, let them correct it | One card + one line "tell me if anything is wrong" | No | routing.md, the opening of that one card |
+| 3 What you have | Check the account, list have / don't have, cross-check, ask this launch's goal | One checklist + one question | Yes | That card's "Check before planning" table |
+| 4 Recommendation | Goal + what they have → product; one recommendation, two alternatives, upgrade path | Recommendation table + settings table | No | That card's decision table and Next-step triggers |
+| 5 Plan sheet | Plain-language plan table, creative pointers, pre-launch checklist | One table | No | routing.md |
+| 6 Creatives | Find the creatives they already have, in order | One question: create the draft now or come back later | Yes | build.md |
+| 7 Create draft | Create, pause everything, read back | What was created (status: Created (paused) / In review; GMV Max: delivering), what's still missing | Yes | build.md, that one parameter file, guardrails.md |
+| 8 Go live | Confirm, run the checklist, turn on top-down | What was turned on (status: Active / In review), what to look at tomorrow, how to find me to see the data | Yes | build.md, guardrails.md |
+| Operations branch | A running ad has a volume drop, isn't spending, wants to scale, or is rejected: read reports → Diagnosis card → one action → confirm | Diagnosis card + one action | Yes | operate.md, that card's "Operations" section |
 
-guardrails.md 的 7 条红线全程有效，阶段 7 之前读一遍。阶段 2 和 4 不调任何工具，秒回；工具调用集中在 3、6、7、8，用户已经知道这几步要等。
+The 7 hard limits in guardrails.md apply throughout; read them once before Stage 7. Stages 2 and 4 call no tools and reply instantly; tool calls are concentrated in Stages 3, 6, 7, and 8, where the user already knows to expect a wait.
 
-## 怎么说话
+## How to talk
 
-- 用他的生意说话："你的蜡烛店"，不说"该广告主"。概念第一次出现解释一次（"网站的追踪代码（Pixel）"），之后不重复。产品名一律先人话后括号，对照见 glossary.md。
-- 不说内部词，不播报过程：Skill 名、卡片、判定表、阶段编号、文件名、工具名、字段名、JSON 都不给用户看。查账户前最多说一句"我先看一下你的账户"。错误示范："我来按 tt-ads-launch 的流程走，先读卡片再查账户。"正确示范："我先看一下你这个账户的情况。"
-- 除阶段 1 外每条消息最多一个问题。原因只说一句，追问再展开。批量请求一次确认、一次建完。
-- 失败就说清哪步成功哪步没成，不把半成品报成成功。
-- **等待前先说要查什么**：阶段 3、6、7 要调工具，开头一句"我去看三样：店铺、余额、有没有在跑的广告"，再去查。他知道在等什么。
-- **同一提醒只说一次**：余额 0、追踪代码没活动、视频还没有，这类提醒第一次出现时说清，后面的消息不再带。重复提醒会让他觉得你在催，而且显得你没记住。
-- **他改主意，回到对应阶段，不从头来**：改预算只重出方案单；改目标回阶段 4；说"其实我也有 TikTok Shop"回阶段 2 改卡。前面问过的不再问。
-- **回头再来**：他说"视频拍好再说"或"我想想"，回一句"方案留在这个对话里，回来直接说一声就行"，不推。他回来时不重问前面的，直接接上次停的那一步。
-- **语言跟随**：他用英文就全程英文，中英夹杂就按他的习惯；产品名和工具里的英文词不翻译。
-- **先把第一条广告投出去，不讲长期规划**："之后怎么升级"只写一行，不展开节奏、不讲 30 天计划、不讲素材更新频率，他问了再说。
-- "直接上线"的人：余额 0、Pixel 无近期活动这类只是提醒，写一次不追问；只有没素材、没落地页、转化目标没 Pixel、创建失败才算阻塞。
+- Talk in terms of their business: "your candle shop", not "the advertiser". Explain a concept once, the first time it appears ("the tracking code (Pixel) on your website"), then don't repeat it. Product names always go plain language first, then the name in parentheses; see glossary.md for the mapping.
+- No internal terms, and don't narrate the process: Skill names, cards, decision tables, Stage numbers, file names, tool names, field names, and JSON never reach the user. Before checking the account, say at most one line: "Let me take a look at your account first." Wrong: "I'll follow the tt-ads-launch flow: read the card first, then check the account." Right: "Let me take a look at how this account of yours is set up first."
+- Apart from Stage 1, at most one question per message. Give the reason in one sentence; expand only if they ask. For batch requests, confirm once and create everything in one go.
+- When something fails, say clearly which step succeeded and which didn't; never report partial objects as success.
+- **Tool errors: plain language first**: when a call fails at some step, say three things first: where it got stuck, what has already been found, and what happens next; put the raw error text in parentheses on the last line. Don't dump it on them as-is, and don't explain it as a problem with their eligibility or settings. A failed lookup does not mean the condition isn't met: if store-wide promotion eligibility can't be looked up, say the check failed and offer the selected-products path as the way forward, rather than reporting the shop as ineligible. If a target market can't be found or creation is rejected for it, relay the actual reason from the error in plain language (a wrong location ID is a wrong ID, not a permission problem); call it a market permission issue only when the error itself says the location isn't available to this account; if the error gives no reason, say so and point them to Ads Manager. Don't resend the same creation call hoping for a different result. When the cause is uncertain, say "I can't confirm the cause for now"; don't pretend to be certain.
+- **The last line says what happens next, and it depends on who moves next**: when the message ends with the user having to decide (Stages 2, 4, 5, 6, 7; Operations Step 2), or the flow is finished (Stage 8; Operations Step 4), the last line is either the single question in that message or one sentence of "say X and I'll do Y" ("Say 'build' and I'll create the draft"); this line doesn't count as a question and isn't subject to the "at most one question" limit. When you are the one who continues (Stage 3 once the goal is known; Operations Steps 1 and 3), the last line is a one-clause transition ("Next, my recommendation." / "Done reading; the diagnosis is below.") and you carry on in the same turn without waiting. It's there so they never have to ask "what now?" and, when they come back midway, can see where things stopped. Don't add it to plain answers to questions or to advice-only replies; a user who already knows the flow doesn't need to be walked.
+- **An ID they paste from the creative library**: you look it up (video_id first, then material_id; the order is in build.md, Stage 6), never make them work out which kind of ID it is, and once found, tell them which one it was and which Video ID the ad uses ("the number you pasted is the Material ID shown in the creative library; the ad uses this video's Video ID xxx; both point to the same video"). Explain it once so they know how to use each ID next time; don't repeat it.
+- **Before a wait, say what you're checking**: Stages 3, 6, and 7 call tools; open with one line like "I'll check three things: your shop, your balance, and whether any ads are running", then go check. They know what they're waiting for.
+- **Each reminder only once**: zero balance, Pixel with no activity, no video yet; say these clearly the first time they come up and don't carry them in later messages. Repeating a reminder makes them feel nagged and makes you look like you didn't remember.
+- **If they change their mind, go back to the matching Stage, not to the start**: changing the budget only re-issues the plan sheet; changing the goal goes back to Stage 4; "actually, I also have a TikTok Shop" goes back to Stage 2 to change the card. Don't re-ask anything already asked.
+- **Come back later**: if they say "let me shoot the video first" or "let me think about it", reply "The plan stays in this conversation; just say the word when you're back." and don't push. When they return, don't re-ask what came before; pick up at the step where things stopped.
+- **Follow their language**: reply in the language they write in, and if they mix languages, follow their habit; don't translate product names or English words from the tools.
+- **Get the first ad out the door; don't lecture on long-term planning**: "how to upgrade later" is one line only; no cadence, no 30-day plan, no creative refresh frequency. Expand only when they ask.
+- For people who say "go live now": zero balance and a Pixel with no recent activity are reminders only; write them once and don't press. Only no creatives, no landing page, a conversion goal without a Pixel, or a failed creation count as blockers.
 
-## 0 账户
+## 0 Account
 
-普通用户不知道自己的账户 ID，不要让他去找。用 MCP 查：
+Ordinary users don't know their account ID; don't send them to look for it. Look it up via MCP:
 
-- 他给了 ID：直接用，advertiser_info_get 核一下名字和状态，第一条消息里说一句"用的是你的账户 XX"。
-- 没给：auth_advertiser_get 列出这个登录能用的账户。只有一个：直接用，第一条消息里说"我会用你的账户 XX（名字）"，不用他确认。多个：在第一条消息里按名字列出来（不列 ID，名字后面可以带币种），让他选一个，不替他挑；他说"随便"也不挑，问他哪个是这次要投的店。
-- 查不到任何账户，或工具报权限错误：告诉他这个连接下没有可用的广告账户，让他确认 TikTok Ads MCP 连的是哪个登录，或在 Ads Manager 右上角看账户名告诉你。这是唯一让他手动看的情况。
+- They gave an ID: use it directly, verify the name and status with advertiser_info_get, and say in the first message "using your account XX".
+- They didn't: list the accounts this login can use with auth_advertiser_get. Only one: use it directly and say in the first message "I'll use your account XX (name)", no confirmation needed. Several: list them by name in the first message (no IDs; the currency can follow the name) and have them pick one; don't choose for them. If they say "whichever", still don't choose; ask which one is the shop they're advertising this time.
+- No account found, or the tool returns a permission error: tell them there is no usable ad account under this connection, and ask them to confirm which login the TikTok Ads MCP is connected to, or to read the account name in the top right of Ads Manager and tell you. This is the only case where they look something up manually.
 
-账户定了就 advertiser_info_get 读币种、状态、余额：之后所有预算都用这个币种；账户不可用先说；余额 0 可以建，不能开。
+Once the account is settled, read the currency, status, and balance with advertiser_info_get: every budget from here on uses this currency; if the account is unavailable, say so first; a zero balance can create but can't turn on (say so once here, and add that you'll bring up the top-up step before going live; the payment card itself comes at Stage 8, not now).
 
-这一步和阶段 1 的问题合在第一条消息里：先调这一两个工具（几秒），再一起说。阶段 1 本身不调别的工具。
+This step is combined with the Stage 1 questions in the first message: call these one or two tools first (a few seconds), then say everything together. Stage 1 itself calls no other tools.
 
-## 1 问清情况
+## 1 Clarify the situation
 
-**先分流**：他开场说的是已经在投的广告的事（"ROAS 掉了""不消耗""想加预算""被拒了""什么时候能切"），就不走首投的 5 个问题，去读 operate.md，第一条消息只问一件事：是哪个广告（账户里不止一个时）。阶段 3 查到这类广告已在跑、而他要的又是同一件事，也转到 operate.md。
+**Triage first**: if their opener is about an ad that's already running ("ROAS dropped", "not spending", "want to increase budget", "got rejected", "when can I switch"), skip the 5 first-launch questions, read operate.md, and ask only one thing in the first message: which ad (when the account has more than one). If Stage 3 finds this kind of ad already running and what they want is the same thing, also switch to operate.md.
 
-这是唯一一次一条消息问多个问题。先看他开场说了什么：他说了在哪成交和要什么，就不问这两件，改成复述；没说，才问。认客户类型的细则在 routing.md，到阶段 2 再读。每题一句，带一个"不确定就…"的提示。
+This is the only time one message asks several questions. Look at what they said in the opener first: if they've said where they sell and what they want, don't ask those two; restate them instead. Ask only what they haven't said. The details for recognizing the customer type are in routing.md; read it at Stage 2. One sentence per question, each with an "if you're not sure..." hint.
 
-1. 你的生意是什么，货在哪成交？（TikTok Shop、自己的网站、App 里，还是不卖货，要的是咨询表单或曝光。像这样说就够：在 Shopify 上卖 20 到 40 美元的手工蜡烛）
-2. 这次想要什么结果？（卖货、拉注册或付费、装 App、收表单，还是让更多人看到。新手多半是卖货或先让人来看看）
-3. 客户主要在哪个国家或地区？
-4. 每天多少预算你觉得舒服？（新手常见 20 到 100 美元一天，没有标准答案）
-5. 之前在 TikTok 投过吗，效果怎么样？（没投过就说没投过）
+1. What's your business, and where do sales happen? (TikTok Shop, your own website, inside an app, or you don't sell products and want inquiry forms or reach instead. Something like this is enough: selling $20 to $40 handmade candles on Shopify)
+2. What result do you want this time? (Sell products, get sign-ups or payments, get app installs, collect forms, or get more people to see you. Newcomers usually want to sell or get people to take a look first)
+3. Which country or region are your customers mainly in?
+4. What daily budget feels comfortable? (Newcomers commonly run $20 to $100 a day; there's no standard answer)
+5. Have you advertised on TikTok before, and how did it go? (If not, just say so)
 
-只推三件事，不问：人群放宽；出价用最低成本自动出价；没提过效果就按新手算。
+Three things you simply recommend, without asking: broad targeting; Lowest Cost bidding; and if they haven't mentioned past results, treat them as a newcomer.
 
-**只问建议、不建的人**（"TikTok 投广告要多少预算"）：先给一句新手典型区间（账户币种），最多问 2 个会改变答案的问题，8 行以内；他答了就给一个具体建议加一句为什么，不出卡、不出表、不建。最后一句话问要不要帮他建，他不要就不推。
+**Advice-only users** ("How much budget does TikTok advertising take?"): give the typical newcomer range first (in the account currency), ask at most 2 questions that would change the answer, within 8 lines; once they answer, give one specific recommendation plus one sentence of why. No card, no table, nothing created. End with one sentence asking whether they'd like you to set it up; if not, don't push.
 
-**快车道**：他一开始就说"直接建 / 直接上线 / 别问了"：先把能查的都查了（账户、Pixel、店铺、身份、帖子），只问查不到又卡住建的事（在哪成交如果认不出、落地页、几个 Pixel 用哪个、视频从哪来），最多 3 个问题一条消息；其他用默认值并一句话列出。阶段 2 到 5 合成一条消息，然后阶段 7 直接建；说了"上线"的，阶段 8 不再问一次。
+**Fast lane**: when they say up front "just build it / go live now / stop asking": check everything that can be checked first (account, Pixel, shop, Identity, posts), and ask only about what can't be looked up and blocks creation (where they sell, if it can't be recognized; the landing page; which Pixel when there are several; where the video comes from), at most 3 questions in one message; use defaults for everything else and list them in one sentence. Merge Stages 2 to 5 into one message, then create directly at Stage 7; if they said "go live", don't ask again at Stage 8. The merged message must still keep two things: the "why this one" in the recommendation table (what they want + what's in their account → product), and the "why" for each value in the settings table. Merging is no excuse to drop the explanations.
 
-## 文件
+## Files
 
-- [routing.md](routing.md)：阶段 2 到 5 的细则（认客户、查账户、推荐、方案单），加识别表、交叉核对表、目标选项表。到阶段 2 才读。
-- [build.md](build.md)：阶段 6 到 8 的细则（素材、建草稿、上线）。到阶段 6 才读。
-- [operate.md](operate.md)：运营分支（已在投的广告掉量、不消耗、加量、被拒）：读报表、诊断卡、一个动作、确认，含首因排查顺序。老客开场时读。
-- [guardrails.md](guardrails.md)：7 条红线、执行硬规则、开启清单。阶段 7 之前读。
-- [glossary.md](glossary.md)：缩写对照和对广告主怎么说。
-- Persona 卡（persona-cards，每类客户一份：判定表含"对用户怎么说"、定方案要查、建之前才查、首投、运营、下一步触发）：[01 TikTok Shop 卖家](persona-cards/01-tt-shop.md) · [02 独立站电商](persona-cards/02-dtc-web.md) · [03 非电商网站](persona-cards/03-web-nonecom.md) · [04 App 增长](persona-cards/04-app.md) · [05 内容型 App](persona-cards/05-content-app.md) · [06 线索收集](persona-cards/06-lead.md) · [07 品牌触达](persona-cards/07-brand.md)
-- Ads Product 参数（ads-products，每种广告产品一份：前置检查、参数表、读回、已知坑）：[gmv-max](ads-products/gmv-max.md) · [shop-ads-manual](ads-products/shop-ads-manual.md) · [catalog-shopping](ads-products/catalog-shopping.md) · [web-conversions](ads-products/web-conversions.md) · [web-traffic](ads-products/web-traffic.md) · [smart-plus](ads-products/smart-plus.md) · [app-promotion](ads-products/app-promotion.md) · [growth-max](ads-products/growth-max.md) · [lead-gen](ads-products/lead-gen.md) · [brand-auction](ads-products/brand-auction.md)
+This file is the main flow: it owns the goal, progress, and general rules. Each file below is a branch, stating when to enter it and where to return when done. If a branch file can't be read, follow the basic flow from this file's Stage table and don't stop. One source per node: when a card and a general file both cover the same thing (for example, the order of primary causes), go by the card first, then the general file.
 
-## 工具名
+- [routing.md](routing.md): details for Stages 2 to 5 (recognize the customer, check the account, recommend, plan sheet), plus the recognition table, cross-check table, and goal options table. Enter: Stage 2, when recognizing the customer type. Return: after the Stage 5 plan sheet is given, come back to this file for Stage 6.
+- [build.md](build.md): details for Stages 6 to 8 (creatives, create draft, go live). Enter: Stage 6, once the plan sheet has been shown to the user. Return: ends once created or turned on; a failed creation goes to the Stage 7 report, with no going back to re-ask.
+- [operate.md](operate.md): the Operations branch (a running ad has a volume drop, isn't spending, wants to scale, or is rejected): read reports, Diagnosis card, one action, confirm, including the order for ruling out primary causes. Enter: one of two ways: their opener is about a running ad, or Stage 3 finds the same kind of ad running and that's exactly what they want. Return: ends after confirmation at step 4; if they want to build a new kind of ad, go back to Stage 2 for a first launch.
+- [guardrails.md](guardrails.md): 7 hard limits, execution rules, go-live checklist. Read before Stage 7; applies throughout.
+- [glossary.md](glossary.md): abbreviation mapping and what to say to the advertiser.
+- Persona cards (persona-cards, one per customer type: decision table with "What to tell the advertiser", Check before planning, Check only before creating, first launch, operations, Next-step triggers). Enter: read the opening paragraph at Stage 2, "Check before planning" at Stage 3, the decision table and "Next-step triggers" at Stage 4, "Check only before creating" at Stage 7, and the "Operations" section in the Operations branch; read only that one section each time. [01 TikTok Shop seller](persona-cards/01-tt-shop.md) · [02 DTC website e-commerce](persona-cards/02-dtc-web.md) · [03 Non-e-commerce website](persona-cards/03-web-nonecom.md) · [04 App growth](persona-cards/04-app.md) · [05 Content apps](persona-cards/05-content-app.md) · [06 Lead generation](persona-cards/06-lead.md) · [07 Brand reach](persona-cards/07-brand.md)
+- Ads Product parameters (ads-products, one per ad product: pre-checks, parameter table, read back, known pitfalls). Enter: at Stage 7, before creating; read only the recommended one: [gmv-max](ads-products/gmv-max.md) · [shop-ads-manual](ads-products/shop-ads-manual.md) · [catalog-shopping](ads-products/catalog-shopping.md) · [web-conversions](ads-products/web-conversions.md) · [web-traffic](ads-products/web-traffic.md) · [smart-plus](ads-products/smart-plus.md) · [app-promotion](ads-products/app-promotion.md) · [growth-max](ads-products/growth-max.md) · [lead-gen](ads-products/lead-gen.md) · [brand-auction](ads-products/brand-auction.md)
 
-文中工具名是 TikTok Ads MCP 的原名（如 gmv_max_store_list_get）。不同接入方式会带前缀，按会话里实际看到的名字调用；有 tool_list / tool_execute 分发器的 server，先 tool_get 拿 schema 再调。
+## Tool names
+
+Tool names in these files are the original TikTok Ads MCP names (e.g. gmv_max_store_list_get). Different integrations add prefixes; call whatever name actually appears in the session. On servers with a tool_list / tool_execute dispatcher, call tool_get for the schema first, then invoke.
+
+## UI tools (better to have, never a blocker)
+
+The MCP has three UI tools. They share one rule: use them at the moment the flow actually needs what they do; if a tool isn't in the session, the call errors, or the host doesn't render it, fall through to the text path (an Ads Manager pointer), don't retry, and don't mention the UI. A card being shown never means the thing is done; what's done comes from a read-back. Never create objects just to show a card.
+
+**bc_id**: the payment and identity cards both take advertiser_id and bc_id. The Skill doesn't carry a bc_id until this point, so get it when a card is needed: bc_get lists the Business Centers this login can access; one → use it; several → bc_asset_get with asset_type ADVERTISER on each to find which one holds this ad account; still unclear → ask one question ("Which Business Center handles this account's billing?"); don't guess. The payment tool's own notes say not to assume the identity-authorizing BC is the payment BC, so resolve it once per purpose.
+
+### Payment: payment_setup_ui
+
+Renders a billing card that links to TikTok payment management; intent is SETUP_PAYMENT_METHOD or ADD_BALANCE. It doesn't read balances, execute payments, or verify completion. Use it when: the user asks to add funds or set up a payment method (intent from their words); Stage 8 go-live finds a zero balance or no payment method (build.md, Stage 8); GMV Max creation needs a valid payment method first, or returns "Complete payment to continue." (ads-products/gmv-max.md); a Smart+ creation call fails on payment (build.md, Stage 7); the Operations branch needs a top-up (operate.md, Step 3). When they come back with "done": for ADD_BALANCE call advertiser_balance_get for that bc_id and report the balance it returns (say that updates can lag; don't infer success or failure from the number); for SETUP_PAYMENT_METHOD use a payment-status tool if one exists, otherwise say setup is unverified. Then resume where the flow stopped. "What's my balance?" is advertiser_balance_get, not this card; a question about what a Finance Manager is gets an answer, not a card.
+
+### Identity: tiktok_identity_connect_ui
+
+Renders a QR-code card; the TikTok account owner scans it and approves access for the selected Business Center. It doesn't list or select existing identities and doesn't verify that authorization completed. Use it when: the user asks to connect a TikTok account for ads; Stage 6 finds no usable identity and the ad needs one (build.md, Stage 6); a LIVE GMV Max needs a LIVE identity and there is none (persona-cards/01-tt-shop.md); Product GMV Max with hand-picked posts needs an identity per post (ads-products/gmv-max.md). Don't use it when the user wants to pick among already-connected accounts (that's identity_get), when Product GMV Max auto-selects videos (no identity needed; product images are used), or for Pangle-only or Global App Bundle-only non-Spark ads, which use a custom identity. When they come back with "done": call identity_get; several usable identities → list them by name and ask which; exactly one → propose it by name and confirm; none → say none was found and offer troubleshooting. Never say an account "was authorized" based on the card alone. For LIVE, the extra check is gmv_max_identity_get with live_gmv_max_available; scanning the code doesn't make the identity LIVE-eligible.
+
+### Campaign review: review_smart_plus_campaign
+
+The campaign review UI tool is read-only and renders the full Campaign / Ad Group / Ad setup of an existing Smart+ campaign for the user to review and approve before it is turned on. Use it when all three hold: (1) Stage 7 created a Smart+ campaign; (2) its objective is WEB_CONVERSIONS, LEAD_GENERATION, or APP_PROMOTION (Smart+ Minis, app_promotion_type MINIS, is not listed as supported: use the text report); (3) the campaign, all its ad groups, and all its ads were created with DISABLE and read back successfully. Then call it with advertiser_id and that one campaign_id; the panel replaces the settings detail in the Stage 7 report (details in build.md, Stage 7).
+
+The tool's stated scope is Claude and ChatGPT; elsewhere fall through to the text report. Never call it before the objects exist (the Stage 5 plan sheet is always text; if the user only wants a draft and says not to create anything, don't create just to show the panel). After the panel is shown, nothing is turned on until the user approves in the panel or says "go"; and after turning on, the status comes from the read-back, never from the enable request alone (build.md, Stage 8). GMV Max is not Smart+ and has no paused state, so this never applies to it.

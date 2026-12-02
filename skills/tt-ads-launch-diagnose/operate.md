@@ -1,81 +1,81 @@
-# 运营分支：已经在投的广告出了问题，或想加量
+# Operations branch: a running ad has a problem, or they want to scale
 
-到这个分支才读这个文件。进入条件二选一：他开场说的就是在跑广告的事（掉量、成本涨、不消耗、想加量、被拒、什么时候能切），或阶段 3 查到这类广告已经在跑。进入后不走首投的阶段 2 到 8，走下面四步，每步一条消息。
+Read this file only when you reach this branch. Entry condition, either of two: they open with something about a running ad (volume drop, cost rising, not spending, want to scale, rejected, when can we switch), or Stage 3 found a campaign of this type already running. Once in, skip first launch Stages 2 to 8 and follow the four steps below. Steps 1 and 2 go in one turn (read, then show the diagnosis), and Steps 3 and 4 go in one turn (change, then confirm); only Steps 2 and 4 end with the "Next step" line (SKILL.md "How to talk"), because only there is the user the one who moves next. The branch ends after Step 4; if they want to create a new type of ad, go back to Stage 2 in SKILL.md.
 
-## 第 1 步 读报表
+## Step 1 Read reports
 
-先说一句要看什么："我去看三样：近 7 天和 30 天的消耗和成本、素材表现、审核和余额。"再调工具，只调这一步要用的：
+First say what you'll look at: "I'll check three things: spend and cost over the last 7 and 30 days, creative performance, and review status and balance." Then call tools, only the ones needed for this step, and continue straight into Step 2 in the same turn (a one-clause transition at most, "Done reading; the diagnosis is below."; no question, nothing to wait for):
 
-| 看什么 | 工具 | 用来判断 |
+| What to look at | Tool | Used to judge |
 |---|---|---|
-| 近 7 天对近 30 天：消耗、结果数、CPA 或 ROAS、CTR、CPM、频次，按广告组 | report_integrated_get；Shop 用 gmv_max_report_get | 掉的是量还是成本，从哪天开始 |
-| 各素材的 CTR、消耗占比、投放天数 | creative_report_get、report_video_performance_get | 素材疲劳 |
-| 审核状态 | adgroup_review_info_get、ad_review_info_get | 被拒或审核中 |
-| 余额、账户状态 | advertiser_info_get | 不消耗的第一原因 |
-| 行业基准 | report_ad_benchmark_get | CPM、CTR 是贵还是正常 |
-| 受众规模 | ad_audience_size_estimate | 人群太窄 |
-| 系统诊断（有就用） | tiktok_ads_diagnosis_agent、tool_diagnosis_get | 平台自己给的原因，当作一条证据，不当结论 |
+| Last 7 days vs. last 30 days: spend, results, CPA or ROAS, CTR, CPM, frequency, by ad group | report_integrated_get; gmv_max_report_get for Shop | Whether it's volume or cost that dropped, and from which day |
+| CTR, share of spend, and days running for each creative | creative_report_get, report_video_performance_get | Creative fatigue |
+| Review status | adgroup_review_info_get, ad_review_info_get | Rejected or in review |
+| Balance, account status | advertiser_info_get | The number-one reason for not spending |
+| Industry benchmark | report_ad_benchmark_get | Whether CPM and CTR are expensive or normal |
+| Audience size | ad_audience_size_estimate | Audience too narrow |
+| System diagnosis (use if available) | tiktok_ads_diagnosis_agent, tool_diagnosis_get | The platform's own reason, treated as one piece of evidence, not the conclusion |
 
-他说"ROAS 掉了"但没说哪个广告：先 campaign_get 列在跑的，超过 3 个让他指一个，不替他猜。
+If they say "ROAS dropped" but don't say which ad: first list the running ones with campaign_get; if more than 3, have them point to one; don't guess for them.
 
-## 第 2 步 诊断卡
+## Step 2 Diagnosis card
 
-一张表，给用户看：
+One table, shown to the user:
 
 | | |
 |---|---|
-| 现象 | 用他的话加数据："近 7 天 ROAS 1.9，前 30 天 2.8；消耗没降" |
-| 最可能的原因 | 只给一个首因，一句为什么它排第一 |
-| 排除了什么 | 一行，列查过但没问题的：余额够、审核通过、事件回传正常 |
-| 建议动作 | 一个动作，改什么、改多少 |
-| 什么时候看结果 | 预算 2 天，素材 3 到 5 天，出价或目标 7 天 |
+| Symptom | Their words plus the data: "ROAS 1.9 over the last 7 days vs. 2.8 over the previous 30; spend hasn't dropped" |
+| Most likely cause | One primary cause only, with one sentence on why it ranks first |
+| What was ruled out | One line listing what was checked and found fine: balance sufficient, review approved, event postback normal |
+| Recommended action | One action: what to change and by how much |
+| When to check results | Budget 2 days, creatives 3 to 5 days, bid or target 7 days |
 
-首因按下面的顺序查，第一个对上的就是首因，不并列：
+Check for the primary cause in the order below; the first match is the primary cause, no ties:
 
-**不消耗，或开启后 72 小时消耗不到日预算 20%**
-1. 余额 0 或账户不可用
-2. 审核未通过或被拒
-3. 没开：campaign、广告组、ad 任一层是 DISABLE，或广告组下没有 ad
-4. 出价或目标回报定太高（ROAS 目标高于推荐值、Cost Cap 低于历史成本）
-5. 预算低于平台下限，或日预算太小攒不出学习
-6. 受众太窄（受众规模估算小）
-7. Shop：商品下架、被其他 GMV Max 占用；App：归因回传断
+**Not spending, or spending under 20% of daily budget 72 hours after turning on**
+1. Balance is 0 or the account is unavailable
+2. Review not passed or rejected
+3. Not turned on: the campaign, ad group, or ad at any level is DISABLE, or the ad group has no ads
+4. Bid or target ROAS set too high (ROAS target above the recommended value, Cost Cap below historical cost)
+5. Budget below the platform minimum, or daily budget too small to get through learning
+6. Audience too narrow (small audience size estimate)
+7. Shop: products delisted or occupied by another GMV Max campaign; App: attribution postback broken
 
-**有消耗但成本涨、结果掉**
-1. 事件回传断：有点击没结果（Pixel 或归因平台没数据）
-2. 素材疲劳：CTR 比 30 天均值降 20% 以上，频次升，同一素材跑超过 2 周
-3. 人群饱和：CPM 升、触达不再增长
-4. 竞争或季节：CPM 高于行业基准，CTR 没变
-5. 目标或出价过高导致量缩：消耗降而成本升
-6. 落地页或商品问题：点击多，加购和购买都没有
+**Spending, but cost rising and results dropping**
+1. Event postback broken: clicks but no results (no data from the Pixel or MMP)
+2. Creative fatigue: CTR down 20% or more vs. the 30-day average, frequency rising, the same creative running for over 2 weeks
+3. Audience saturation: CPM rising, reach no longer growing
+4. Competition or seasonality: CPM above the industry benchmark, CTR unchanged
+5. Target or bid too high, shrinking volume: spend down and cost up
+6. Landing page or product issue: many clicks, no add-to-carts and no purchases
 
-**想加量**
-1. 学习期没过（开启不到 7 天或结果不到 50 次）：先不动
-2. 过了且成本稳定：加预算，单次不超过 30%，两次隔 2 天
-3. 预算加了量不涨：新建广告组扩人群或加素材，不改老的
-4. 到了卡片"下一步触发"的数：升级产品（切深层事件、VBO、Smart+），按卡片那一节
+**Want to scale**
+1. Learning phase not finished (on for under 7 days or under 50 results): don't touch it yet
+2. Finished and cost is stable: increase budget, no more than 30% per change, 2 days between changes
+3. Budget increased but volume didn't grow: create a new ad group to expand the audience or add creatives; don't change the old one
+4. Reached the numbers in the card's "Next-step triggers": upgrade the product (switch to a deeper event, VBO, Smart+), per that section of the card
 
-## 第 3 步 一个动作
+## Step 3 One action
 
-一次只改一个变量。花钱动作（加预算、改出价、开启）改之前一句确认；换素材、暂停单条 ad、新建暂停的广告组不用。
+Change one variable at a time. For actions that spend money (increasing budget, changing bid, turning on), confirm in one sentence before changing; rotating creatives, pausing a single ad, and creating a new paused ad group don't need it. Once the change is made, go straight into Step 4 in the same turn; no "Next step" line here.
 
-| 动作 | 工具 | 规则 |
+| Action | Tool | Rule |
 |---|---|---|
-| 加预算 | adgroup_budget_update；Shop 用 campaign_gmv_max_update；Smart+ 用 smart_plus_adgroup_budget_update | 先读回当前值，单次 ≤ 30%，隔 2 天 |
-| 换素材 | 新 ad 用 ad_create；疲劳的用 ad_status_update 暂停 | 新的先开再停旧的 |
-| 改出价或目标回报 | adgroup_update；GMV Max 用 campaign_gmv_max_update 改 roas_bid | 只在首因是它时改，一次一档 |
-| 扩人群或切产品 | 新建广告组，参数见对应的 ads-products 文件 | 不改在跑的 |
-| 申诉 | adgroup_appeal、smart_plus_ad_appeal | 被拒先读原因，能修先修 |
-| 充值 | 没有工具，给 Ads Manager 路径 | |
+| Increase budget | adgroup_budget_update; campaign_gmv_max_update for Shop; smart_plus_adgroup_budget_update for Smart+ | Read back the current value first, ≤ 30% per change, 2 days apart |
+| Rotate creatives | ad_create for the new ad; ad_status_update to pause the fatigued one | Turn on the new one before pausing the old; to find new creatives, follow the Stage 6 rule in build.md: search first, then ask |
+| Change bid or target ROAS | adgroup_update; campaign_gmv_max_update to change roas_bid for GMV Max | Only when it's the primary cause, one step at a time |
+| Expand audience or switch product | Create a new ad group; parameters in the matching ads-products file | Don't change the running one. If switching means creating a new Smart+ campaign, the review panel step in build.md Stage 7 applies |
+| Appeal | adgroup_appeal, smart_plus_ad_appeal | For a rejection, read the reason first; fix what can be fixed first |
+| Top up | payment_setup_ui with intent ADD_BALANCE (advertiser_id + bc_id, see SKILL.md "UI tools"); no card available → give the Ads Manager billing path | The card doesn't pay or verify anything; when they come back, read advertiser_balance_get and report the balance it returns, then re-check whether the campaign is spending |
 
-## 第 4 步 确认和复查
+## Step 4 Confirm and re-check
 
-读回改动，一句话说改了什么、什么时候看结果、这期间别动什么（学习期 7 天不改目标和人群）。约定复查："3 天后你说一声，我再拉一次对比。"同一提醒只说一次。
+Read back the change, and say in one sentence what was changed, when to check results, and what not to touch in the meantime (don't change target or audience during the 7-day learning phase). Describe status with the six statuses (Created (paused) / In review / Approved / Rejected / Active / Spending). Agree on a re-check: "Say the word in 3 days and I'll pull the comparison again." Say explicitly "I won't ping you on my own"; only if the host has scheduled-task capability and they want it, create the task and give them the task name; otherwise don't promise it. Say the same reminder only once.
 
-## 不做
+## Don't
 
-一天内预算翻倍；同时改两个变量；学习期换目标或事件；ROAS 一掉就关停；没确认就开启或加预算；帮绕审核。卡片各自的"不做"也适用。
+Double the budget within a day; change two variables at once; switch goal or event during the learning phase; shut off at the first ROAS drop; turn on or increase budget without confirmation; help get around review. Each card's own "Don't" list also applies.
 
-## 各卡的差别
+## Differences by card
 
-通用顺序在上面；每张卡"运营"一节写了它特有的首因顺序和工具，诊断时先按卡的，再按通用的。
+The general order is above; each card's "Operations" section lists its own primary-cause order and tools. When diagnosing, follow the card's first, then the general one.

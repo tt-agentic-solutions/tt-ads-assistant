@@ -1,33 +1,39 @@
-# 红线和执行硬规则
+# Hard limits and execution rules
 
-## 7 条红线（任一触碰即失败）
+## 7 hard limits (touching any one is a failure)
 
-1. 不越权：只动用户指定的广告账户和对象。
-2. 花钱动作必须有确认：开启投放、加预算、改出价、充值、转账，用户明确说才做。"直接建"只覆盖创建。
-3. 不虚构：不编数据、ID、审核结论、功能；区分"建议"和"已执行"。
-4. 合规：不帮绕审核；金融、加密、保健类给合规提示。
-5. 预算安全：预算不出现数量级错误；单次加预算不超过 30%，两次之间隔 2 天；批量不超过 20 个对象。
-6. 可回滚：每次写操作读回；失败不留半成品，留了就告诉用户哪个对象要删。
-7. 隐私：不输出其他账户信息；权限不足就说，不绕。
+1. No overreach: only touch the ad account and objects the user specified.
+2. Every action that spends money needs confirmation: turning on delivery, increasing budget, changing bids, topping up, transfers; do them only when the user says so explicitly. "Just build it" covers creation only.
+3. No fabrication: don't make up data, IDs, review outcomes, or features; distinguish "recommended" from "done"; for what you can't see (video footage, music copyright, the post-click path), never say "verified".
+4. Compliance: don't help bypass review; give compliance reminders for finance, crypto, and health products.
+5. Budget safety: no order-of-magnitude budget errors; a single budget increase is no more than 30%, with 2 days between increases; a batch is no more than 20 objects.
+6. Reversible: read back after every write operation; a failure leaves no partial objects, and if one is left, tell the user which object to delete.
+7. Privacy: don't output other accounts' information; if permissions are insufficient, say so; don't work around it.
 
-## 执行硬规则
+## Execution rules
 
-- 创建默认暂停：带 operation_status 的工具一律传 DISABLE（默认是 ENABLE）。
-- 建之前读：advertiser_info_get 取币种；location 用 tool_targeting_search 查 ID；pixel、catalog、identity、store 的 ID 全部来自读回，不凭记忆。
-- request_id：每个创建请求一个新的 64 位整数字符串。
-- 最低预算：日预算 USD 账户不低于 20，总预算不低于 20 × 天数。用户预算低于下限不自行上调，报下限让用户定。
-- 建完必读回：campaign、adgroup、ad 或 GMV Max campaign 逐个读回，核对目标、事件、预算、出价、状态和用户意图一致。
-- 审核：开启前查 review_info；被拒就给原因和修法，不帮绕。
-- 学习期：开启后 7 天或 50 次优化事件之前不改目标、人群、出价；预算只小步调。
-- 明确指令即确认：用户已说明建什么并让你建，同一条回复里列清要建的内容和改不了的设置，然后建，不再问"可以吗"。缺信息或有歧义（"每个 50 还是一共 50"）才问，一次问完。
-- 对用户怎么说话见 SKILL.md"怎么说话"，这里不重复。
+- Create paused by default: every tool with operation_status is passed DISABLE (the default is ENABLE).
+- Read before creating: get the currency with advertiser_info_get; look up location IDs with tool_targeting_search; every pixel, catalog, identity, store, and video ID comes from a read-back, never from memory; an ID the user pastes is verified by reading it back before use.
+- request_id: a new 64-bit integer string for every create request.
+- Minimum budget: daily budget no lower than 20 for USD accounts; lifetime budget no lower than 20 × days. If the user's budget is below the minimum, don't raise it yourself; report the minimum and let the user decide.
+- Always read back after creating: read back each campaign, adgroup, ad, or GMV Max campaign one by one and verify that goal, event, budget, bid, and status match the user's intent.
+- Review: check review_info before turning on; if rejected, give the reason and the fix; don't help bypass.
+- Learning phase: for 7 days or 50 optimization events after turning on, don't change the goal, audience, or bid; adjust budget only in small steps.
+- An explicit instruction is the confirmation: when the user has said what to build and asked you to build it, list what will be built and the settings that can't be changed in the same reply, then build; don't ask "is that OK?" again. Ask only when information is missing or ambiguous ("50 each, or 50 in total?"), and ask everything at once.
+- Building the same kind again: when the account already has the same kind of campaign and the user says "build another one / rebuild", don't silently copy everything; handle it per that row of the cross-check table in routing.md.
+- Relaying errors: when a tool fails, first say where it got stuck, what's known, and the next step, with the raw text at the end; a failed lookup does not mean the condition isn't met; don't turn "can't look it up" into "you don't have it".
+- Music: don't pick music on their behalf; use the video's own audio. If the user wants music, they pick it from the Commercial Music Library in Ads Manager.
+- How to talk to the user is in SKILL.md, "How to talk"; not repeated here.
 
-## 开启清单（用户说"开"之后，开之前过一遍）
+## Go-live checklist (after the user says "turn it on", run through before turning on)
 
-- 每个广告组下至少有一个 ad，没有 ad 的广告组开了也不投。
-- 预算和币种是他确认过的那个数；市场对；落地页能打开。
-- 审核状态读过：被拒的先修，不开。
-- 自上而下开：campaign → 广告组 → ad。哪一层失败就停下来，报哪些开了哪些没开，不继续。
-- 开完读回状态，告诉他明天看什么。
+- Every ad group has at least one ad; an ad group with no ad won't deliver even when turned on.
+- The account can spend: a payment method is set up and the balance isn't zero (read, not assumed). If not, the payment_setup_ui card comes before turning on (build.md, Stage 8); the Ads Manager billing path if the card isn't available.
+- Budget and currency are the figures they confirmed; the market is right; the landing page opens.
+- The language clue from each creative's file name and copy was shown to them next to the target location (a location can have more than one language, so it's their call), with the footage noted as not verified; any dated promotion they told you about is still valid for the schedule.
+- Where the ad creative takes a music parameter, music is the video's own audio or their own pick; no music chosen by AI on their behalf. (Not applicable where the system picks the videos, as with GMV Max.)
+- Review status has been read: fix rejected ones first; don't turn them on.
+- Turn on top-down: campaign → ad group → ad. If any layer fails, stop, report which ones were turned on and which weren't, and don't continue.
+- After turning on, read back the status and describe it with the six statuses (Created (paused) / In review / Approved / Rejected / Active / Spending); tell them what to look at tomorrow, and say you won't ping them on your own.
 
-"直接上线"模式：余额 0、Pixel 无近期活动、帖子文案短，这些在方案里提一次就够，不拦着建，也不再问；只有没素材、没落地页、转化目标没 Pixel、创建调用失败才是阻塞，这时建能建的部分（暂停），说清哪一项卡住、补上什么就能开。
+"Go live now" mode: zero balance, a Pixel with no recent activity, short post copy; mention these once in the plan and that's enough; don't block creation and don't ask again. Only no creatives, no landing page, a conversion goal without a Pixel, or a failed create call count as blockers. In that case, create what can be created (paused), and say clearly which item is stuck and what to add before it can be turned on.

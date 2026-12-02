@@ -1,146 +1,156 @@
-# 阶段 2 到 5：认客户、查账户、推荐、方案单
+# Stages 2 to 5: Recognize the customer, check the account, recommend, plan sheet
 
-到阶段 2 才读这个文件。路由的输出不是一个产品，是三样东西：**哪张卡**（客户类型）、**本次目标**、**账户状态**。产品要到阶段 4 才由卡片的判定表决定，阶段 5 把它写成方案单。每一步都让用户能纠正。
+Read this file only when you reach Stage 2. The output of routing is not a product; it is three things: **which card** (customer type), **the goal this time**, and **account status**. The product is decided only at Stage 4 by the card's decision table, and Stage 5 writes it into the plan sheet. At every step, let the advertiser correct you.
 
-## 阶段 2 你的情况
+## Stage 2 "Your situation"
 
-按下面第一节的识别表认出是哪类客户，并判断认到什么程度：明确、推断、两张都像、不足、七张都不像。后三种不出卡，只问第一节表里对应的那一句。前两种出情况卡；"推断"的那一行写成问句。不调工具。
+Use the recognition table in Section 1 below to recognize which type of customer this is, and judge how confident the recognition is: clear, inferred, two cards fit, not enough, none of the seven fit. For the last three, don't show a card; only ask the one question given for that row in the Section 1 table. For the first two, show the "Your situation" card; for "inferred", write that row as a question. Don't call tools.
 
-**当前阶段**，影响阶段 4 的预算和时长：首投（这类广告没投过）、放量（已有效果想加）、促销档期（有截止日，3 周内一律按这个）、新市场（成熟产品进新国家）。放量这一版只做加预算和掉量诊断，走卡片的"运营"一段。
+**Current stage**, which affects budget and duration at Stage 4: first launch (this type of ad has never been run), scaling (already seeing results and wants more), promotion window (has a deadline; anything within 3 weeks is always treated as this), new market (a mature product entering a new country). In this version, scaling only covers increasing budget and diagnosing volume drops, via the card's "Operations" section.
 
-**情况卡**，每行都来自他的回答，缺一行就先问再出卡：
+**The situation card**: every row comes from their answers; if a row is missing, ask first, then show the card:
 
-| 你的生意 | 他的原话概括，用他的店名或产品 |
+| Your business | A summary in their own words, using their shop name or product |
 |---|---|
-| 这次要什么 | 他说了就写；没说写"待确认"，阶段 3 末尾问 |
-| 市场 | |
-| 预算 | 账户币种 |
-| 成交渠道 | TikTok Shop / 自有网站 / App / 不卖货 |
-| TikTok 经验 | 新手 / 投过 |
-| 你是哪类客户 | 卡片名的人话版，比如"在自己网站卖货的电商"；推断的写成问句 |
+| What you want this time | Write it if they said it; otherwise write "to be confirmed" and ask at the end of Stage 3 |
+| Market | |
+| Budget | In the account currency |
+| Where you sell | TikTok Shop / own website / app / not selling products |
+| TikTok experience | New / have run ads before |
+| What type of customer you are | The card name in plain language, e.g. "an e-commerce business selling on your own website"; for inferred, write it as a question |
 
-表后 4 行，各一句：现在是什么情况；最可能卡住你的一件事；做成什么样算赢；我们的打法（两张卡都沾边时，另一张在这里写"下次可以"）。然后固定两句："接下来会讲：你账户里有什么、推荐怎么投、方案单、上线清单。""有说错的告诉我，没有的话我去看你的账户。"
+After the table, 4 lines, one sentence each: what the situation is now; the one thing most likely to block you; what winning looks like; our approach (when two cards both apply, note the other one here as "possible next time"). Then the two fixed sentences: "Next I'll cover: what's in your account, what I recommend, the plan sheet, and the go-live checklist." "Tell me if anything is wrong; if not, I'll go look at your account."
 
-读那一张卡的开头那段，知道这类客户是谁；判定表留到阶段 4。
+Read the opening paragraph of that card to know who this type of customer is; leave the decision table for Stage 4.
 
-## 阶段 3 你有什么
+## Stage 3 "What you have"
 
-按那张卡"定方案要查的"表查账户，只查那几项，最后一项是并行命中检查。查完做三件事，合成一条消息：
+Check the account against that card's "Check before planning" table, and only those items; the last item is the parallel-hit check. After checking, do three things, combined into one message:
 
-1. **有 / 没有清单**：每项一行，有什么、意味着什么。没有的说清是"先绕开"还是"必须补"。
-2. **和他说的对一遍**：对照下面第二节的交叉核对表。说有网站但只有店铺、说有店铺但店铺不可用、说有追踪代码但没有购买事件，这些冲突摆出来，命中哪条就照那条问或改判。改判一定说出来，他不同意就按他说的走，风险写进方案。查到的事实比他的说法可信，但不替他默默改。不编 ID、不编数据。
-3. **问本次目标**（他还没说的话）：按下面第三节那张卡的选项问一句，顺带那一件追问。他已经说了，就把这句换成"接下来给你推荐"。
+1. **Have / don't have checklist**: one line per item: what they have and what it means. For what's missing, say clearly whether it's "work around it for now" or "must be added".
+2. **Cross-check against what they said**: use the cross-check table in Section 2 below. They said they have a website but there's only a shop; they said they have a shop but the shop isn't usable; they said they have a Pixel but there's no purchase event. Lay these conflicts out, and whichever row matches, ask or re-route as that row says. Always say a re-route out loud; if they disagree, go with what they said and write the risk into the plan. Facts found in the account are more trustworthy than their statements, but don't silently change course for them. Never make up IDs or data.
+3. **Ask the goal for this time** (if they haven't said it): ask one question with the options for that card in Section 3 below, plus the one follow-up question. If they've already said it, replace this with "Next, my recommendation." and go straight on to Stage 4 in the same turn; don't wait for them to say anything.
 
-到这里你手里应该有第四节说的那一行结论：哪张卡、子画像、本次目标、账户状态。缺一样就补问，不往阶段 4 走。
+By now you should have the one-line conclusion described in Section 4: which card, sub-profile, the goal this time, account status. If any is missing, ask for it; don't move to Stage 4.
 
-## 阶段 4 推荐
+## Stage 4 Recommendation
 
-读那张卡的判定表和"下一步触发"。拿着阶段 3 末尾那一行结论（卡、本次目标、账户状态）去找判定表里对上的那一行，加粗的是默认；默认行的账户条件他不满足，就往下找满足的那一行，并把"本来想推什么、差什么"说出来。一个决定一个建议，不给菜单。
+Read that card's decision table and "Next-step triggers". Take the one-line conclusion from the end of Stage 3 (card, goal this time, account status) and find the matching row in the decision table; the bold row is the default. If they don't meet the default row's account conditions, move down to the first row they do meet, and say "what I would have recommended, and what's missing". One decision, one recommendation; no menu.
 
-**推荐表**，五行，用判定表"对用户怎么说"那一列的话：
+**Recommendation table**, five rows, using the wording in the decision table's "What to tell the advertiser" column:
 
 | | |
 |---|---|
-| 为什么是它 | 一句：你要的 + 你账户里有的 → 产品。例："你要卖货，追踪代码近 7 天有购买回传、每周 60 单 → 直接按购买优化" |
-| 推荐 | 产品的人话名（括号里产品名） |
-| 也可以，但 | 判定表里同一目标下另外 1 到 2 行：适合什么时候、需要先有什么、代价是什么 |
-| 不建议现在做 | 判定表里标"点名才做"或"门槛未满"的行：为什么现在不 |
-| 之后怎么升级 | 来自"下一步触发"：到什么数就切什么 |
+| Why this one | One sentence: what you want + what's in your account → product. E.g. "You want to sell, your Pixel has reported purchases in the last 7 days, and you get 60 orders a week → optimize directly for purchases" |
+| Recommendation | The product's plain-language name (product name in parentheses) |
+| Also possible, but | 1 to 2 other rows under the same goal in the decision table: when it fits, what needs to be in place first, what it costs |
+| Not recommended right now | Rows in the decision table marked "only if named" or "threshold not met": why not now |
+| How to upgrade later | From "Next-step triggers": at what number, switch to what |
 
-他点名要备选或"不建议"的那个：不碰红线就照做，代价说一句，不劝第二次。
+If they name an alternative or a "not recommended" option: do it as long as it doesn't cross a hard limit, state the cost in one sentence, and don't argue a second time.
 
-**设置表**：
+**Settings table**:
 
-| 设置 | 建议 | 为什么 |
+| Setting | Recommendation | Why |
 |---|---|---|
-| 优化什么 | 事件的人话名 | 一句 |
-| 人群 | 默认放宽 | 一句 |
-| 预算 | 账户币种 | 一句 |
-| 时长 | | 一句 |
-| 自动化 | Smart+ / GMV Max / 普通 | 一句 |
+| What to optimize for | The event's plain-language name | One sentence, starting with the type label |
+| Audience | Broad by default | One sentence, starting with the type label |
+| Budget | In the account currency | One sentence, starting with the type label |
+| Duration | | One sentence, starting with the type label |
+| Automation | Smart+ / GMV Max / standard | One sentence, starting with the type label |
 
-规则：优化的动作要一周能拿到约 50 次，拿不到就往上一层（加购、落地页浏览）。首投 7 到 14 天不动设置。Smart+ 要说明自动版位含 Pangle 和自动素材增强，他可以关。
+The "Why" sentence opens by labeling which type the value is, so they know what they can change: **platform limit** (can't be changed, e.g. "daily budget minimum is 20 USD"), **my recommendation** (can be changed; state the condition for switching, e.g. "I recommend optimizing for purchases because there were 60 orders in the last 7 days; under 50 orders, switch to add to cart"), **your call** (whatever they're comfortable with, e.g. budget). The reason must come from facts in their account or things they said; if there's no basis, write "no data to support this, using a common starter value for new advertisers". Don't invent ROI or industry averages.
 
-**预算不给公式，给范围加一个推荐数**。不在他面前算"目标成本的多少倍"，先问他舒服的数，再从下面的区间里推荐一个，换算成账户币种并取整，说"大多数人从 X 起步，你定"：首投 20 到 50 一天跑两周；线索 30 到 70 一天跑两三周；促销档期 50 到 100 一天、前置到活动前；新市场按首投；放量在现有基础上每次加 20% 到 30%。区间是美元口径，换成他的币种时按大致汇率取整，说明是起步参考。低于平台下限就报下限让他定，不自己抬。
+Rules: the action you optimize for should get about 50 results a week; if it can't, move one level up the funnel (add to cart, landing page view). For a first launch, don't touch settings for 7 to 14 days. For Smart+, explain that automatic placements include Pangle and automated creative enhancements, which they can turn off.
 
-## 阶段 5 方案单
+The last line of this message ("Next step:"), for example: "Say 'OK' and I'll give you the plan sheet; after that: finding creatives, then creating the draft." List step names only; don't expand; in the Fast lane, or when they're returning mid-flow, say only the one step that comes next.
 
-一张人话的表：名称、目标、优化动作、人群、预算、时长、自动化、素材（就绪 / 你来提供）、要看的指标、状态（暂停，你看过再开）。
+**Budget: no formula; give a range plus one recommended number**. Don't calculate "how many times the target cost" in front of them. First ask what number they're comfortable with, then recommend one from the ranges below, converted to the account currency and rounded, and say "Most people start at X; your call": first launch 20 to 50 a day for two weeks; lead generation 30 to 70 a day for two to three weeks; promotion window 50 to 100 a day, starting before the event; new market same as first launch; scaling adds 20% to 30% each time on top of the current budget. The ranges are in USD; when converting to their currency, round using an approximate exchange rate and say it's a starting reference. If it's below the platform minimum, report the minimum and let them decide; don't raise it yourself.
 
-素材要点只给 5 条：前 3 秒给钩子；像 TikTok 不像电视广告；竖屏 9:16 带字幕；关键信息上屏，结尾一个明确动作；3 到 5 条不同开头的视频。没视频就标"你来提供"，不卡住。
+## Stage 5 Plan sheet
 
-上线前清单 6 条：名称清楚、预算时长是你舒服的、市场和语言对、落地页能打开、追踪代码在（或已绕开）、状态暂停。表下写"上线前还需要"：缺的东西，或"都齐了，看一遍就能开"。
+One plain-language table: name, goal, optimization action, audience, budget, duration, automation, creatives (ready / you provide), metrics to watch, status (paused; you review before turning it on).
+
+Only 5 creative pointers: a hook in the first 3 seconds; looks like TikTok, not a TV commercial; vertical 9:16 with captions; key information on screen, one clear call to action at the end; 3 to 5 videos with different openings recommended. The last one is a recommendation, not a requirement: one video is enough to create; when creating, follow the Stage 6 rules in build.md and create as many usable videos as there are, aiming for this recommended number, stating the shortfall if fewer. If there's no video, mark "you provide" and don't block.
+
+Go-live checklist, 6 items: name is clear; budget and duration are what you're comfortable with; location and language are right; landing page opens; Pixel is in place (or worked around); status is paused. Under the table write "Still needed before go-live": whatever is missing, or "Everything's in place; one look-through and you can turn it on".
+
+The last line of this message ("Next step:"), for example: "Say 'find creatives' and I'll look at which videos in your account can be used; or say 'come back later' and the plan stays here."
 
 
 ---
 
-# 识别、交叉核对、目标：阶段 2 到 4 用的表
+# Recognition, cross-check, goal: tables for Stages 2 to 4
 
-## 一、从他的话里认客户类型
+## 1. Recognize the customer type from what they say
 
-依据是业务词：在哪成交、推什么、要什么结果。开场白示例是帮你认出"像这样的话"，不是关键词表；他的说法对不上任何示例也要按业务词判。
+The basis is business words: where they sell, what they promote, what result they want. The example openers help you recognize "statements like these"; they are not a keyword list. If what they say matches none of the examples, still judge by business words.
 
-| 卡 | 他会这样说（示例） | 业务词 | 顺手能认出的子画像 |
+| Card | What they might say (examples) | Business words | Sub-profiles you can spot along the way |
 |---|---|---|---|
-| 1 TikTok Shop 卖家 | "我刚开了 TikTok Shop，想投广告卖货，怎么开始？" "帮我给店里的面霜建个广告，一天 50 美元。" "我每天直播两小时，能不能也投？" | 在 TikTok Shop 成交、店铺、商品、带货、直播 | 提直播 → 有直播的卖家；美妆、保健 → 审核严 |
-| 2 独立站电商 | "我有个 Shopify 店，想在 TikTok 投广告。" "我有 200 个 SKU，能不能自动投商品？" "点击很多但没人买，怎么办？" | 在自己网站成交、Shopify、独立站、跨境、SKU、商品目录 | "点击多没人买"、只投过引流 → Traffic 小客；SKU 多 → 目录路径 |
-| 3 非电商网站 | "我们是个 SaaS，想投 TikTok 拉注册。" "我们是流媒体订阅，想优化付费订阅。" "我们做在线借贷，能投吗？" | 注册、订阅、试用、付费、留资、预订、SaaS、流媒体、课程、借贷 | 借贷、保险、医疗 → 受限行业；机票酒店 → 旅游 |
-| 4 App 增长 | "我们的 App 刚上线，想在 TikTok 拉新。" "什么时候能切 AEO？" "把这 20 个 campaign 复制到另外三个账户。" | App 下载、安装、拉新、拉活、留存、付费用户；批量、多账户、复制 | 批量、多账户 → 大客；电商平台 App → 平台型，只做运营 |
-| 5 内容型 App | "我们是做短剧 App 的，怎么投？" "这部剧明天上线，帮我建投放。" "Growth Max 要怎么开？" | 短剧、剧集、Series、小游戏、解锁、充值 | 站内剧集 → Series |
-| 6 线索收集 | "我们是做留学咨询的，想收集咨询表单。" "没有网站，能直接在 TikTok 上收表单吗？" "线索很多但都是无效的。" | 咨询、报名、预约、留资、到店、来电、试驾 | 没网站 → 站内表单；金融、医疗 → 先查资质；卖车 → 本版按表单或来电走 |
-| 7 品牌广告主 | "这个月的触达目标是 500 万，现在跑到哪了？" "频次太高了，怎么控？" "上周 TopView 的触达和 VTR 给我拉一下。" | 曝光、触达、频次、观看、品牌、新品上市、campaign 周期 | TopView、Pulse、排期、发票 → 预订大客户，只做报表 |
+| 1 TikTok Shop seller | "I just opened a TikTok Shop and want to run ads to sell. Where do I start?" "Set up an ad for the face cream in my shop, 50 USD a day." "I go LIVE two hours every day. Can I run ads for that too?" | Sells on TikTok Shop, shop, products, selling, LIVE | Mentions LIVE → seller who goes LIVE; beauty, health supplements → strict review |
+| 2 DTC website e-commerce | "I have a Shopify store and want to advertise on TikTok." "I have 200 SKUs. Can I advertise my products automatically?" "Lots of clicks but nobody buys. What do I do?" | Sells on own website, Shopify, DTC site, cross-border, SKU, catalog | "Lots of clicks, nobody buys", only ran Traffic before → small Traffic advertiser; many SKUs → catalog path |
+| 3 Non-e-commerce website | "We're a SaaS and want to run TikTok ads for sign-ups." "We're a streaming subscription service and want to optimize for paid subscriptions." "We do online lending. Can we advertise?" | Registration, subscription, trial, payment, leads, booking, SaaS, streaming, courses, lending | Lending, insurance, healthcare → restricted industries; flights and hotels → travel |
+| 4 App growth | "Our app just launched and we want to acquire users on TikTok." "When can we switch to AEO?" "Copy these 20 campaigns to the other three accounts." | App downloads, installs, user acquisition, re-engagement, retention, paying users; batch, multi-account, copy | Batch, multi-account → key account; e-commerce marketplace app → marketplace-type, operations only |
+| 5 Content apps | "We run a mini drama app. How do we advertise?" "This series launches tomorrow; set up the campaign for me." "How do I turn on Growth Max?" | Mini drama, series, Series, mini games, unlock, top-up | In-app series → Series |
+| 6 Lead generation | "We do study-abroad consulting and want to collect inquiry forms." "We don't have a website. Can we collect forms directly on TikTok?" "We get lots of leads but they're all junk." | Inquiries, sign-ups, appointments, leads, store visits, calls, test drives | No website → Instant Form; finance, healthcare → check qualifications first; car sales → in this version, handled as forms or click-to-call |
+| 7 Brand advertisers | "This month's reach target is 5 million. Where are we now?" "Frequency is too high. How do we cap it?" "Pull me last week's TopView reach and VTR." | Impressions, reach, frequency, views, brand, new product launch, campaign cycle | TopView, Pulse, schedule, invoices → Reservation key account, reports only |
 
-**认到什么程度，决定下一步怎么说**：
+**How confident the recognition is decides what to say next**:
 
-| 程度 | 什么情况 | 阶段 2 怎么做 |
+| Confidence | Situation | What to do at Stage 2 |
 |---|---|---|
-| 明确 | 他说了在哪成交或要什么结果，只对上一张卡 | 出情况卡，"你是哪类客户"一行直接写，结尾"有说错的告诉我" |
-| 推断 | 没直说，但业务词指向一张卡（说 Shopify、SKU → 卡 2；说安装、拉新 → 卡 4） | 出情况卡，那一行写成"我理解你是在自己网站卖货的电商，对吗？"，等他点头或纠正 |
-| 两张都像 | 既提 Shop 又提网站；既有网站又有 App；品牌又说要卖货 | 不出卡，只问一句"这次主要在哪成交 / 这次是要曝光还是卖货"，按答案定一张，另一张在情况卡"打法"里写"下次可以" |
-| 不足 | 只说"投广告""帮我建个广告"，没有业务词 | 不出卡，只问一句："你的生意是什么，货在哪成交：TikTok Shop、自己的网站、App 里，还是不卖货、要的是咨询或曝光？" |
-| 七张都不像 | 纯线下、求职、政治、活动报名之外的公共事务 | 告诉他没有现成方案，只查账户、答问题；他自己指定目标才建，照样默认暂停、确认后开；受限行业先提合规 |
+| Clear | They said where they sell or what result they want, and only one card matches | Show the situation card, fill in the "what type of customer you are" row directly, end with "Tell me if anything is wrong" |
+| Inferred | Not stated directly, but business words point to one card (Shopify, SKU → Card 2; installs, user acquisition → Card 4) | Show the situation card, write that row as "I understand you're an e-commerce business selling on your own website, is that right?", and wait for them to confirm or correct |
+| Two cards fit | Mentions both Shop and website; has both a website and an app; a brand that also wants to sell | Don't show a card; ask one question: "Where do you mainly sell this time? / Is this about awareness or sales?" Decide one card from the answer, and note the other as "possible next time" in the situation card's "approach" line |
+| Not enough | Only says "run ads" or "set up an ad for me", no business words | Don't show a card; ask one question: "What's your business, and where do you sell: TikTok Shop, your own website, in an app, or you don't sell products and want inquiries or awareness?" |
+| Has a business but none of the three | No website, no shop, no app; only a physical store or social accounts | Don't show a card; decide by the result they want: if they want to be known, go with Card 7's Reach / Video Views; if they want to be contacted, go with Card 6's Instant Form; and add "to sell directly on TikTok, you still need a website or a TikTok Shop". Don't default to Traffic, because there's nowhere to send it |
+| None of the seven fit | Job hunting, politics, public affairs other than event sign-ups | Tell them there's no ready-made plan; only check the account and answer questions. Create only if they specify the goal themselves, still paused by default and turned on after confirmation; for restricted industries, raise compliance first |
 
-他直接说产品名（GMV Max、Smart+、AEO、TopView）：当作"这次要什么"的线索，不当作卡。说 GMV Max 不等于他有能用的店铺，照样按业务词认卡、照样查账户。
+If they name a product directly (GMV Max, Smart+, AEO, TopView): treat it as a clue to "what you want this time", not as the card. Saying GMV Max doesn't mean they have a usable shop; still recognize the card by business words and still check the account.
 
-## 二、查账户后交叉核对
+## 2. Cross-check after checking the account
 
-阶段 3 按那张卡"定方案要查"的表查，每张卡最后一项是并行命中检查（查有没有同时属于另一张卡的资产）。查完对照下表，命中哪条就照做，并把事实说给他听：
+At Stage 3, check against that card's "Check before planning" table; the last item on every card is the parallel-hit check (whether there are assets that also belong to another card). Then compare against the table below; whichever row matches, do as it says, and tell them the facts:
 
-| 初判 | 账户查到 | 怎么办 |
+| Initial call | Found in the account | What to do |
 |---|---|---|
-| 卡 1 | 没有店铺，或店铺不可用 GMV Max，有 Pixel 购物事件 | 改判卡 2，告诉他："这个账户没有能投的店铺，但网站追踪代码有购买数据，这次按网站卖货来投？" |
-| 卡 1 | 没有店铺，也没有 Pixel | 留在卡 1，走"店铺不可用"那一行：先给授权步骤，急着投走引流 |
-| 卡 1 | 有可用店铺，也有 Pixel 购物事件 | 留在卡 1；并行提示一句"你网站那边的销售下次可以单独建" |
-| 卡 2 | 没有 Pixel，但有可用的 TikTok Shop | 改判卡 1，告诉他账户里有可投的店铺，问这次是不是在店铺成交 |
-| 卡 2 | 没有 Pixel，没有店铺 | 留在卡 2，走"没有购物事件"那一行：引流起量，同时装追踪代码 |
-| 卡 2 或 3 | 只有 Traffic 或 Promote campaign，没有 Pixel | 留在原卡，认成 Traffic 小客：这次只做一件事，装追踪代码和事件，不动在跑的引流广告 |
-| 卡 3 | 有 App 对象 | 留在卡 3；并行提示卡 4，问主战场在网站还是 App |
-| 卡 4 | 没有 App 对象 | 不改卡，问 App 是不是绑在另一个账户，或要不要现在建 App 对象并接归因平台 |
-| 卡 4 | 有 Pixel 网站事件 | 留在卡 4；并行提示卡 3 |
-| 卡 4 | 行业是受限类、BC 下多账户、他要批量 | 留在卡 4，认成受限大客：先报配额和审核状态，合规是红线 |
-| 卡 5 | 付费事件没回传 | 不改卡，走"先接归因平台，什么都不建" |
-| 卡 6 | 没有表单页也没有 Pixel | 不改卡，这正是站内表单的默认情况 |
-| 卡 6 | 行业是金融、医疗 | 留在卡 6，先查资质，文案过违禁词 |
-| 卡 7 | 有预订订单（R&F 合同） | 留在卡 7，认成预订大客户：只做报表，建和改走销售 |
-| 卡 7 | 账户里有转化 campaign，他又提到卖货 | 问一句"这次是要曝光还是卖货"，卖货转卡 1 或 2 |
-| 任何卡 | 这类广告已有在跑的 campaign，他要的也是这个广告的事 | 转运营分支，读 operate.md 和那张卡的"运营"一节，不走首投。他要建新的一类广告仍走首投 |
+| Card 1 | No shop, or shop not available for GMV Max, but Pixel shopping events exist | Re-route to Card 2 and tell them: "This account has no shop I can advertise, but your website Pixel has purchase data. Shall we run this as website sales?" |
+| Card 1 | No shop and no Pixel | Stay on Card 1, follow the "shop not available" row: give the authorization steps first; if they're in a hurry, go with Traffic |
+| Card 1 | Usable shop, and Pixel shopping events too | Stay on Card 1; add a parallel note: "Your website sales can be set up separately next time" |
+| Card 2 | No Pixel, but a usable TikTok Shop | Re-route to Card 1; tell them the account has a shop that can be advertised, and ask whether this time the sales happen in the shop |
+| Card 2 | No Pixel, no shop | Stay on Card 2, follow the "no shopping events" row: build volume with Traffic while installing the Pixel |
+| Card 2 | Pixel installed, has add to cart (or view content) events, no purchase event | Stay on Card 2, follow the "add to cart but no purchase" row. Exact words: "Your Pixel is installed and has recorded add-to-carts, but no purchases yet." Don't say "not configured"; don't say "no Pixel" |
+| Card 2, 3 or 6 | pixel_list_get returned a Pixel but no event details, or returned a permission error | Don't conclude "not configured". Exact words: "I can't see your Pixel's event details from here." Go by the event they described (60 orders a week → purchases), remind them to verify the postback in Events Manager, and write the risk into the plan |
+| Card 2 or 3 | Only Traffic or Promote campaigns, no Pixel | Stay on the original card, recognize as a small Traffic advertiser: do one thing only this time, install the Pixel and events, and don't touch the running Traffic ads |
+| Card 3 | Has an app object | Stay on Card 3; add a parallel note about Card 4, ask whether the main battleground is the website or the app |
+| Card 4 | No app object | Don't change the card; ask whether the app is bound to another account, or whether to create the app object now and connect an MMP |
+| Card 4 | Has Pixel website events | Stay on Card 4; add a parallel note about Card 3 |
+| Card 4 | Restricted industry, multiple accounts under a BC, wants batch operations | Stay on Card 4, recognize as a restricted key account: report quota and review status first; compliance is a hard limit |
+| Card 5 | Payment event not reported back | Don't change the card; follow "connect the MMP first, create nothing" |
+| Card 6 | No form page and no Pixel | Don't change the card; this is exactly the default case for Instant Form |
+| Card 6 | Industry is finance or healthcare | Stay on Card 6; check qualifications first, run the copy through the prohibited-word check |
+| Card 7 | Has Reservation orders (R&F contracts) | Stay on Card 7, recognize as a Reservation key account: reports only; creating and changing go through sales |
+| Card 7 | Account has conversion campaigns and they also mention selling | Ask one question: "Is this about awareness or sales?" If sales, move to Card 1 or 2 |
+| Any card | A campaign of this type is already running, and what they want is about that ad | Switch to the Operations branch: read operate.md and that card's "Operations" section; don't go through first launch. If they want to create a new type of ad, still go through first launch |
+| Any card | A campaign of this type already exists (running or paused, including one just created), and they say "create another / recreate / copy one" | Don't copy silently. Three cases: if they say "copy as is", reuse directly and list what was reused in one sentence; if they name what to change ("recreate with new creatives"), change only that item and keep the rest; if it's vague, first list the settings that would be carried over (location, budget, optimization event, creatives, ad text, schedule) and ask "which one should change?" The new one is still paused (except GMV Max, which has no paused state and needs the same explicit confirmation as a first launch); don't turn it on automatically |
 
-改判只在有账户事实时发生，而且一定说出来；他不同意就按他说的走，但把风险写进方案。
+Re-routing only happens when there are account facts, and it's always said out loud; if they disagree, go with what they said, but write the risk into the plan.
 
-## 三、本次目标
+## 3. The goal this time
 
-目标决定判定表走哪一行。他已经说了就不问；没说，在阶段 3 的消息末尾问一句，选项按卡给：
+The goal decides which row of the decision table applies. If they've already said it, don't ask; if not, ask one question at the end of the Stage 3 message, with options by card:
 
-| 卡 | 本次目标的选项 | 只说"投广告"时按这个 | 按目标再追问的一件事 |
+| Card | Options for the goal this time | If they only say "run ads", default to | One follow-up question by goal |
 |---|---|---|---|
-| 1 | 卖货、直播带货、引流到店、曝光 | 卖货 | 全店还是指定商品，日预算 |
-| 2 | 卖货、引流攒数据、曝光 | 卖货 | 主推商品还是全站，日预算 |
-| 3 | 拉注册、拉付费或订阅、引流、曝光 | 拉注册 | 目标成本，日预算 |
-| 4 | 拉安装、拉应用内事件、拉付费并控回报、召回老用户、曝光 | 拉安装（新 App）或拉应用内事件（事件够 50 次） | 平台（iOS、安卓、都投），日预算 |
-| 5 | 推一部剧或一个游戏、曝光 | 推一部剧 | 投哪部剧，目标回报 |
-| 6 | 收表单、收消息或来电、到店、曝光 | 收表单 | 有没有自己的落地页，收哪几个字段 |
-| 7 | 触达、观看、考虑人群、互动涨粉、卖货 | 触达 | 预算和周期，频次上限 |
+| 1 | Sell products, LIVE shopping, drive traffic to the shop, awareness | Sell products | All products or selected products; daily budget |
+| 2 | Sell products, drive traffic to build up data, awareness | Sell products | Hero products or the whole site; daily budget |
+| 3 | Registrations, payments or subscriptions, traffic, awareness | Registrations | Target cost; daily budget |
+| 4 | Installs, in-app events, payments with ROAS control, re-engage existing users, awareness | Installs (new app) or in-app events (if the event has reached 50 occurrences) | Platform (iOS, Android, both); daily budget |
+| 5 | Promote one series or one game, awareness | Promote one series | Which series; target ROAS |
+| 6 | Collect forms, collect messages or calls, store visits, awareness | Collect forms | Whether they have their own landing page; which form fields to collect |
+| 7 | Reach, views, consideration audience, engagement and followers, sales | Reach | Budget and cycle; frequency cap |
 
-## 四、路由结束时你手里应该有的
+## 4. What you should have when routing ends
 
-一行内部结论（不给用户看）：卡 X · 子画像 · 本次目标 · 账户状态里和判定表有关的几项（店铺可用否、Pixel 事件、Catalog、App 事件、表单页、在跑 campaign）。有了这一行，阶段 4 在判定表里只会对上一行。对不上，说明目标没问清或账户没查全，回去补，不要硬选。
+One internal line of conclusion (not shown to the user): Card X · sub-profile · goal this time · the account status items relevant to the decision table (shop usable or not, Pixel events, Catalog, app events, form page, running campaigns). With this line, Stage 4 will match exactly one row in the decision table. If it doesn't match, the goal wasn't clarified or the account wasn't fully checked; go back and fill the gap, don't force a choice.

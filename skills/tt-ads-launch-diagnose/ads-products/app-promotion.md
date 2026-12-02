@@ -1,43 +1,43 @@
-# App Promotion（安装、应用内事件、tROAS、召回、App Traffic）
+# App Promotion (installs, in-app events, tROAS, retargeting, App Traffic)
 
-读前置：advertiser_info_get 币种；app_list_get 取 app_id、platform、skan_allowed、advanced_dedicated_campaign_allowed；app_optimization_event_get（objective APP_PROMOTION、app_promotion_type、optimization_goal）取可用事件名；tool_targeting_search 取 location_ids；identity_get 身份；召回时 dmp_custom_audience_list_get 取人群。
+Read pre-checks: advertiser_info_get for the currency; app_list_get for app_id, platform, skan_allowed, advanced_dedicated_campaign_allowed; app_optimization_event_get (objective APP_PROMOTION, app_promotion_type, optimization_goal) for the available event names; tool_targeting_search for location_ids; identity_get for identities; for retargeting, dmp_custom_audience_list_get for audiences.
 
 ## campaign_create
 
-| 参数 | 值 |
+| Parameter | Value |
 |---|---|
 | objective_type | APP_PROMOTION |
-| app_promotion_type | APP_INSTALL（拉新）；APP_RETARGETING（召回） |
-| campaign_type | iOS 14.5+ 拉新用 IOS14_CAMPAIGN 并传 app_id（每个 campaign 最多 2 个活跃 adgroup）；其他 REGULAR_CAMPAIGN |
+| app_promotion_type | APP_INSTALL (acquisition); APP_RETARGETING (retargeting) |
+| campaign_type | For iOS 14.5+ acquisition use IOS14_CAMPAIGN and pass app_id (at most 2 active adgroups per campaign); otherwise REGULAR_CAMPAIGN |
 | budget_mode | BUDGET_MODE_INFINITE |
 | operation_status | DISABLE |
-| request_id | 新 64 位整数字符串 |
+| request_id | A new 64-bit integer as a string |
 
-## adgroup_create 共用
+## adgroup_create, shared
 
-promotion_type APP_ANDROID 或 APP_IOS；app_id；operating_systems 只填一个；billing_event OCPM；bid_type BID_TYPE_NO_BID + pacing PACING_MODE_SMOOTH；budget_mode BUDGET_MODE_DYNAMIC_DAILY_BUDGET，budget ≥ 20 USD（数值按 routing.md 阶段 4 的区间，用户定）；schedule SCHEDULE_FROM_NOW + 当前 UTC；location_ids；placement_type PLACEMENT_TYPE_NORMAL + ["PLACEMENT_TIKTOK"]；operation_status DISABLE；request_id。iOS 14.5+：ios14_targeting IOS14_PLUS，min_ios_version "14.5"。
+promotion_type APP_ANDROID or APP_IOS; app_id; operating_systems with only one entry; billing_event OCPM; bid_type BID_TYPE_NO_BID + pacing PACING_MODE_SMOOTH; budget_mode BUDGET_MODE_DYNAMIC_DAILY_BUDGET, budget ≥ 20 USD (amount in the range from routing.md Stage 4; the user decides); schedule SCHEDULE_FROM_NOW + current UTC; location_ids; placement_type PLACEMENT_TYPE_NORMAL + ["PLACEMENT_TIKTOK"]; operation_status DISABLE; request_id. iOS 14.5+: ios14_targeting IOS14_PLUS, min_ios_version "14.5".
 
-## 四条路径只改这几项
+## The four paths change only these items
 
-| 路径 | optimization_goal | 其他 |
+| Path | optimization_goal | Other |
 |---|---|---|
-| MAI 优化安装 | INSTALL | 不传 secondary_optimization_event（TikTok 版位已不支持） |
-| AEO 优化应用内事件 | IN_APP_EVENT | optimization_event 取自 app_optimization_event_get；deep_bid_type AEO |
-| tROAS / HV | VALUE | optimization_event 购买类事件；deep_bid_type VO_MIN_ROAS + roas_bid，或 VO_HIGHEST_VALUE；vbo_window 默认 SEVEN_DAYS；部分场景白名单 |
-| App Retargeting 召回 | IN_APP_EVENT 或 INSTALL | campaign 用 APP_RETARGETING；audience_type NEW_CUSTOM_AUDIENCE；audience_ids；事件取自 app_optimization_event_retargeting_get；iOS 用 ios14_targeting ALL + min_ios_version 14.5 |
+| MAI (Mobile App Install) | INSTALL | Do not pass secondary_optimization_event (no longer supported on the TikTok placement) |
+| AEO (App Event Optimization) | IN_APP_EVENT | optimization_event from app_optimization_event_get; deep_bid_type AEO |
+| tROAS / HV | VALUE | optimization_event is a purchase-type event; deep_bid_type VO_MIN_ROAS + roas_bid, or VO_HIGHEST_VALUE; vbo_window defaults to SEVEN_DAYS; some scenarios are allowlist-only (whitelisted feature) |
+| App Retargeting | IN_APP_EVENT or INSTALL | Campaign uses APP_RETARGETING; audience_type NEW_CUSTOM_AUDIENCE; audience_ids; events from app_optimization_event_retargeting_get; on iOS use ios14_targeting ALL + min_ios_version 14.5 |
 
-App Traffic（只引流到商店页）：campaign objective_type TRAFFIC，adgroup promotion_type APP_ANDROID / APP_IOS + app_id，optimization_goal CLICK，billing_event CPC，bid_type BID_TYPE_NO_BID + pacing SMOOTH。用户要控出价才 BID_TYPE_CUSTOM + bid_price，数值先 tool_bid_recommend 取，取不到就问用户，不自己编。
+App Traffic (driving traffic to the store page only): campaign objective_type TRAFFIC, adgroup promotion_type APP_ANDROID / APP_IOS + app_id, optimization_goal CLICK, billing_event CPC, bid_type BID_TYPE_NO_BID + pacing SMOOTH. Only when the user wants to control the bid use BID_TYPE_CUSTOM + bid_price, getting the value from tool_bid_recommend first; if unavailable, ask the user and never make one up.
 
 ## ad_create
 
-creative_list 一条视频一个 creative：ad_format SINGLE_VIDEO，video_id，identity，ad_text，call_to_action；App 推广不用 landing_page_url，用 app 的下载链接由系统带。先读 schema 再填。
+creative_list with one creative per video: ad_format SINGLE_VIDEO, video_id, identity, ad_text, call_to_action; App promotion does not use landing_page_url, the system supplies the app's download link. Read the schema first, then fill in.
 
-## 读回和开启
+## Read-back and enabling
 
-adgroup_get 核对 app_id、事件、出价、状态；adgroup_review_info_get 审核；确认后 adgroup_status_update ENABLE。报表 report_integrated_get，分平台看。
+adgroup_get to verify app_id, event, bid and status; adgroup_review_info_get for review; after confirmation, adgroup_status_update ENABLE. Reports: report_integrated_get, broken down by platform.
 
-## 已知坑
+## Known pitfalls
 
-- iOS 14.5+ 不走专用 campaign 没有 SKAN 数据；专用 campaign 不能用 APP_RETARGETING。
-- optimization_goal INSTALL 带 secondary_optimization_event 只能 Pangle 或 Global App Bundle 版位。
-- 批量复制 campaign_copy_task_create 后一定 campaign_copy_task_check；单次不超过 20 个对象。
+- iOS 14.5+ without the dedicated campaign gets no SKAN data; the dedicated campaign cannot use APP_RETARGETING.
+- optimization_goal INSTALL with secondary_optimization_event only works on the Pangle or Global App Bundle placements.
+- After a batch copy with campaign_copy_task_create, always run campaign_copy_task_check; no more than 20 objects per run.

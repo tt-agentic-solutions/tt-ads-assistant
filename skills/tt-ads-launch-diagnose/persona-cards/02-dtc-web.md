@@ -1,67 +1,69 @@
-# 卡 2 · 独立站电商
+# Card 2 · DTC website e-commerce
 
-在自己网站卖货的 DTC 卖家（Shopify、自建站、跨境）。首投先保证 Pixel 事件，再建转化；只投过 Traffic、"点击多没人买"的小客也从这里进。
+DTC sellers who sell on their own website (Shopify, custom-built site, cross-border). For a first launch, secure Pixel events first, then build conversions. Small advertisers who have only run Traffic and say "lots of clicks but nobody buys" also enter here.
 
-## 判定表（本次目标 + 账户状态 → 产品）
+## Decision table (goal + account state → product)
 
-| 本次目标 | 账户状态 | 产品 | 说明 | 对用户怎么说 |
+| Goal | Account state | Product | Notes | What to tell the advertiser |
 |---|---|---|---|---|
-| 卖货（只说"投广告"也按这行问） | Pixel 有购物事件且 7 天内触发；catalog_get 有 Feed、SKU 多 | **目录购物广告（Smart+ 带 Catalog，见 ads-products/catalog-shopping.md）** | 默认 | 带商品目录的自动投放（Smart+ 目录广告）：SKU 多时系统自动挑商品展示，前提是商品目录已同步 |
-| 卖货 | Pixel 有购物事件；无 Catalog 或 SKU 少 | Website Conversions（非 Catalog） | | 网站转化广告：按网站上的购买优化，适合商品不多或没同步目录 |
-| 卖货 | Pixel 有购物事件但近 7 天没触发 | 用户自述每周 ≥ 50 单：仍按购买优化建，并提醒去 Events Manager 核对回传；不到 50 单：先按加购优化 | 按账户事实说明情况 | 你说每周有 60 单，但追踪代码近 7 天没收到购买，可以先按购买优化建，同时去后台核对回传 |
-| 卖货 | Pixel 没有购物事件，或没有 Pixel | Web Traffic（落地页浏览）起量，同时装 Pixel 补事件 | 不建转化 | 引流广告：先把人带到网站，让追踪代码攒到购买数据，之后再按购买优化 |
-| 卖货，要控回报 | 7 天 ≥ 20 次带金额购买，tool_vbo_status_check 通过 | VBO（在上面两种之上切 optimization_goal=VALUE） | 门槛未满不切 | 按回报优化（VBO）：系统优先找买得多的人，要先有 7 天 20 次带金额的购买 |
-| 卖货，成交在 TikTok Shop | gmv_max_store_list_get 有店铺 | 转卡 1 | 两张卡都适用，先问在哪成交 | 你在 TikTok Shop 成交的那部分，走店铺的自动卖货广告，下次可以单独建 |
-| 曝光 | 任意 | 品牌竞价，见卡 7 | | 只要曝光的话走品牌广告 |
+| Sell products (if they only say "run ads", ask along this row) | Pixel has shopping events fired within 7 days; catalog_get has a feed and many SKUs | **Catalog ads (Smart+ with Catalog, see ads-products/catalog-shopping.md)** | Default | Automated delivery with your product catalog (Smart+ Catalog Ads): with many SKUs the system picks which products to show automatically, as long as your catalog is synced. |
+| Sell products | Pixel has shopping events; no Catalog or few SKUs | Website Conversions (non-Catalog) | | Website Conversions ads: optimized for purchases on your site. Good when you have few products or no synced catalog. |
+| Sell products | Pixel has shopping events but none fired in the last 7 days | Advertiser reports ≥ 50 orders/week: still build optimized for purchase, and remind them to verify postback in Events Manager; under 50 orders: optimize for add to cart first | Describe the situation based on account facts | You said you get 60 orders a week, but your Pixel hasn't received a purchase in the last 7 days. We can build optimized for purchase now, and you check the postback in Events Manager at the same time. |
+| Sell products | Pixel has add to cart (ON_WEB_CART) but no purchase event | Website Conversions optimized for add to cart, while adding CompletePayment | Don't say "not set up"; add to cart is not purchase, so don't write it as purchase-optimized | Your Pixel is installed and has recorded add-to-carts, but no purchases yet. We'll start by optimizing for add to cart, you add the purchase event, and once there are 50 purchases in 7 days we switch to purchase. |
+| Sell products | Not even an add-to-cart event, or no Pixel | Web Traffic (Landing Page Views) to ramp up, while installing the Pixel and adding events | Don't build conversions; this is a bridge when events are missing, not the default for new advertisers | Traffic ads: bring people to your site first so the Pixel can collect purchase data, then switch to optimizing for purchase. |
+| Sell products | pixel_list_get returned no event details, or a permission error | Go by what they report: ≥ 50 orders/week → purchase, otherwise add to cart. If adgroup_create then rejects the event, fall back to add to cart or Traffic and say why | Don't conclude "not set up" | I can't see your Pixel's event details from here. Based on the 60 orders a week you mentioned, we'll build optimized for purchase, and you check in Events Manager that purchases are reporting back. |
+| Sell products, wants to control return | ≥ 20 purchases with value in 7 days, tool_vbo_status_check passes | VBO (switch optimization_goal=VALUE on top of the two options above) | Don't switch if the threshold isn't met | Value-Based Optimization (VBO): the system goes after people who spend more. It needs 20 purchases with value in 7 days first. |
+| Sell products, sales happen on TikTok Shop | gmv_max_store_list_get has a shop | Go to Card 1 | Both cards apply; first ask where the sale happens | For the part you sell on TikTok Shop, that's your shop's automated shopping ads. We can set that up separately next time. |
+| Awareness | Any | Brand auction, see Card 7 | | If you just want awareness, that's brand ads. |
 
-事件选择：优化购买（SHOPPING）要么 Pixel 近 7 天有购买回传，要么用户自述每周 ≥ 50 单；都不满足先优化加购（ON_WEB_CART）；连加购事件都没有走 Traffic。
+Event selection: optimize for purchase (SHOPPING) only if the Pixel has purchase postback in the last 7 days or the advertiser reports ≥ 50 orders/week; if neither, optimize for add to cart (ON_WEB_CART) first; without even an add-to-cart event, go Traffic.
 
-不默认推荐：事件没回传就建转化；一上来 VBO 或 Cost Cap；SKU 多却不用 Catalog。
+Not recommended by default: building conversions when events aren't reporting back; VBO or Cost Cap from day one; many SKUs without using Catalog.
 
-## 资产清单
+## Asset checklist
 
-定方案要查的（阶段 3"你有什么"这一步查）：
+Check before planning (Stage 3, the "What you have" step):
 
-| 检查 | 工具 | 缺了怎么办 |
+| Check | Tool | If missing |
 |---|---|---|
-| 账户、币种、余额 | advertiser_info_get | 余额 0：可以建，充值后再开 |
-| Pixel 和事件 | pixel_list_get | 没 Pixel：pixel_create 后给安装指引（Shopify 装 TikTok 应用即可）；有 Pixel 无购物事件：先补 ViewContent、AddToCart、CompletePayment，期间走 Traffic |
-| Catalog 和 Feed | catalog_get、diagnostic_catalog_get | 没 Catalog 且 SKU 多：建议先建（Shopify 应用自动同步）；Feed 报错先修 |
-| 在跑 campaign | campaign_get，objective_type 过滤 WEB_CONVERSIONS 和 TRAFFIC | 有：转运营分支（operate.md）；只有 App 等别的目标的 campaign 不算 |
-| 并行命中：有没有可用的 TikTok Shop | gmv_max_store_list_get | 有：routing.md 交叉核对，可能转卡 1 或并行提示 |
+| Account, currency, balance | advertiser_info_get | Balance 0: can still create; turn on after top-up |
+| Pixel and events | pixel_list_get | Describe one of four states, never mixed: (1) No Pixel: pixel_create, then give install instructions (on Shopify, installing the TikTok app is enough); run Traffic meanwhile; (2) Pixel exists with only view or add to cart, no purchase event: say "installed, recorded add-to-carts, no purchases yet", optimize for add to cart, have them add CompletePayment; (3) Purchase event exists but no activity in the last 7 days: follow the "none fired in the last 7 days" row in the decision table; (4) Tool returned no event details or a permission error: say "I can't see the event details from here", go by what they report, remind them to verify in Events Manager. Use the event names returned; don't guess |
+| Catalog and feed | catalog_get, diagnostic_catalog_get | No Catalog and many SKUs, three ways, pick by what they have: (a) a Shopify / WooCommerce / BigCommerce store: the TikTok app for that platform syncs the catalog and Pixel automatically (catalog_create's own notes link the apps; for Shopify it's apps.shopify.com/tiktok); (b) a product feed URL or CSV: get bc_id with bc_get, catalog_create (catalog_type ECOM, catalog_conf with region_code and currency), then catalog_feed_create with the feed URL or catalog_product_file_upload with the CSV, then catalog_eventsource_bind with the Pixel's pixel_code (the alphanumeric code, not the numeric pixel_id); catalog_product_upload also takes product objects directly, up to 5,000 per call; (c) neither: take the non-Catalog row, don't wait. Once it exists, confirm with catalog_get before taking the Catalog row. Feed errors: fix first |
+| Running campaigns | campaign_get, filter objective_type for WEB_CONVERSIONS and TRAFFIC | Yes: go to the Operations branch (operate.md); campaigns with other objectives only (App etc.) don't count |
+| Parallel hit: any eligible TikTok Shop | gmv_max_store_list_get | Yes: cross-check per routing.md; may go to Card 1 or add a parallel reminder |
 
-建之前才查的（阶段 7 建草稿之前查）：
+Check only before creating (Stage 7, before creating the draft):
 
-| 检查 | 工具 | 缺了怎么办 |
+| Check | Tool | If missing |
 |---|---|---|
-| 落地页可达 | tool_url_validate | 不可达先修 |
-| 身份和素材 | identity_get、identity_video_get、file_video_ad_search | 无素材：建 campaign 和 adgroup，ad 等素材到了再建；无身份：按 ads-products/web-conversions.md 的身份处理 |
-| VBO 资格（运营用） | tool_vbo_status_check | 不符合：继续 Conversions |
+| Landing page reachable | tool_url_validate | Unreachable: fix first |
+| Identity and creatives | identity_get, identity_video_get, file_video_ad_search (search by product name, store name) | Per build.md Stage 6, search first, then ask; create as many ads as usable creatives found, aiming for the plan sheet's recommended number. No creatives: create campaign and adgroup, create the ad when creatives arrive; no identity: follow the identity handling in ads-products/web-conversions.md |
+| VBO eligibility (for Operations) | tool_vbo_status_check | Not eligible: stay on Conversions |
 
-## 首投（这类广告在账户里还没建过）
+## First launch (no campaign of this type in the account yet)
 
-1. 目标和范围：网站、主推商品或全店、日预算、目标 CPA 或 ROAS、市场。用户不懂 Pixel 时一句话解释并代查。
-2. 阶段 3 查到的硬阻塞没解决不往下走；建之前再查"建之前才查"的几项。Pixel 事件决定走转化还是 Traffic；catalog_get 必须查，不能因为用户没提 Catalog 就跳过，查到有 Feed 才走 Catalog 行。
-3. 方案一句话：产品（判定表那一行）、优化事件、日预算（按 routing.md 阶段 4 的区间给范围加一个推荐数，不低于 20 USD）、市场、最低成本自动出价（Lowest Cost）、一个广告组起步。Smart+ 时一并说明自动版位含 Pangle 和自动素材增强，用户可以关。
-4. 确认后建，参数见 ads-products/web-conversions.md 或 web-traffic.md，全部 DISABLE。
-5. 读回 campaign、adgroup、ad；creative_ads_preview_create 给预览；adgroup_review_info_get 看审核。
-6. 确认后 adgroup_status_update 开启。告诉用户：次日看消耗和事件数，7 天看购买是否到 50 次，到了再改成按购买优化。
+1. Goal and scope: website, hero product or all products, daily budget, target CPA or ROAS, location. If the advertiser doesn't know what a Pixel is, explain in one sentence and check it for them.
+2. Don't proceed while any hard blocker found in Stage 3 is unresolved; before creating, run the "Check only before creating" items. Pixel events decide between conversions and Traffic; catalog_get must be checked and can't be skipped just because the advertiser didn't mention Catalog; take the Catalog row only when a feed is found.
+3. One-sentence plan: product (the matching decision-table row), optimization event, daily budget (give a range per the Stage 4 bands in routing.md plus one recommended number, not below 20 USD), location, Lowest Cost (no bid cap), start with one ad group. For Smart+, also mention that automatic placements include Pangle and automated creative enhancements, which the advertiser can turn off.
+4. Create after confirmation; parameters in ads-products/web-conversions.md or web-traffic.md, everything DISABLE.
+5. Read back campaign, adgroup, ad; creative_ads_preview_create for the preview; adgroup_review_info_get for review status.
+6. After confirmation, adgroup_status_update to turn on. Tell the advertiser: check spend and event counts the next day; at 7 days check whether purchases reached 50, then switch to purchase optimization.
 
-## 运营（已经有在跑的网站转化或引流广告，流程见 operate.md）
+## Operations (a Website Conversions or Traffic campaign is already running; flow in operate.md)
 
-这张卡特有的首因顺序，查完再按 operate.md 的通用顺序：
-1. 事件回传断：pixel_list_get 看购物事件 activity_status，有点击没购买先查这个
-2. 素材疲劳：creative_report_get，CTR 降、频次升
-3. 人群饱和：CPM 升、触达不涨，用 Lookalike 扩（dmp_custom_audience_lookalike_create）
-4. 出价过低或 Cost Cap 卡住：消耗上不去
+Primary-cause order specific to this card; check these first, then follow the general order in operate.md:
+1. Event postback broken: pixel_list_get, check activity_status of the shopping events; clicks but no purchases → check this first
+2. Creative fatigue: creative_report_get, CTR falling, frequency rising
+3. Audience saturation: CPM rising, reach flat; expand with Lookalike (dmp_custom_audience_lookalike_create)
+4. Bid too low or Cost Cap stuck: spend won't climb
 
-加量：7 天 CPA 稳定后 adgroup_budget_update 单次 ≤ 30%；预算加了量不涨就新建广告组扩人群；到"下一步触发"的数再切 VBO 或 Smart+（ads-products/smart-plus.md）。
+Scaling: once CPA is stable over 7 days, adgroup_budget_update ≤ 30% per change; if budget goes up but volume doesn't, create a new ad group to expand the audience; at the "Next-step triggers" numbers, switch to VBO or Smart+ (ads-products/smart-plus.md).
 
-不做：学习期换事件；只加预算不加素材；改在跑的广告组的事件或人群，要改就新建。
+Don't: change the event during the learning phase; add budget without adding creatives; change the event or audience of a running ad group (create a new one instead).
 
-## 下一步触发
+## Next-step triggers
 
-- 购买事件出学习期：7 天 ≥ 50 次且 CPA 稳定 → 转运营。
-- 浅层事件 7 天 ≥ 50 次 → 新建 adgroup 切 SHOPPING。
-- 7 天 ≥ 20 次带金额购买且 VBO 资格通过 → 新建 VBO adgroup。
-- Traffic 小客：Pixel 7 天内有购买回传 → 走首投建转化，不动在跑的 Traffic。
+- Purchase event exits the learning phase: ≥ 50 in 7 days with stable CPA → go to Operations.
+- Shallow event ≥ 50 in 7 days → create a new adgroup and switch to SHOPPING.
+- ≥ 20 purchases with value in 7 days and VBO eligibility passes → create a new VBO adgroup.
+- Small Traffic advertiser: Pixel has purchase postback within 7 days → follow First launch to build conversions; leave the running Traffic alone.

@@ -1,10 +1,10 @@
-# Growth Max（短剧、Series、小游戏）
+# Growth Max (mini dramas, Series, mini games)
 
-当前 TikTok Ads MCP 没有 Growth Max 的创建、更新工具（tool 列表里搜不到 growth max）。本版处理：
+The current TikTok Ads MCP has no tools for creating or updating Growth Max (searching the tool list for growth max finds nothing). How this version handles it:
 
-1. 资产确认走 MCP：app_list_get、app_optimization_event_get 看付费事件回传，identity_video_get、file_video_ad_search 看切片。
-2. 建投给 Ads Manager 步骤：App 推广 → Growth Max → 选类型（Mini Dramas / Series / Mini Games）→ 选剧集 → 预算和目标 ROAS 用系统推荐值 → 5 条以上切片 → 一部剧一个 campaign。建好后用 campaign_get 和 report_integrated_get 帮用户看。
-3. 用户要现在用 MCP 建：短剧 App 走 ads-products/app-promotion.md 的 AEO 行，optimization_event 选付费或解锁事件；TikTok Series 和小游戏走 ads-products/smart-plus.md 的 Smart+ Minis（NATIVE_SERIES 或 MINI_GAME）。两条都说明是 Growth Max 之外的替代，效果不保证。
-4. 运营只读：report_integrated_get 看各 campaign 消耗和付费 ROAS。
+1. Asset confirmation goes through the MCP: app_list_get and app_optimization_event_get to check the payment event postback; identity_video_get and file_video_ad_search to check the clips.
+2. Hand the creation to Ads Manager, with steps: App Promotion → Growth Max → choose the type (Mini Dramas / Series / Mini Games) → choose the series → use the system's recommended values for budget and target ROAS → 5 or more clips → one campaign per show. Once created, help the user review with campaign_get and report_integrated_get.
+3. If the user wants to build with the MCP now: mini drama apps go through the AEO row in ads-products/app-promotion.md, with optimization_event set to a payment or unlock event; TikTok Series and mini games go through Smart+ Minis in ads-products/smart-plus.md (NATIVE_SERIES or MINI_GAME). For both, explain that this is a substitute outside Growth Max and results are not guaranteed.
+4. Operations are read-only: report_integrated_get to review spend and payment ROAS per campaign.
 
-MCP 加了 Growth Max 工具后，把这一节换成参数表。
+Once the MCP adds Growth Max tools, replace this section with a parameter table.

@@ -1,33 +1,33 @@
-# Smart+（自动投放：网站、App、线索、Minis）
+# Smart+ (automated delivery: website, App, leads, Minis)
 
-Smart+ 是自动化层，不是单独的广告目标。它支持三个目标：WEB_CONVERSIONS、LEAD_GENERATION、APP_PROMOTION，不支持 TikTok Shop 卖货（PRODUCT_SALES 会被拒，40002）。本文件只列三个目标各自和普通版不同的参数，共用参数见各产品文件。网站带目录的版本见 catalog-shopping.md。
+Smart+ is an automation layer, not a separate advertising objective. It supports three objectives: WEB_CONVERSIONS, LEAD_GENERATION, APP_PROMOTION; it does not support selling on TikTok Shop (PRODUCT_SALES is rejected, 40002). This file lists only the parameters where each of the three objectives differs from the regular version; shared parameters are in the respective product files. The website version with a catalog is in catalog-shopping.md.
 
-## 共用
+## Shared
 
-smart_plus_campaign_create：objective_type；budget_optimize_on 默认 true（CBO），budget_mode BUDGET_MODE_DYNAMIC_DAILY_BUDGET + budget；operation_status DISABLE；request_id。budget_mode 和 sales_destination 建后改不了。
-smart_plus_adgroup_create 必填：campaign_id、adgroup_name、promotion_type、optimization_goal、bid_type、billing_event、targeting_spec、schedule_type、schedule_start_time、request_id。bid_type BID_TYPE_NO_BID；billing_event OCPM（CLICK 才 CPC）；targeting_optimization_mode 默认 AUTOMATIC，targeting_spec 只给 location_ids；placement 默认自动，建后改不了，用户只要 TikTok 就 PLACEMENT_TYPE_NORMAL + ["PLACEMENT_TIKTOK"]；operation_status DISABLE。
-smart_plus_ad_create：creative_list，每项 creative_info.ad_format。
-读回：review_smart_plus_campaign，或 smart_plus_campaign_get、smart_plus_adgroup_get、smart_plus_ad_get。
-建前告诉用户两件事：自动版位含 Pangle 和 Global App Bundle；自动素材增强可能改视频。都可以关。
+smart_plus_campaign_create: objective_type; budget_optimize_on defaults to true (CBO), budget_mode BUDGET_MODE_DYNAMIC_DAILY_BUDGET + budget; operation_status DISABLE; request_id. budget_mode and sales_destination cannot be changed after creation.
+smart_plus_adgroup_create required: campaign_id, adgroup_name, promotion_type, optimization_goal, bid_type, billing_event, targeting_spec, schedule_type, schedule_start_time, request_id. bid_type BID_TYPE_NO_BID; billing_event OCPM (CPC only for CLICK); targeting_optimization_mode defaults to AUTOMATIC, targeting_spec gives only location_ids; placements default to automatic and cannot be changed after creation, and if the user wants TikTok only use PLACEMENT_TYPE_NORMAL + ["PLACEMENT_TIKTOK"]; operation_status DISABLE.
+smart_plus_ad_create: creative_list, each item with creative_info.ad_format.
+Read-back: smart_plus_campaign_get, smart_plus_adgroup_get, smart_plus_ad_get. After a successful read-back, if review_smart_plus_campaign is available, render the review panel (build.md, Stage 7); its listed scope is WEB_CONVERSIONS, LEAD_GENERATION, and APP_PROMOTION; Smart+ Minis is not listed as supported, so use the text report there.
+Tell the user two things before creating: automatic placements include Pangle and Global App Bundle; automated creative enhancements may alter the video. Both can be turned off.
 
-## Smart+ Web（卡 2、卡 3 运营段）
+## Smart+ Web (Card 2, Card 3 operations stage)
 
-campaign：WEB_CONVERSIONS + sales_destination WEBSITE。adgroup：promotion_type WEBSITE；optimization_goal CONVERT + pixel_id + optimization_event（SHOPPING、ON_WEB_REGISTER 等）；要控回报 VALUE + deep_bid_type。首投不用，购买或注册稳定后新建一组切过来。
+Campaign: WEB_CONVERSIONS + sales_destination WEBSITE. Ad group: promotion_type WEBSITE; optimization_goal CONVERT + pixel_id + optimization_event (SHOPPING, ON_WEB_REGISTER, etc.); to control return, VALUE + deep_bid_type. Not for the first launch; once purchases or registrations are stable, create a new group and switch over.
 
-## Smart+ App（卡 4 运营段）
+## Smart+ App (Card 4 operations stage)
 
-campaign：APP_PROMOTION + app_promotion_type APP_INSTALL 或 APP_RETARGETING；iOS 14.5+ 用 campaign_type IOS14_CAMPAIGN + app_id。adgroup：promotion_type APP_ANDROID 或 APP_IOS；app_id；optimization_goal INSTALL / IN_APP_EVENT（optimization_event 必填，deep_bid_type AEO）/ VALUE（deep_bid_type VO_MIN_ROAS + roas_bid 或 VO_HIGHEST_VALUE，vbo_window 默认 SEVEN_DAYS）。
+Campaign: APP_PROMOTION + app_promotion_type APP_INSTALL or APP_RETARGETING; for iOS 14.5+ use campaign_type IOS14_CAMPAIGN + app_id. Ad group: promotion_type APP_ANDROID or APP_IOS; app_id; optimization_goal INSTALL / IN_APP_EVENT (optimization_event required, deep_bid_type AEO) / VALUE (deep_bid_type VO_MIN_ROAS + roas_bid or VO_HIGHEST_VALUE, vbo_window defaults to SEVEN_DAYS).
 
-## Smart+ Lead（卡 6 运营段）
+## Smart+ Lead (Card 6 operations stage)
 
-campaign：LEAD_GENERATION。adgroup：promotion_type LEAD_GENERATION + promotion_target_type INSTANT_PAGE 或 EXTERNAL_WEBSITE；optimization_goal LEAD_GENERATION（站内表单）或 CONVERT + pixel_id + FORM（网站表单）；消息类 promotion_type LEAD_GEN_CLICK_TO_SOCIAL_MEDIA_APP_MESSAGE + messaging_app_type + 账号参数，来电 LEAD_GEN_CLICK_TO_CALL。
+Campaign: LEAD_GENERATION. Ad group: promotion_type LEAD_GENERATION + promotion_target_type INSTANT_PAGE or EXTERNAL_WEBSITE; optimization_goal LEAD_GENERATION (Instant Form) or CONVERT + pixel_id + FORM (Website form); for messaging, promotion_type LEAD_GEN_CLICK_TO_SOCIAL_MEDIA_APP_MESSAGE + messaging_app_type + the account parameters; for click-to-call, LEAD_GEN_CLICK_TO_CALL.
 
-## Smart+ Minis（卡 5 的 TikTok Series 和小游戏）
+## Smart+ Minis (TikTok Series and mini games from Card 5)
 
-campaign：APP_PROMOTION + app_promotion_type MINIS。adgroup：promotion_type NATIVE_SERIES + native_series_id + identity_id / identity_type（Series 的主持账号），或 MINI_GAME + minis_id；optimization_goal 和 optimization_event 按 app_optimization_event_get。这是 Growth Max 之外、MCP 现在就能建的站内剧集和小游戏路径；短剧 App 本身仍走 Growth Max 或普通 App Promotion。
+Campaign: APP_PROMOTION + app_promotion_type MINIS. Ad group: promotion_type NATIVE_SERIES + native_series_id + identity_id / identity_type (the Series host account), or MINI_GAME + minis_id; optimization_goal and optimization_event per app_optimization_event_get. This is the in-app series and mini-game path the MCP can build right now, outside of Growth Max; mini drama apps themselves still go through Growth Max or regular App Promotion. The review panel (review_smart_plus_campaign) does not list MINIS as supported; use the text read-back report here.
 
-## 已知坑
+## Known pitfalls
 
-- 一个 Smart+ campaign 最多 30 个 adgroup；CBO 开着时各 adgroup 的目标、事件、出价必须一致。
-- Smart+ 不能挂自动规则（optimizer_rule 返回 40002）。
-- Smart+ 没有 PRODUCT_SALES，Shop 卖货只能 GMV Max。
+- One Smart+ campaign holds at most 30 adgroups; with CBO on, every adgroup must have the same goal, event and bid.
+- Smart+ cannot have automated rules attached (optimizer_rule returns 40002).
+- Smart+ has no PRODUCT_SALES; selling on TikTok Shop can only go through GMV Max.

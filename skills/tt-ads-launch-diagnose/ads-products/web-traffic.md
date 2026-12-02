@@ -1,22 +1,22 @@
-# Web Traffic（无事件时的起量路径）
+# Web Traffic (the scaling path when there are no events)
 
-用途：Pixel 没有购物事件，或店铺未授权急着引流。目的是让事件先跑起来，7 天内有购买回传就回到转化路径，不动在跑的 Traffic。
+Purpose: the Pixel has no shopping events, or the store is not yet authorized and the advertiser urgently needs traffic. The goal is to get events firing first; once a purchase fires within 7 days, go back to the conversion path and leave the running Traffic alone.
 
-campaign_create：objective_type=TRAFFIC，budget_mode=BUDGET_MODE_INFINITE，operation_status=DISABLE，request_id。
+campaign_create: objective_type=TRAFFIC, budget_mode=BUDGET_MODE_INFINITE, operation_status=DISABLE, request_id.
 
-adgroup_create：
+adgroup_create:
 
-| 参数 | 值 |
+| Parameter | Value |
 |---|---|
 | promotion_type | WEBSITE |
-| optimization_goal / billing_event | 落地页浏览：TRAFFIC_LANDING_PAGE_VIEW + OCPM（默认，更接近真实访问）。点击：CLICK + CPC，bid_type BID_TYPE_NO_BID 也可以；用户要控单次点击成本才 BID_TYPE_CUSTOM + bid_price，数值先 tool_bid_recommend 取，取不到问用户，不自己编。PRD 大盘里点击占 49%、落地页浏览 30%，两条都常用 |
+| optimization_goal / billing_event | Landing Page View: TRAFFIC_LANDING_PAGE_VIEW + OCPM (default; closer to real visits). Click: CLICK + CPC; bid_type BID_TYPE_NO_BID also works; only when the user wants to control cost per click use BID_TYPE_CUSTOM + bid_price, getting the value from tool_bid_recommend first; if unavailable, ask the user and never make one up. In the PRD overall numbers, Click is 49% and Landing Page View 30%; both are common |
 | bid_type / pacing | BID_TYPE_NO_BID + PACING_MODE_SMOOTH |
-| budget_mode / budget | BUDGET_MODE_DYNAMIC_DAILY_BUDGET；USD ≥ 20；新客 20 到 50 一天，跑 2 周 |
-| schedule | SCHEDULE_FROM_NOW + 当前 UTC |
+| budget_mode / budget | BUDGET_MODE_DYNAMIC_DAILY_BUDGET; USD ≥ 20; new advertisers 20 to 50 a day, run for 2 weeks |
+| schedule | SCHEDULE_FROM_NOW + current UTC |
 | location_ids | tool_targeting_search |
 | placements | PLACEMENT_TYPE_NORMAL + ["PLACEMENT_TIKTOK"] |
 | operation_status | DISABLE |
 
-不需要 pixel_id。ad_create 同 web-conversions.md。
+No pixel_id needed. ad_create is the same as web-conversions.md.
 
-同时做：没有 Pixel 就 pixel_create 并给安装指引；有 Pixel 就让用户补 ViewContent、AddToCart、CompletePayment。约定：pixel_list_get 看到购买事件 7 天内触发，就新建转化 adgroup。
+Do at the same time: if there is no Pixel, pixel_create and give installation instructions; if there is a Pixel, have the user add ViewContent, AddToCart and CompletePayment. Agreement: once pixel_list_get shows the purchase event firing within 7 days, create a new conversion adgroup.

@@ -1,66 +1,66 @@
-# 卡 3 · 非电商网站（订阅、SaaS、服务、内容、金融）
+# Card 3 · Non-e-commerce website (subscription, SaaS, services, content, finance)
 
-在网站上拉注册、试用、付费、订阅的广告主。没有商品和店铺。首投从注册事件起量，付费够多再切付费；金融、医疗等受限行业先看资质和审核。
+Advertisers driving registrations, trials, payments, or subscriptions on a website. No products and no shop. First launch ramps up on the registration event and switches to payment once there's enough payment volume; restricted industries such as finance and healthcare check qualifications and review first.
 
-## 判定表（本次目标 + 账户状态 → 产品）
+## Decision table (goal + account state → product)
 
-| 本次目标 | 账户状态 | 产品 | 说明 | 对用户怎么说 |
+| Goal | Account state | Product | Notes | What to tell the advertiser |
 |---|---|---|---|---|
-| 拉注册或付费（只说"投广告"也按这行问） | Pixel 有注册或付费事件 | **Website Conversions（非 Catalog）：先优化注册；付费 7 天 ≥ 50 次再切付费** | 默认 | 网站转化广告：先按注册优化攒数据，注册够多再改按付费优化 |
-| 拉注册或付费 | 无事件 | Web Traffic 起量，同时装 Pixel 和事件 | 不建转化 | 引流广告：追踪代码还没记录注册或付费，先把人引到网站，装好事件再按注册优化 |
-| 拉付费，要控回报 | 付费事件带金额，7 天 ≥ 20 次，tool_vbo_status_check 通过 | VBO | 门槛未满不切 | 按回报优化（VBO）：付费带金额且 7 天有 20 次才值得切 |
-| 卖机票、酒店 | 旅游行业，有 Catalog | Travel Ads（catalog_enabled） | 白名单，先读 schema | 旅游目录广告：有机票酒店目录时自动展示，需要先开通 |
-| 拉 App 用户 | app_list_get 有 App | 转卡 4 | 两张卡都适用，先问主战场在网站还是 App | 你 App 那边的用户，走 App 推广，这次先定网站 |
-| 曝光 | 任意 | 品牌竞价，见卡 7 | | 只要曝光的话走品牌广告 |
+| Drive registrations or payments (if they only say "run ads", ask along this row) | Pixel has a registration or payment event | **Website Conversions (non-Catalog): optimize for registration first; switch to payment at ≥ 50 payments in 7 days** | Default | Website Conversions ads: start by optimizing for registrations to build up data, then switch to optimizing for payments once there are enough. |
+| Drive registrations or payments | No events | Web Traffic to ramp up, while installing the Pixel and events | Don't build conversions | Traffic ads: your Pixel isn't recording registrations or payments yet, so we bring people to the site first, set up the events, then optimize for registrations. |
+| Drive payments, wants to control return | Payment event carries value, ≥ 20 in 7 days, tool_vbo_status_check passes | VBO | Don't switch if the threshold isn't met | Value-Based Optimization (VBO): only worth switching once payments carry a value and there are 20 of them in 7 days. |
+| Sell flights, hotels | Travel industry, has a Catalog | Travel Ads (catalog_enabled) | Allowlisted; read the schema first | Travel catalog ads: automatically show your flights and hotels from the catalog. Needs to be enabled first. |
+| Acquire app users | app_list_get has an app | Go to Card 4 | Both cards apply; first ask whether the main battleground is the website or the app | For your app users, that's App Promotion. Let's settle the website this time. |
+| Awareness | Any | Brand auction, see Card 7 | | If you just want awareness, that's brand ads. |
 
-事件名：注册 ON_WEB_REGISTER，订阅 ON_WEB_SUBSCRIBE，付费 SHOPPING（也可自定义转化）。用户自述每周 ≥ 50 次付费就直接优化付费。
+Event names: registration ON_WEB_REGISTER, subscription ON_WEB_SUBSCRIBE, payment SHOPPING (a custom conversion also works). If the advertiser reports ≥ 50 payments/week, optimize for payment directly.
 
-不默认推荐：事件没定义就建转化；付费不够就优化付费或 VBO；给受限行业绕审核的办法。
+Not recommended by default: building conversions before events are defined; optimizing for payment or VBO without enough payments; giving restricted industries ways around review.
 
-## 资产清单
+## Asset checklist
 
-定方案要查的（阶段 3"你有什么"这一步查）：
+Check before planning (Stage 3, the "What you have" step):
 
-| 检查 | 工具 | 缺了怎么办 |
+| Check | Tool | If missing |
 |---|---|---|
-| 账户、币种、余额 | advertiser_info_get | 余额 0：可以建，充值后再开 |
-| Pixel 和事件 | pixel_list_get、custom_conversion_list_get | 没注册或付费事件：给事件定义方法；必要时 custom_conversion_create |
-| 行业资质 | bc_advertiser_qualification_get | 金融、医疗、借贷缺资质：先补，不建，并给合规提示 |
-| Catalog（只有旅游行业要查） | catalog_get | 没有就不走 Travel Ads |
-| 在跑 campaign | campaign_get，objective_type 过滤 WEB_CONVERSIONS 和 TRAFFIC | 有：转运营分支（operate.md） |
-| 并行命中：有没有 App 对象 | app_list_get | 有：并行提示卡 4，问主战场在网站还是 App |
+| Account, currency, balance | advertiser_info_get | Balance 0: can still create; turn on after top-up |
+| Pixel and events | pixel_list_get, custom_conversion_list_get | No registration or payment event: explain how to define events; custom_conversion_create when needed |
+| Industry qualifications | bc_advertiser_qualification_get | Finance, healthcare, lending without qualifications: get them first, don't create, and add a compliance reminder |
+| Catalog (travel industry only) | catalog_get | None: don't take Travel Ads |
+| Running campaigns | campaign_get, filter objective_type for WEB_CONVERSIONS and TRAFFIC | Yes: go to the Operations branch (operate.md) |
+| Parallel hit: any app object | app_list_get | Yes: parallel reminder for Card 4; ask whether the main battleground is the website or the app |
 
-建之前才查的（阶段 7 建草稿之前查）：
+Check only before creating (Stage 7, before creating the draft):
 
-| 检查 | 工具 | 缺了怎么办 |
+| Check | Tool | If missing |
 |---|---|---|
-| 文案违禁词 | blockedword_check | 命中先改 |
-| 落地页可达 | tool_url_validate | 慢或跳转多先修 |
-| 身份和素材 | identity_get、file_video_ad_search | 无素材先建 campaign 和 adgroup，ad 后补 |
+| Prohibited words in ad text | blockedword_check | Hits: fix first |
+| Landing page reachable | tool_url_validate | Slow or too many redirects: fix first |
+| Identity and creatives | identity_get, file_video_ad_search | No creatives: create campaign and adgroup first, add the ad later |
 
-## 首投（这类广告在账户里还没建过）
+## First launch (no campaign of this type in the account yet)
 
-1. 问清：产品类型、目标事件（注册还是付费）、日预算、目标 CPA、市场。受限行业先说一句合规提示。
-2. 阶段 3 查到的硬阻塞没解决不往下走；建之前再查"建之前才查"的几项。事件定义和资质是硬阻塞。
-3. 方案一句话：Website Conversions，优化注册（或付费），最低成本自动出价（Lowest Cost），日预算按 routing.md 阶段 4 的区间给范围加一个推荐数，不低于 20 USD。
-4. 确认后建，参数见 ads-products/web-conversions.md 路径 1，事件换成注册或付费，全部 DISABLE。受限行业文案先过 blockedword_check。
-5. 读回；预览；查审核，被拒给原因和修法。
-6. 确认后开启。告诉用户：7 天看注册是否到 50 次，到了再新建 adgroup 切付费。
+1. Clarify: product type, target event (registration or payment), daily budget, target CPA, location. For restricted industries, lead with a one-line compliance reminder.
+2. Don't proceed while any hard blocker found in Stage 3 is unresolved; before creating, run the "Check only before creating" items. Event definition and qualifications are hard blockers.
+3. One-sentence plan: Website Conversions, optimize for registration (or payment), Lowest Cost (no bid cap), daily budget as a range per the Stage 4 bands in routing.md plus one recommended number, not below 20 USD.
+4. Create after confirmation; parameters in ads-products/web-conversions.md path 1 with the event swapped to registration or payment, everything DISABLE. For restricted industries, run the ad text through blockedword_check first.
+5. Read back; preview; check review; if rejected, give the reason and the fix.
+6. Turn on after confirmation. Tell the advertiser: at 7 days check whether registrations reached 50, then create a new adgroup and switch to payment.
 
-## 运营（已经有在跑的注册或付费广告，流程见 operate.md）
+## Operations (a registration or payment campaign is already running; flow in operate.md)
 
-这张卡特有的首因顺序，查完再按 operate.md 的通用顺序：
-1. 审核被拒：受限行业被拒是常态，先 ad_review_info_get 读原因，修文案或落地页，必要时 adgroup_appeal
-2. 事件回传断：注册或付费事件 activity_status
-3. 落地页转化率：点击多注册少，先看落地页再看素材
-4. 素材疲劳
+Primary-cause order specific to this card; check these first, then follow the general order in operate.md:
+1. Rejected in review: rejections are routine in restricted industries; read the reason with ad_review_info_get first, fix the ad text or landing page, adgroup_appeal when needed
+2. Event postback broken: activity_status of the registration or payment event
+3. Landing page conversion rate: many clicks, few registrations → look at the landing page before the creatives
+4. Creative fatigue
 
-加量：注册稳定后加预算 ≤ 30%；注册 7 天 ≥ 50 次再新建广告组切付费；付费带金额且资格通过再切 VBO。
+Scaling: once registrations are stable, increase budget ≤ 30%; at ≥ 50 registrations in 7 days, create a new ad group and switch to payment; once payments carry value and eligibility passes, switch to VBO.
 
-不做：付费不够就切付费或 VBO；审核反复被拒还放量；给受限行业绕审核的改法。
+Don't: switch to payment or VBO without enough payments; scale while repeatedly rejected in review; give restricted industries edits that get around review.
 
-## 下一步触发
+## Next-step triggers
 
-- 注册 7 天 ≥ 50 次且 CPA 稳定 → 新建 adgroup 优化付费或订阅。
-- 付费带金额 7 天 ≥ 20 次且 VBO 资格通过 → 新建 VBO adgroup。
-- Traffic 小客：Pixel 有注册事件回传 → 走首投。
+- ≥ 50 registrations in 7 days with stable CPA → create a new adgroup optimized for payment or subscription.
+- ≥ 20 payments with value in 7 days and VBO eligibility passes → create a new VBO adgroup.
+- Small Traffic advertiser: Pixel has registration postback → follow First launch.

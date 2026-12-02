@@ -1,64 +1,64 @@
-# Website Conversions（独立站）
+# Website Conversions (DTC website)
 
-三条路径共用一套读前置：advertiser_info_get 取币种；pixel_list_get 取 pixel_id 和事件；tool_targeting_search（FUZZY_SEARCH 市场名）取 location_ids；identity_get 取身份；catalog_get 取 catalog_id（Catalog 路径）。
+All three paths share one set of read pre-checks: advertiser_info_get for the currency; pixel_list_get for pixel_id and events; tool_targeting_search (FUZZY_SEARCH on the market name) for location_ids; identity_get for identities; catalog_get for catalog_id (Catalog path).
 
-## 路径 1 · 普通 Website Conversions（无 Catalog 或 SKU 少）
+## Path 1 - Regular Website Conversions (no Catalog, or few SKUs)
 
-campaign_create：
+campaign_create:
 
-| 参数 | 值 |
+| Parameter | Value |
 |---|---|
 | objective_type | WEB_CONVERSIONS |
-| budget_mode | BUDGET_MODE_INFINITE（预算放 adgroup） |
+| budget_mode | BUDGET_MODE_INFINITE (budget sits on the adgroup) |
 | operation_status | DISABLE |
-| campaign_name | 商品或"全站" + 事件 + 日期 |
-| request_id | 新 64 位整数字符串 |
+| campaign_name | Product or "Whole site" + event + date |
+| request_id | A new 64-bit integer as a string |
 
-adgroup_create：
+adgroup_create:
 
-| 参数 | 值 |
+| Parameter | Value |
 |---|---|
 | promotion_type | WEBSITE |
 | optimization_goal | CONVERT |
-| pixel_id / optimization_event | 网站上装的事件叫 CompletePayment、AddToCart、ViewContent；建广告时对应的优化事件名是 SHOPPING、ON_WEB_CART、ON_WEB_DETAIL。购买一律传 SHOPPING（PURCHASE、COMPLETE_PAYMENT 会被拒） |
+| pixel_id / optimization_event | The events installed on the website are called CompletePayment, AddToCart, ViewContent; the matching optimization event names when creating the ad are SHOPPING, ON_WEB_CART, ON_WEB_DETAIL. For purchase always pass SHOPPING (PURCHASE and COMPLETE_PAYMENT are rejected) |
 | billing_event | OCPM |
-| bid_type / pacing | BID_TYPE_NO_BID + PACING_MODE_SMOOTH（Lowest Cost；NO_BID 必须配 SMOOTH） |
-| budget_mode / budget | BUDGET_MODE_DYNAMIC_DAILY_BUDGET；USD ≥ 20，数值按 routing.md 阶段 4 的区间，用户定 |
-| schedule_type / schedule_start_time | SCHEDULE_FROM_NOW + 当前 UTC |
-| location_ids | tool_targeting_search 结果 |
-| placement_type / placements | PLACEMENT_TYPE_NORMAL + ["PLACEMENT_TIKTOK"]（建后改不了） |
-| age_groups / gender / interests | 不填，放宽；只在真正小众品类加 2 到 3 个兴趣 |
+| bid_type / pacing | BID_TYPE_NO_BID + PACING_MODE_SMOOTH (Lowest Cost; NO_BID must go with SMOOTH) |
+| budget_mode / budget | BUDGET_MODE_DYNAMIC_DAILY_BUDGET; USD ≥ 20, with the amount in the range from routing.md Stage 4; the user decides |
+| schedule_type / schedule_start_time | SCHEDULE_FROM_NOW + current UTC |
+| location_ids | tool_targeting_search results |
+| placement_type / placements | PLACEMENT_TYPE_NORMAL + ["PLACEMENT_TIKTOK"] (cannot be changed after creation) |
+| age_groups / gender / interests | Leave empty for broad targeting; add 2 to 3 interests only for a genuinely niche category |
 | operation_status | DISABLE |
 
-ad_create：adgroup_id + creative_list，一条视频一个 creative（ad_format SINGLE_VIDEO，video_id 来自 file_video_ad_search 或 file_video_ad_upload，identity_id / identity_type，landing_page_url，ad_text，call_to_action）。先读 schema 再填。无素材时跳过 ad，告诉用户素材到了再建。
+ad_create: adgroup_id + creative_list, one creative per video (ad_format SINGLE_VIDEO, video_id from file_video_ad_search or file_video_ad_upload, identity_id / identity_type, landing_page_url, ad_text, call_to_action). Read the schema first, then fill in. With no creatives, skip the ad and tell the user it will be created once the creatives arrive.
 
-## 路径 2 · Catalog（SKU 多）
+## Path 2 - Catalog (many SKUs)
 
-参数在 ads-products/catalog-shopping.md，这里不重复。概要：Smart+ 带目录（campaign catalog_enabled=true + catalog_type ECOMMERCE，adgroup catalog_id + catalog_authorized_bc_id）已对过 schema；普通目录视频购物广告是白名单。
+The parameters are in ads-products/catalog-shopping.md and are not repeated here. Summary: Smart+ with a catalog (campaign catalog_enabled=true + catalog_type ECOMMERCE, adgroup catalog_id + catalog_authorized_bc_id) has been checked against the schema; regular catalog Video Shopping Ads are allowlist-only (whitelisted feature).
 
-### 旧版说明（保留对照）
+### Legacy notes (kept for reference)
 
-smart_plus_campaign_create：objective_type=WEB_CONVERSIONS，sales_destination=WEBSITE，request_id。
-smart_plus_adgroup_create：campaign_id、promotion_type=WEBSITE、optimization_goal=CONVERT、pixel_id、optimization_event、bid_type=BID_TYPE_NO_BID、billing_event=OCPM、targeting_spec（市场）、schedule_type=SCHEDULE_FROM_NOW、schedule_start_time、budget_mode=BUDGET_MODE_DYNAMIC_DAILY_BUDGET、budget、request_id；catalog 绑定参数待验证，先读 schema；schema 里找不到绑定 Catalog 的参数，或创建被拒，就退回路径 1 建非 Catalog 版本，并告诉用户 Catalog 版本要在 Ads Manager 补。
-smart_plus_ad_create：creative_list，每项带 creative_info.ad_format。
-读回：review_smart_plus_campaign，或 smart_plus_campaign_get、smart_plus_adgroup_get、smart_plus_ad_get（普通的 adgroup_get、ad_get 读不到 Smart+ 对象）。
+smart_plus_campaign_create: objective_type=WEB_CONVERSIONS, sales_destination=WEBSITE, request_id.
+smart_plus_adgroup_create: campaign_id, promotion_type=WEBSITE, optimization_goal=CONVERT, pixel_id, optimization_event, bid_type=BID_TYPE_NO_BID, billing_event=OCPM, targeting_spec (market), schedule_type=SCHEDULE_FROM_NOW, schedule_start_time, budget_mode=BUDGET_MODE_DYNAMIC_DAILY_BUDGET, budget, request_id; the catalog binding parameters are unverified, read the schema first; if the schema has no parameter for binding a Catalog, or creation is rejected, fall back to Path 1 and build the non-Catalog version, and tell the user the Catalog version has to be added in Ads Manager.
+smart_plus_ad_create: creative_list, each item with creative_info.ad_format.
+Read-back: smart_plus_campaign_get, smart_plus_adgroup_get, smart_plus_ad_get (the regular adgroup_get and ad_get cannot read Smart+ objects). After a successful read-back, if review_smart_plus_campaign is available, render the review panel (build.md, Stage 7).
 
-建前必须告诉用户两件改不了或默认开的事：自动版位含 Pangle 和 Global App Bundle（只要 TikTok 就 placement_type=PLACEMENT_TYPE_NORMAL + PLACEMENT_TIKTOK）；自动素材增强可能改视频（可关）。
+Before creating, you must tell the user two things that cannot be changed or are on by default: automatic placements include Pangle and Global App Bundle (for TikTok only use placement_type=PLACEMENT_TYPE_NORMAL + PLACEMENT_TIKTOK); automated creative enhancements may alter the video (can be turned off).
 
-Smart+ 不挂自动规则（optimizer_rule 对 Smart+ 返回 40002）。普通 PRODUCT_SALES 目标的 Catalog 视频购物广告是白名单功能，不默认走。
+Smart+ does not take automated rules (optimizer_rule returns 40002 for Smart+). Catalog Video Shopping Ads under the regular PRODUCT_SALES objective are allowlist-only (whitelisted feature) and are not the default path.
 
-## 路径 3 · VBO（在路径 1 或 2 上切）
+## Path 3 - VBO (switched onto Path 1 or 2)
 
-前提：tool_vbo_status_check 通过，7 天 ≥ 20 次带金额购买。optimization_goal=VALUE，optimization_event=SHOPPING，deep_bid_type=VO_HIGHEST_VALUE（不设 ROAS）或 VO_MIN_ROAS + roas_bid。新建 adgroup，不改老的。部分 VBO 场景白名单，报错就如实说。
+Prerequisite: tool_vbo_status_check passes, with ≥ 20 purchases carrying a value in 7 days. optimization_goal=VALUE, optimization_event=SHOPPING, deep_bid_type=VO_HIGHEST_VALUE (no ROAS set) or VO_MIN_ROAS + roas_bid. Create a new adgroup; do not change the old one. Some VBO scenarios are allowlist-only (whitelisted feature); if it errors, say so honestly.
 
-## Travel Ads（旅游行业，卡 3）
+## Travel Ads (travel industry, Card 3)
 
-两条建法：Smart+（smart_plus_campaign_create objective_type WEB_CONVERSIONS，sales_destination WEBSITE，catalog_enabled=true，catalog_type TRAVEL_ENTERTAINMENT；adgroup catalog_id + catalog_authorized_bc_id，catalog 类型 HOTEL / FLIGHT / DESTINATION；targeting_spec 必须给 location_ids 或 zipcode_ids），这条 schema 已核对；普通 campaign_create 加 catalog_enabled=true 是白名单。没有旅游类目录就回到路径 1。
+Two ways to build: Smart+ (smart_plus_campaign_create objective_type WEB_CONVERSIONS, sales_destination WEBSITE, catalog_enabled=true, catalog_type TRAVEL_ENTERTAINMENT; adgroup catalog_id + catalog_authorized_bc_id, catalog type HOTEL / FLIGHT / DESTINATION; targeting_spec must include location_ids or zipcode_ids), which has been checked against the schema; regular campaign_create with catalog_enabled=true is allowlist-only (whitelisted feature). With no travel catalog, go back to Path 1.
 
-## 身份
+## Identity
 
-identity_get 没有身份时：有已发布 TikTok 帖子就要帖子的广告授权码，tt_video_authorize_apply 后 tt_video_info_get，做 Spark Ad（tiktok_item_id + identity_type + identity_id）；否则让用户在 Ads Manager 绑 TikTok 账号后再建 ad。campaign 和 adgroup 不等身份。
+When identity_get returns no identity: if there are published TikTok posts, ask for the post's video authorization code, run tt_video_authorize_apply then tt_video_info_get, and build a Spark Ad (tiktok_item_id + identity_type + identity_id); otherwise show the tiktok_identity_connect_ui card (advertiser_id + bc_id, SKILL.md "UI tools") so they can connect a TikTok account, and when they come back confirm it with identity_get before creating the ad; if the card isn't available, have them link the account in Ads Manager. The campaign and adgroup do not wait for the identity.
 
-## 读回和开启
+## Read-back and enabling
 
-adgroup_get 核对事件、预算、出价、状态；creative_ads_preview_create 预览；adgroup_review_info_get 审核；确认后 adgroup_status_update ENABLE。报表 report_integrated_get。
+adgroup_get to verify event, budget, bid and status; creative_ads_preview_create for a preview; adgroup_review_info_get for review; after confirmation, adgroup_status_update ENABLE. Reports: report_integrated_get.

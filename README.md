@@ -15,7 +15,9 @@ A Claude plugin that helps advertisers launch and diagnose TikTok ads by chattin
 | Skill | `tt-ads-launch-diagnose` | Conversation flow, seven advertiser cards, ten ad-product parameter sheets, guardrails |
 | Connector | `tiktok-ads` | Remote MCP server at `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-flat` |
 
-The skill instructions are written in Chinese. The skill replies in the language you write in.
+The skill instructions are written in English. The skill replies in the language you write in.
+
+Where the host renders them, the skill also uses three UI cards from the connector: a Smart+ campaign review panel before anything is turned on, a payment card for setting up a payment method or adding balance, and a QR-code card for connecting a TikTok account. The cards open the relevant TikTok page; they don't execute payments or authorizations themselves, and the skill confirms the outcome by reading the account back. Without the cards, the skill falls back to text instructions.
 
 ## Install
 
@@ -48,6 +50,7 @@ After installing, open Connectors and sign in to the TikTok Ads connector once w
 - Sign-in uses OAuth in your Claude client. The plugin contains no credentials and never asks for passwords or tokens.
 - Through the connector, Claude reads the ad account data needed for the task (account info, campaigns, ad groups, ads, pixels, catalogs, reports) and, when you ask, creates or updates campaigns, ad groups and ads in your account.
 - Everything the skill builds is created paused. Turning anything on, changing budgets or bids, and other spend-affecting changes each need your explicit confirmation. GMV Max campaigns have no paused state, so the skill tells you this and waits for your go-ahead before creating one.
+- The payment and account-connection cards only open TikTok's own pages; the plugin never handles payment details or account credentials, and never reports a payment or authorization as complete without reading it back from the account.
 - The plugin has no hooks, scripts, or local programs, and stores no data of its own.
 
 ## Privacy

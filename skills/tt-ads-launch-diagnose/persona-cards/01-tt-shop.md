@@ -1,65 +1,65 @@
-# 卡 1 · TikTok Shop 卖家
+# Card 1 · TikTok Shop seller
 
-有 TikTok Shop 的卖家，用 GMV Max 卖货。新卖家从零建一条，老卖家加量或诊断。手动 Shop Ads 占不到 1%，不默认推。
+Sellers with a TikTok Shop who sell through GMV Max. New sellers build one campaign from scratch; established sellers scale or diagnose. Manual Shop Ads account for under 1% of usage and are not recommended by default.
 
-## 判定表（本次目标 + 账户状态 → 产品）
+## Decision table (goal + account state → product)
 
-| 本次目标 | 账户状态 | 产品 | 说明 | 对用户怎么说 |
+| Goal | Account state | Product | Notes | What to tell the advertiser |
 |---|---|---|---|---|
-| 卖货（只说"投广告"也按这行问） | 店铺已授权且 is_gmv_max_available，商品可投 | **GMV Max Product** | 默认 | 店铺的自动卖货广告（GMV Max）：系统自己选商品和视频，按店铺订单优化，新店也能起量 |
-| 卖货 | 没有店铺，或店铺 is_gmv_max_available 为 false，或独家授权给了别的账户 | 先给授权或换账户的步骤；急着投走 Web Traffic 引流到店（落地页用店铺或商品的 TikTok Shop 链接，问用户要） | 不能建 GMV Max，不要试 | 你的店铺现在还不能用自动卖货广告（GMV Max），要先在店铺后台把广告授权给这个账户；急着投可以先投引流广告把人带到店里 |
-| 卖货，点名要自己控商品和出价 | 店铺已授权 | 手动 Shop Ads（Video / Product Shopping） | 用户点名才做，说明占比极低 | 手动选商品、自己出价的店铺广告：你能控得更细，但绝大多数卖家用自动的效果更好 |
-| 直播带货 | gmv_max_identity_get 有 live_gmv_max_available 的身份 | Live GMV Max | 可与 Product 并行 | 直播自动带货广告（Live GMV Max）：开播时把人引进直播间，可以和商品广告一起跑 |
-| 直播带货 | 无直播身份 | GMV Max Product，提示先绑直播身份 | | 直播广告要先把直播的 TikTok 账号绑到广告账户，绑好再开 |
-| 卖货，但成交在自己网站 | pixel_list_get 有网站事件 | 转卡 2 | 两张卡都适用，先问在哪成交 | 你在自己网站成交的那部分，走网站转化广告，下次可以单独建 |
-| 曝光 | 任意 | 品牌竞价 Reach / Video View，见卡 7 | | 只要曝光的话走品牌广告，按多少人看到或看完来算 |
+| Sell products (if they only say "run ads", ask along this row) | Shop authorized and is_gmv_max_available, products eligible | **GMV Max Product** | Default | Automated shopping ads for your shop (GMV Max): the system picks the products and videos itself and optimizes for shop orders. New shops can ramp up too. |
+| Sell products | No shop, or the shop's is_gmv_max_available is false, or exclusive authorization was given to another account | First give the steps to authorize or switch accounts; if they're in a hurry, run Web Traffic to the shop (landing page is the shop's or product's TikTok Shop link; ask the advertiser for it) | GMV Max cannot be created; don't try | Your shop can't use automated shopping ads (GMV Max) yet. You first need to authorize ads for this account in your Shop backend. If you're in a hurry, you can run traffic ads to bring people into the shop in the meantime. |
+| Sell products, and explicitly wants to control products and bids | Shop authorized | Manual Shop Ads (Video / Product Shopping) | Only when the advertiser asks for it by name; explain that very few sellers use it | Shop ads where you pick the products and set the bids yourself: you get finer control, but the vast majority of sellers get better results with the automated version. |
+| LIVE shopping | gmv_max_identity_get returns an identity with live_gmv_max_available | Live GMV Max | Can run in parallel with Product | Automated LIVE shopping ads (Live GMV Max): brings people into your LIVE room while you're streaming, and can run alongside product ads. |
+| LIVE shopping | No LIVE identity | GMV Max Product, and show the tiktok_identity_connect_ui card for the account that goes LIVE; after they scan it, check gmv_max_identity_get for live_gmv_max_available before offering Live GMV Max | | For LIVE ads you first need to connect the TikTok account that goes LIVE to your ad account; I can show you the QR code for that, and once it's connected we can set up the LIVE ad. |
+| Sell products, but sales happen on their own website | pixel_list_get shows website events | Go to Card 2 | Both cards apply; first ask where the sale happens | For the part you sell on your own website, that's Website Conversions ads. We can set that up separately next time. |
+| Awareness | Any | Brand auction Reach / Video Views, see Card 7 | | If you just want awareness, that's brand ads, measured by how many people see or finish watching. |
 
-不默认推荐：手动 Shop Ads 当默认；店铺未授权就建 GMV Max；用 Promote（TikTok 站内一键推广）代替 GMV Max。
+Not recommended by default: manual Shop Ads as the default; creating GMV Max when the shop is not authorized; using Promote (TikTok's in-app one-tap boost) instead of GMV Max.
 
-## 资产清单
+## Asset checklist
 
-定方案要查的（阶段 3"你有什么"这一步查）：
+Check before planning (Stage 3, the "What you have" step):
 
-| 检查 | 工具 | 缺了怎么办 |
+| Check | Tool | If missing |
 |---|---|---|
-| 账户、币种、余额 | advertiser_info_get | 余额 0：可以建，告诉用户充值后再开 |
-| 店铺可用 GMV Max、独家授权 | gmv_max_store_list_get | 无店铺或不可用：给授权步骤，不建。独家授权为空：用户确认后 gmv_max_exclusive_authorization_create 授权给本账户。授权给了别的账户：不动，告诉用户去改授权或换账户 |
-| 全店推广是否允许 | gmv_max_store_shop_ad_usage_check_check | 不允许：改为指定商品 |
-| 可投商品 | store_product_get（ad_creation_eligible=GMV_MAX） | 无 AVAILABLE 且 UNOCCUPIED 的商品：提示上架或检查审核 |
-| 推荐 ROAS 和预算 | gmv_max_bid_recommend_get | 取不到：让用户给盈亏线，ROAS 取其 1.2 倍起 |
-| 在跑的 GMV Max | gmv_max_campaign_get | 有：转运营分支（operate.md）；只有别的目标的 campaign 不算 |
-| 直播身份（判定表"直播带货"两行要用） | gmv_max_identity_get（live_gmv_max_available）、identity_live_get | 没有：直播带货先绑直播的 TikTok 账号；只投商品不需要 |
-| 并行命中：有没有网站购物事件 | pixel_list_get | 有：routing.md 交叉核对，可能转卡 2 或并行提示 |
+| Account, currency, balance | advertiser_info_get | Balance 0: can still create; tell the advertiser to top up before turning it on |
+| Shop eligible for GMV Max, exclusive authorization | gmv_max_store_list_get | No shop or not eligible: give the authorization steps, don't create. Exclusive authorization empty: after the advertiser confirms, gmv_max_exclusive_authorization_create to authorize this account. Authorized to another account: don't touch it; tell the advertiser to change the authorization or switch accounts |
+| Whether store-wide promotion is allowed | gmv_max_store_shop_ad_usage_check_check | Not allowed: switch to selected products |
+| Eligible products | store_product_get (ad_creation_eligible=GMV_MAX) | No products that are AVAILABLE and UNOCCUPIED: prompt them to list products or check review |
+| Recommended ROAS and budget | gmv_max_bid_recommend_get | Unavailable: ask the advertiser for their break-even point and start ROAS at 1.2x that |
+| Running GMV Max | gmv_max_campaign_get | Yes: go to the Operations branch (operate.md); campaigns with other objectives only don't count |
+| LIVE identity (needed for the two "LIVE shopping" rows of the decision table) | gmv_max_identity_get (live_gmv_max_available), identity_live_get | None: for LIVE shopping, show the tiktok_identity_connect_ui card (advertiser_id + bc_id, SKILL.md "UI tools") for the account that goes LIVE, then re-read gmv_max_identity_get; scanning alone doesn't make it LIVE-eligible. Not needed for product-only with auto-selected videos |
+| Parallel hit: any website shopping events | pixel_list_get | Yes: cross-check per routing.md; may go to Card 2 or add a parallel reminder |
 
-建之前才查的（阶段 7 建草稿之前查）：
+Check only before creating (Stage 7, before creating the draft):
 
-| 检查 | 工具 | 缺了怎么办 |
+| Check | Tool | If missing |
 |---|---|---|
-| 发布身份 | gmv_max_identity_get | 没有：用商品图自动生成，不阻塞；直播必须有 |
+| Publishing identity | gmv_max_identity_get | None: auto-generate from product images, not a blocker; required for LIVE |
 
-## 首投（这类广告在账户里还没建过）
+## First launch (no campaign of this type in the account yet)
 
-1. 目标和范围：全店还是指定商品、日预算、目标 ROAS 或盈亏线。一次问完，缺啥问啥。
-2. 阶段 3 查到的硬阻塞没解决不往下走；建之前再查"建之前才查"的几项。店铺授权和可投商品是硬阻塞。
-3. 方案一句话：Product GMV Max，全店或 N 个商品，日预算 X，目标 ROAS Y（推荐值），并写明"建好就会开始投放和花钱，余额为 0 时充值后才会花"。预算低于推荐最低值时说明影响，由用户定。
-4. 用户看到上一条后说建才建（"直接建"不算，因为建了就花钱）。参数见 ads-products/gmv-max.md。命名：商品或"全店" + 日期。
-5. 读回 campaign_gmv_max_info_get 核对范围、预算、ROAS、状态；不一致就改。
-6. 告诉用户：GMV Max 创建即进入投放流程（见 gmv-max.md 的暂停处理），次日看消耗和 ROAS，7 天内不改 ROAS。
+1. Goal and scope: all products or selected products, daily budget, target ROAS or break-even point. Ask everything in one go; ask only for what's missing.
+2. Don't proceed while any hard blocker found in Stage 3 is unresolved; before creating, run the "Check only before creating" items. Shop authorization and eligible products are hard blockers.
+3. One-sentence plan: Product GMV Max, all products or N products, daily budget X, target ROAS Y (recommended value), and state clearly that "it starts delivering and spending as soon as it's created; with a 0 balance it only spends after you top up." If the budget is below the recommended minimum, explain the impact and let the advertiser decide.
+4. Create only after the advertiser sees the line above and says to create ("just build it" doesn't count, because creating means spending). Parameters in ads-products/gmv-max.md. Naming: product or "All products" + date.
+5. Read back with campaign_gmv_max_info_get to verify scope, budget, ROAS, and status; fix any mismatch.
+6. Tell the advertiser: GMV Max enters delivery as soon as it's created (see the pause handling in gmv-max.md); check spend and ROAS the next day; don't change ROAS within the first 7 days.
 
-## 运营（已经有在跑的 GMV Max，流程见 operate.md）
+## Operations (a GMV Max campaign is already running; flow in operate.md)
 
-这张卡特有的首因顺序，查完再按 operate.md 的通用顺序：
-1. 商品下架或被其他 GMV Max 占用（store_product_get 的 status、gmv_max_ads_status）
-2. ROAS 目标高于推荐值（gmv_max_bid_recommend_get 对比 roas_bid）
-3. 直播广告：直播没开播或身份失效（identity_live_get）
-4. 素材疲劳：商品视频跑超过 2 周（gmv_max_video_get、gmv_max_report_get 按商品看）
+Primary-cause order specific to this card; check these first, then follow the general order in operate.md:
+1. Products delisted or occupied by another GMV Max (store_product_get: status, gmv_max_ads_status)
+2. ROAS target above the recommended value (compare gmv_max_bid_recommend_get against roas_bid)
+3. LIVE ads: the stream isn't live or the identity has expired (identity_live_get)
+4. Creative fatigue: product videos running for more than 2 weeks (gmv_max_video_get, gmv_max_report_get by product)
 
-报表用 gmv_max_report_get，按 campaign 和商品各拉一次。加预算用 campaign_gmv_max_update，单次 ≤ 30%；加商品、加视频用 gmv_max_creative_update；有直播身份可新建 Live GMV Max 并行。
+Reports use gmv_max_report_get, pulled once by campaign and once by product. Increase budget with campaign_gmv_max_update, ≤ 30% per change; add products or videos with gmv_max_creative_update; with a LIVE identity, a new Live GMV Max can be created in parallel.
 
-不做：ROAS 一掉就下调目标（只在确认过高时下调）；只投 1 到 2 个商品；同时改预算和 ROAS；建手动 Shop Ads 代替。
+Don't: lower the target as soon as ROAS dips (lower it only when confirmed too high); run only 1 to 2 products; change budget and ROAS at the same time; create manual Shop Ads as a replacement.
 
-## 下一步触发
+## Next-step triggers
 
-- 连续 3 天有消耗且 ROAS 在目标区间 → 转运营。
-- 近 7 天 ROAS 比 30 天均值低 20% 以上且消耗不降 → 先换素材和商品。
-- 3 天不消耗 → 查余额、审核、ROAS 是否过高、商品是否下架，每次只改一项。
+- 3 consecutive days of spend with ROAS within the target range → go to Operations.
+- 7-day ROAS more than 20% below the 30-day average while spend holds → rotate creatives and products first.
+- No spend for 3 days → check balance, review, whether ROAS is too high, whether products are delisted; change only one thing at a time.

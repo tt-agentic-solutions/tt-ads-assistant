@@ -1,27 +1,31 @@
-# 术语对照：文件里怎么写，对广告主怎么说
+# Glossary: how it's written in the files, what to say to the advertiser
 
-左列是卡片和参数文件里的写法，右列是说给广告主听的话。第一次提到用右列，后面可以带括号写缩写。
+The left column is how it's written in the cards and parameter files; the right column is what to say to the advertiser. Use the right column the first time it comes up; afterwards you can add the abbreviation in parentheses.
 
-| 文件里 | 对广告主说 |
+| How it's written in the files | What to say to the advertiser |
 |---|---|
-| Pixel | 网站的追踪代码（Pixel），用来知道谁买了、谁加购了 |
-| 事件 / optimization_event | 追踪代码记录的动作：浏览、加购、购买、注册 |
-| Website Conversions / 转化广告 | 按网站上的购买（或注册）优化的广告 |
-| Web Traffic / LPV | 先把人引到网站的广告，用来攒数据 |
-| Catalog | 商品目录，Shopify 等平台可以自动同步 |
-| GMV Max | TikTok Shop 的自动卖货广告，系统自己选商品和视频 |
-| Smart+ | 自动投放模式，系统自己定人群和版位 |
-| MAI | 按"装 App"优化 |
-| AEO | 按"App 里的动作"优化，比如注册、付费 |
-| tROAS / VBO / HV | 按花一块钱赚回多少优化；HV 是不设目标、尽量赚最多 |
-| MMP | App 的归因工具，比如 AppsFlyer、Adjust，用来把安装和付费回传给 TikTok |
-| SKAN | 苹果的隐私归因方式，iOS 14.5 以上要用 |
-| Instant Form | TikTok 站内的表单，不用自己做网页 |
-| Web Form | 自己网站上的表单 |
-| CPL / CPA / CPI | 每条线索、每次转化、每次安装的成本 |
-| ROAS | 花一块钱带来多少销售额 |
-| Lowest Cost | 不设出价，让系统用最低成本拿结果 |
-| 学习期 | 刚开的广告头 7 天或前 50 次结果，系统在摸索，不要改设置 |
-| Reach / Video View | 按"多少人看到"或"多少人看完 6 秒"优化的品牌广告 |
-| R&F / TopView / Pulse | 预订制的品牌广告，走销售签合同，不在后台自助建 |
-| 暂停建 / DISABLE | 先建好但不投，你看过再开 |
+| Pixel | The tracking code (Pixel) on your website, which tells us who bought and who added to cart |
+| Events / optimization_event | The actions the tracking code records: view content, add to cart, purchase, registration |
+| Pixel four states | No Pixel installed / Pixel installed but this action not recorded yet / recorded before but nothing new in the last 7 days / I can't see the details from here. Say whichever actually applies; never say "not configured" |
+| Website Conversions | Ads optimized for purchases (or sign-ups) on your website |
+| Web Traffic / LPV | Ads that bring people to your website first, used to build up data |
+| Catalog | Your product catalog; platforms like Shopify can sync it automatically |
+| GMV Max | Automated shopping ads for your TikTok Shop; the system picks the products and videos itself |
+| Smart+ | Automated delivery mode; the system decides the audience and placements itself |
+| MAI | Optimized for "installing the app" |
+| AEO | Optimized for "actions inside the app", such as registration or payment |
+| tROAS / VBO / HV | Optimized for how much you earn back per dollar spent; HV sets no target and simply earns as much as possible |
+| MMP | The app's attribution tool, such as AppsFlyer or Adjust, which reports installs and payments back to TikTok |
+| SKAN | Apple's privacy-preserving attribution method; required on iOS 14.5 and above |
+| Instant Form | A form inside TikTok; no need to build your own web page |
+| Web Form | A form on your own website |
+| CPL / CPA / CPI | Cost per lead, per conversion, per install |
+| ROAS | How much in sales each dollar spent brings in |
+| Lowest Cost | No bid set; the system gets results at the lowest cost it can |
+| Learning phase | The first 7 days or first 50 results of a newly launched ad; the system is still finding its footing, so don't change settings |
+| Reach / Video View | Brand ads optimized for "how many people see it" or "how many watch 6 seconds" |
+| R&F / TopView / Pulse | Reservation-based brand ads; signed through a sales contract, not self-serve in Ads Manager |
+| Create paused / DISABLE | Created but not delivering; you review it, then turn it on |
+| video_id / material_id | The "video ID" in the creative library UI may be either one; ad creation uses video_id. You look up the mapping yourself, then tell the user which one they pasted and which Video ID the ad uses |
+| Six statuses | Created (paused) / In review / Approved / Rejected / Active / Spending. Describe status with these words so they always know where things stand |
+| Business Center (BC) / bc_id | The TikTok Business Center that holds the ad account; billing and TikTok-account authorizations are managed there. The one that pays and the one that authorizes a TikTok account may differ; ask which when unclear |

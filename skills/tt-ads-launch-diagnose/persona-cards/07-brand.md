@@ -1,62 +1,64 @@
-# 卡 7 · 品牌广告主（触达、观看）
+# Card 7 · Brand advertisers (reach, views)
 
-买触达和观看的品牌和代理。竞价部分建 Reach（频控）或 Video View（6 秒）；预订（TopView、Top Feed、Pulse）只做报表和排期核对，不创建、不改、不取消。没有资产门槛，没有冷启动。
+Brands and agencies buying reach and views. On the auction side, create Reach (with frequency cap) or Video Views (6-second); Reservation (TopView, Top Feed, Pulse) is reports and schedule verification only: no creating, changing, or canceling. No asset threshold, no cold start.
 
-## 判定表（本次目标 + 账户状态 → 产品）
+## Decision table (goal + account state → product)
 
-| 本次目标 | 账户状态 | 产品 | 说明 | 对用户怎么说 |
+| Goal | Account state | Product | Notes | What to tell the advertiser |
 |---|---|---|---|---|
-| 要触达（只说"投广告"也按这行问） | 自助账户，rf_contract_query_get 无订单 | **Reach（频控）** | 默认 | 触达广告，控制每人看几次：让尽量多的人看到，不重复轰炸 |
-| 要观看 | 同上 | Video View（6 秒） | 不用 2 秒 | 观看广告，按看完 6 秒优化：找真正看进去的人 |
-| 要触达，预算大或有排期 | rf_contract_query_get 有订单 | TopView / Top Feed / Pulse（预订） | 只做报表，改动走销售 | 开屏和首位这类预订广告走销售签合同，我这边只能帮你看数据，建和改要找销售 |
-| 要互动、涨粉 | 任意 | Community Interaction（Engagement） | | 互动广告：涨粉或主页访问 |
-| 要考虑人群 | 任意 | Consideration（按 15 秒观看或互动找"看进去的人"） | 参数见 ads-products/brand-auction.md | 考虑度广告：找真正看完、会互动的人，为后面的转化攒人群 |
-| 要卖货 | 有 Shop 或 Pixel 事件 | 转卡 1 或卡 2 | 两张卡都适用，先问这次以哪边为主 | 要卖货的话走卖货广告，这次先定品牌 |
+| Reach (if they only say "run ads", ask along this row) | Self-serve account, rf_contract_query_get shows no orders | **Reach (with frequency cap)** | Default | Reach ads with a cap on how often each person sees them: get in front of as many people as possible without bombarding anyone. |
+| Views | Same as above | Video Views (6-second) | Don't use 2-second | Video view ads optimized for 6-second views: find people who actually watch. |
+| Reach, with a large budget or a schedule | rf_contract_query_get shows orders | TopView / Top Feed / Pulse (Reservation) | Reports only; changes go through sales | Reservation placements like the opening screen and first-in-feed are booked under contract through sales. I can help you read the data, but creating or changing them goes through your sales rep. |
+| Engagement, followers | Any | Community Interaction (Engagement) | | Engagement ads: for followers or profile visits. |
+| Consideration audience | Any | Consideration (finds "people who really watch" via 15-second views or engagement) | Parameters in ads-products/brand-auction.md | Consideration ads: find people who actually watch to the end and engage, to build an audience for conversions later. |
+| Sell products | Has a Shop or Pixel events | Go to Card 1 or Card 2 | Both cards apply; first ask which side is the focus this time | If you want to sell, that's shopping ads. Let's settle brand this time. |
 
-不默认推荐：把品牌 campaign 往转化目标切；2 秒观看；改或取消 R&F 订单；给预订客户推竞价替代。
+Not recommended by default: switching a brand campaign to a conversion objective; 2-second views; changing or canceling R&F orders; pitching auction alternatives to Reservation clients.
 
-## 资产清单
+## Asset checklist
 
-定方案要查的（阶段 3"你有什么"这一步查）：
+Check before planning (Stage 3, the "What you have" step):
 
-| 检查 | 工具 | 缺了怎么办 |
+| Check | Tool | If missing |
 |---|---|---|
-| 账户、币种、余额 | advertiser_info_get | 余额 0：可以建，充值后再开 |
-| 在跑品牌 adgroup 和近 7 / 30 天触达、频次、CPM、完播率（VTR） | report_integrated_get | 有在跑：转运营分支（operate.md） |
-| 预订订单、排期、账单（大客户（KA） 用） | rf_contract_query_get、bc_invoice_get、bc_account_cost_get | 只读 |
-| 并行命中：有没有转化类 campaign、Shop 或 Pixel | campaign_get、gmv_max_store_list_get、pixel_list_get | 有且他提到卖货：问这次要曝光还是卖货 |
+| Account, currency, balance | advertiser_info_get | Balance 0: can still create; turn on after top-up |
+| Running brand adgroups and 7 / 30-day reach, frequency, CPM, completion rate (VTR) | report_integrated_get | Running: go to the Operations branch (operate.md) |
+| Reservation orders, schedule, billing (for key accounts (KA)) | rf_contract_query_get, bc_invoice_get, bc_account_cost_get | Read-only |
+| Parallel hit: any conversion campaigns, Shop, or Pixel | campaign_get, gmv_max_store_list_get, pixel_list_get | Yes and they mentioned selling: ask whether this time is about awareness or sales |
 
-建之前才查的（阶段 7 建草稿之前查）：
+Check only before creating (Stage 7, before creating the draft):
 
-| 检查 | 工具 | 缺了怎么办 |
+| Check | Tool | If missing |
 |---|---|---|
-| 受众规模 | ad_audience_size_estimate | 太小：目标频次会失效，放宽定向 |
-| 素材数和各素材 完播率（VTR） | creative_report_get、report_video_performance_get | 少于 5 条先补 |
-| 行业基准 | report_ad_benchmark_get | 判断 CPM、完播率（VTR） 贵还是便宜 |
+| Audience size | ad_audience_size_estimate | Too small: target frequency won't hold; broaden targeting |
+| Published TikTok posts and creative library | identity_get, identity_video_get, file_video_ad_search (search by brand name, product name) | Per build.md Stage 6, search first, then ask; don't open with "do you have any videos?"; if none, have them upload or share post links |
+| Creative count and per-creative completion rate (VTR) | creative_report_get, report_video_performance_get (data only if something is running) | 5 is a recommendation, not a threshold: if short, create with what exists per the Stage 6 rules and remind them to add the rest |
+| Creative language and promotion dates | Check file names and ad text; note what isn't verified | Show the language clue next to the target location in the candidate list and leave the call to them (a location can have more than one language; the footage can't be seen); if they mention a dated promotion, check it against the schedule end date when there is one, and don't use expired ones |
+| Industry benchmark | report_ad_benchmark_get | To judge whether CPM and completion rate (VTR) are expensive or cheap |
 
-## 首投（这类广告在账户里还没建过）
+## First launch (no campaign of this type in the account yet)
 
-1. 问清：目标（触达、观看、互动）、预算和周期、频次上限、市场。
-2. 阶段 3 查到的硬阻塞没解决不往下走；建之前再查"建之前才查"的几项。只查余额和素材，没有硬阻塞。
-3. 方案一句话：Reach 用频控（比如 3 天 2 次）起步，或 Video View 6 秒起步；最低成本自动出价（Lowest Cost）；有明确档期用总预算，否则日预算；素材 5 条以上。
-4. 确认后建，参数见 ads-products/brand-auction.md，全部 DISABLE。
-5. 读回；预览；查审核。
-6. 确认后开启；次日看触达和频次。
+1. Clarify: goal (reach, views, engagement), budget and duration, frequency cap, location.
+2. Don't proceed while any hard blocker found in Stage 3 is unresolved; before creating, run the "Check only before creating" items. Only balance and creatives are checked; there are no hard blockers.
+3. One-sentence plan: Reach starting with a frequency cap (for example 2 times in 3 days), or Video Views starting at 6-second; Lowest Cost (no bid cap); lifetime budget with a fixed promotion window, otherwise daily budget; 5 or more creatives recommended, but create even if short, after first searching what's already in their account.
+4. Create after confirmation; parameters in ads-products/brand-auction.md, everything DISABLE.
+5. Read back; preview; check review.
+6. Turn on after confirmation; check reach and frequency the next day.
 
-## 运营（已经有在跑的触达或观看广告，流程见 operate.md）
+## Operations (a reach or video view campaign is already running; flow in operate.md)
 
-这张卡特有的首因顺序，查完再按 operate.md 的通用顺序：
-1. 频次过高：频次超过设的上限或受众太小（ad_audience_size_estimate），收紧频控或放宽定向
-2. 完播率（VTR）掉：素材轮换，creative_report_get、report_video_performance_get
-3. CPM 高于基准：report_ad_benchmark_get 对比，放宽定向或换时段
-4. 预订大客户：只出预订量对实际量的完成率报表（rf_contract_query_get），改动走销售
+Primary-cause order specific to this card; check these first, then follow the general order in operate.md:
+1. Frequency too high: frequency above the set cap or audience too small (ad_audience_size_estimate); tighten the cap or broaden targeting
+2. Completion rate (VTR) falling: rotate creatives; creative_report_get, report_video_performance_get
+3. CPM above benchmark: compare with report_ad_benchmark_get; broaden targeting or change the time slot
+4. Reservation key accounts: only produce the booked-vs-delivered completion report (rf_contract_query_get); changes go through sales
 
-加量：Reach 跑稳从频控切目标频次；Video View 6 秒跑稳切 15 秒；预算单次 ≤ 30%。
+Scaling: once Reach is stable, move from frequency cap to target frequency; once Video Views 6-second is stable, move to 15-second; budget ≤ 30% per change.
 
-不做：往转化目标切；改或取消 R&F 订单；用 2 秒观看。
+Don't: switch to a conversion objective; change or cancel R&F orders; use 2-second views.
 
-## 下一步触发
+## Next-step triggers
 
-- Reach 跑稳 → 从频控切目标频次。
-- Video View 6 秒跑稳 → 切 15 秒观看。
-- 预订 大客户（KA）：出预订量对实际量、触达、频次、完播率（VTR） 的完成率报表，改动走销售。
+- Reach stable → move from frequency cap to target frequency.
+- Video Views 6-second stable → move to 15-second views.
+- Reservation key accounts (KA): produce the completion report of booked vs. delivered volume, reach, frequency, and completion rate (VTR); changes go through sales.
