@@ -18,6 +18,7 @@ Plugin changes:
 - README: in-session install is `/plugin marketplace add` then `/plugin install tt-ads-assistant@tt-agentic-solutions`; sign-in path for Claude Code (`/mcp`) and Cowork (Connectors); the namespaced slash command; "Data and safety" lists every object type the skill can create or update, the multi-account rule and the payment-method prerequisite, and that diagnosis sends campaign IDs to TikTok's diagnosis agent on the same server.
 - The 0.3.0 release tag predates the removal of some internal notes from the skill files; 0.3.1 supersedes it.
 - `.gitignore` added.
+- The release carries the skill folder as a standalone zip (`tt-ads-launch-industry-best-practice-strategy-v3.3.zip`) for claude.ai users, who upload it under Settings, Skills; README says how.
 
 ## 0.3.0 - 2026-12-09
 

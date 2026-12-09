@@ -41,6 +41,8 @@ Claude Code, inside a session (add the marketplace once, then install):
 
 Cowork: Customize, then Plugins, then Add marketplace, enter `tt-agentic-solutions/tt-ads-assistant`, and install TT Ads Assistant.
 
+claude.ai (no plugin support): download the skill on its own from the latest release, `tt-ads-launch-industry-best-practice-strategy-v3.3.zip` under Assets at https://github.com/tt-agentic-solutions/tt-ads-assistant/releases/latest, then upload it under Settings, Skills. Add the TikTok Ads connector separately under Connectors, using the URL from `.mcp.json`.
+
 Then sign in to the TikTok Ads connector once, with the TikTok for Business account that owns your ad accounts: in Claude Code, run `/mcp` and pick `tiktok-ads`; in Cowork, open Connectors. The skill starts on its own when you talk about TikTok ads; to call it by name, type `/tt-ads-assistant:tt-ads-launch-industry-best-practice-strategy`.
 
 ## Try it
