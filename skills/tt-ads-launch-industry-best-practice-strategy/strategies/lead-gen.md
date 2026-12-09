@@ -1,0 +1,20 @@
+# Lead generation
+
+Source: TikTok Ads Manager campaign creation playbook, 2026-12-02 edition. The body below is verbatim from that source; do not edit numbers or conditions here. When a newer edition arrives, replace the whole file.
+
+Applies to: Card 6, and Card 3 when the goal is a form.
+
+Read at: Stage 4 (budget multiples, creative counts, Instant Form vs website form) and Stage 7 (fields).
+
+Precedence: trunk flow and judgment (SKILL.md, routing.md, build.md, guardrails.md) first; then the numbers and field settings in this file; then strategies/newbie-fallback.md. A number that appears in a persona card or ads-products file and also here: this file wins.
+
+---
+
+Choose an Instant Form or website form based on where the advertiser actually collects leads. For C&S advertisers in their [first 30 days after account activation](first-30-days.md), use the dedicated budgets and creative counts. For other advertisers with a stable target CPL, use the recommendations below. 
+
+| Trigger | Action | Recommendation rationale |
+|---|---|---|
+| The goal is Instant Form submissions, the advertiser wants volume and a valid form is ready | Set `promotion_type="LEAD_GENERATION"`, `promotion_target_type="INSTANT_PAGE"`, `optimization_goal="LEAD_GENERATION"` and `billing_event="OCPM"` on the ad group. Use `bid_type="BID_TYPE_NO_BID"` for Maximum Delivery. Select a TikTok placement that supports the form. Standard ads use the actual form ID in `creatives[].page_id`. Smart+ uses `page_list[].page_id` and the required CTA portfolio. Standard ad groups also require `pacing="PACING_MODE_SMOOTH"`. | Optimizing for form submissions lets you measure cost per lead directly. A ready-to-use Instant Form shortens the path from seeing the ad to registering interest. |
+| A website form reliably reports submissions and the advertiser wants to control cost with a target CPL (cost per lead) | In the Smart+ ad group, use `promotion_type="LEAD_GENERATION"`, `promotion_target_type="EXTERNAL_WEBSITE"`, `optimization_goal="CONVERT"`, `billing_event="OCPM"`, a valid `pixel_id` and the `optimization_event` for an actual form submission, such as an enabled `FORM`. Set `bid_type="BID_TYPE_CUSTOM"` and base `conversion_bid_price` on actual 7-day CPA for the same event. The initial target is at least this baseline and below the applicable budget. Use `BUDGET_MODE_DYNAMIC_DAILY_BUDGET` at the level that controls the budget. For daily budget use **at least 10 ×, preferably 30 ×, 7-day CPA for the same event**. Start with **at least 6 creatives, preferably 10**. | An overly tight target loses auction opportunities. Enough budget and a variety of creatives help the system find more leads near the target cost.  |
+| The Instant Form has a stable CPL baseline and the advertiser wants to manage cost per lead | In the Smart+ Instant Form ad group above, retain `LEAD_GENERATION`, `INSTANT_PAGE` and `OCPM`. Set `bid_type="BID_TYPE_CUSTOM"` and write the initial target CPL to `conversion_bid_price`, using ≥ the actual 7-day CPL for comparable forms as the reference. Use `BUDGET_MODE_DYNAMIC_DAILY_BUDGET` at the effective budget level. As in the official request, omit the Pixel and off-site optimization event. The general Cost Cap recommendation is a daily budget of at least 10 ×, preferably 30 ×, 7-day form CPL, with at least 6 creatives, preferably 10. For C&S advertisers within 30 days of first activation, use the corresponding launch rules. | The same form’s submission cost is the closest reference for this auction. Setting a target near actual market performance gives the campaign a chance to spend while managing lead cost.  |
+| A Web or Lead advertiser chooses Maximum Delivery with a flexible cost KPI | Use `bid_type="BID_TYPE_NO_BID"` and omit the price. Apply the matching launch branch only when its launch conditions are met; C&S App / Lead / Web counts 30 days from first activation. Otherwise apply a matching specialist rule, or use the advertiser’s approved budget if none applies. | Initial lead volume establishes an actual cost baseline for setting a future target on the same basis. |

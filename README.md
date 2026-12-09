@@ -6,13 +6,15 @@ A Claude plugin that helps advertisers launch and diagnose TikTok ads by chattin
 
 **Launch.** The skill walks through nine short stages: understand your business and goal, show a "your situation" card you can correct, read your ad account to list what you have and what is missing, recommend one ad product with alternatives and an upgrade path, present a plan sheet, find creatives, build the campaign as a paused draft, read it back, and turn it on only after you say so. It covers seven advertiser types: TikTok Shop sellers, DTC web stores, non-ecommerce websites, app growth, content apps, lead generation, and brand reach.
 
-**Diagnose.** For ads that are already running (results dropped, no spend, want to scale, rejected), the skill reads reports, shows a diagnosis card with the most likely cause, proposes exactly one action, and applies it after you confirm.
+**Numbers from the playbook.** Every budget, creative count, duration, bid strategy and optimization setting it proposes comes from TikTok's campaign creation Best Practice playbook (2026-12-02 edition, kept verbatim inside the skill), matched to your objective, business line, stage and registered region. Each value says where it came from: TikTok Best Practice, a platform limit, your call, or a starter value when no rule fits. A brand-new account that can't say what it wants gets a low-risk Traffic start instead of a guess.
+
+**Diagnose.** For ads that are already running (results dropped, no spend, want to scale, rejected), the skill reads reports, shows a diagnosis card with the most likely cause, proposes exactly one action, and applies it after you confirm. For standard auction campaigns it also hands the symptom to TikTok's own AOS diagnosis agent and merges its root cause and recommendations into the same card; Smart+, GMV Max, TikTok Shop, Reach & Frequency and brand campaigns keep their own diagnosis order.
 
 ## What is inside
 
 | Component | Name | Purpose |
 | --- | --- | --- |
-| Skill | `tt-ads-launch-diagnose` | Conversation flow, seven advertiser cards, ten ad-product parameter sheets, guardrails |
+| Skill | `tt-ads-launch-industry-best-practice-strategy` | Conversation flow, seven advertiser cards, ten ad-product parameter sheets, the Best Practice strategy library, the AOS diagnosis module, guardrails |
 | Connector | `tiktok-ads` | Remote MCP server at `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-flat` |
 
 The skill instructions are written in English. The skill replies in the language you write in.
@@ -43,6 +45,10 @@ After installing, open Connectors and sign in to the TikTok Ads connector once w
 - "I have a Shopify store with the Pixel installed. Build me a conversion campaign at 50 dollars a day."
 - "My ROAS dropped this week. What happened?"
 - "This ad group is not spending. Can you check it?"
+- "I'm new to TikTok ads and not sure what to run. My site is example.com."
+- "How is my account doing overall?"
+
+The skill's own README and CHANGELOG (inside `skills/tt-ads-launch-industry-best-practice-strategy/`) describe its stages, files and version history in detail.
 
 ## Data and safety
 

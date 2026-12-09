@@ -2,6 +2,23 @@
 
 All notable changes to this plugin. Versions follow `plugin.json`; each version is a git tag (`v0.2.0`) and a GitHub Release.
 
+## 0.3.0 - 2026-12-09
+
+The bundled skill is now `tt-ads-launch-industry-best-practice-strategy` (skill version v3.2), which replaces `tt-ads-launch-diagnose`. It keeps the whole v2 trunk (nine stages, seven advertiser cards, ten ad-product sheets, Operations branch, guardrails) and adds three things. Install name and slash command change with it: `/tt-ads-launch-industry-best-practice-strategy`.
+
+Skill changes (details in the skill's own CHANGELOG.md):
+
+- Strategy library: TikTok's campaign creation Best Practice playbook (2026-12-02 edition) split verbatim into `strategies/`; every budget, creative count, duration, bid strategy and optimization setting comes from the matching row, with a source label (TikTok Best Practice / platform limit / your call / starter value). Three definitions of "new" (new account, business-line launch window, first shop advertiser) are checked separately from account data. "First activation" is defined for App Promotion event optimization.
+- New-customer fallback: a verified brand-new account with no recognizable business and no goal gets a Traffic start with the regional newbie budget; the dated 2026 Q4 Traffic incentive sits beside it.
+- AOS diagnosis module (`operate-aos.md`): TikTok's diagnosis agent (tiktok_ads_diagnosis_agent) is a fixed step for standard auction campaigns when a supported symptom matches; its result merges into the Diagnosis card; scope, parameters, session handling and wording rules in one file; seven issue types from the owner's draft, two of them gated on the live tool schema.
+- Operations: an "automated rule" action row (counts as a spending action); 40100 rate-limit retry rule; AOS process sentences dropped from replies.
+- Payment card: called regardless of the operator's finance permission; the finance-permission result is handled as the card's content, never as a failed call; bc_id must be the ad account's owner Business Center; Ads Manager billing path stays as the fallback for clients that don't render cards.
+
+Plugin changes:
+
+- `plugin.json` version 0.3.0, description and keywords updated; README updated for the new skill name, the playbook and the AOS diagnosis.
+- The `tt-ads-launch-diagnose` skill directory is removed; v0.2.0 remains available as the tag `v0.2.0`.
+
 ## 0.2.0 - 2026-12-02
 
 The `tt-ads-launch-diagnose` skill was rewritten in English and revised after the first internal dogfooding round across all seven advertiser types. This plugin ships one skill (launch and diagnose); nothing else is bundled.
