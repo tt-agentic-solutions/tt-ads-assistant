@@ -2,7 +2,7 @@
 
 A Skill for the TikTok Ads MCP that takes an advertiser from one sentence ("I want to run ads") to a campaign draft they can review and turn on, and that diagnoses ads already running. Every budget, creative count, duration and bid it proposes comes from TikTok's campaign creation Best Practice playbook, matched to the advertiser's objective, business line, stage and registered region, and every value says where it came from. Nothing goes live without the advertiser saying so.
 
-Current version: **v3.2 (2026-12-07)**. The Skill does not update itself; if this line doesn't match your copy, copy the folder again. Detailed change records are in [CHANGELOG.md](CHANGELOG.md).
+Current version: **v3.3 (2026-12-09)**. The Skill does not update itself; if this line doesn't match your copy, update the plugin or copy the folder again. Detailed change records are in [CHANGELOG.md](CHANGELOG.md).
 
 ## What the advertiser gets
 
@@ -28,7 +28,7 @@ One conversation, in their own words, in their own language. They don't need to 
 
 **4. Diagnosis: one cause, one action, confirmed.** When an ad is already running and something is wrong (not spending, cost rising, volume dropping, rejected) or they want to scale, the Skill reads the reports and shows a Diagnosis card: the symptom with its numbers, the most likely cause and why it ranks first, what was checked and found fine, one recommended action, and when to look again. It changes one variable at a time, confirms before anything that spends money, and reads the change back.
 
-**5. A2A diagnosis: TikTok's own diagnosis agent inside the same card.** For standard auction campaigns (website, app, lead; not Smart+), the Skill hands the symptom to TikTok's AOS diagnosis agent and brings back a root cause and recommendations based on that account's own recent trend. The result merges into the same Diagnosis card: AOS leads on the symptoms it covers, the report checklist still rules out balance, review and postback issues. AOS recommends only; the Skill still confirms every spending action. Smart+, GMV Max, TikTok Shop, Reach & Frequency and brand campaigns keep their card's own diagnosis order.
+**5. A2A diagnosis: TikTok's own diagnosis agent inside the same card.** For standard auction campaigns (website, app, lead; not Smart+), the Skill hands the symptom to TikTok's own diagnosis agent (AOS) and brings back a root cause and recommendations based on that account's own recent trend. The result merges into the same Diagnosis card: AOS leads on the symptoms it covers, the report checklist still rules out balance, review and postback issues. AOS recommends only; the Skill still confirms every spending action. Smart+, GMV Max, TikTok Shop, Reach & Frequency and brand campaigns keep their card's own diagnosis order.
 
 ## How precedence works
 
@@ -38,6 +38,7 @@ Three layers, one rule each. The trunk (SKILL.md, routing.md, build.md, operate.
 
 | Version | Date | What the advertiser notices | Under the hood |
 |---|---|---|---|
+| v3.3 | 2026-12-09 | The payment card appears even when the login lacks finance permission, with a plain sentence on who can set up payment; the expired Q4 Traffic incentive is gone; the Skill now triggers reliably on diagnosis phrases | Payment card rules rewritten from what the tool returns; owner Business Center required for the card; frontmatter description shortened under the 1024-character limit and made strict YAML; internal notes removed; ships inside the tt-ads-assistant plugin 0.3.1; [CHANGELOG](CHANGELOG.md#v33-2026-12-09-payment-card-release-cleanup) |
 | v3.2 | 2026-12-07 | Learning-phase and scaling questions reach AOS with their own issue types once TikTok's tool accepts them; nothing changes for the advertiser until then | AOS draft update applied in `operate-aos.md`: seven issue types, two of them gated on the session's tool schema (the live tool still takes five); [CHANGELOG](CHANGELOG.md#v32-2026-12-07-aos-draft-update-seven-issue-types) |
 | v3.1 | 2026-12-03 | Running standard auction ads get TikTok's own diagnosis in the card; app launch rules now apply in the first 30 days | AOS diagnosis module in its own file (`operate-aos.md`); "first activation" defined for App Promotion event optimization; [CHANGELOG](CHANGELOG.md#v31-2026-12-03-first-activation-defined-aos-diagnosis-agent-wired-in) |
 | v3 | 2026-12-02 | Every number has a source label; Smart+ is the default first-launch route; brand newbies get regional budgets; new accounts that can't choose get a Traffic start | Best Practice playbook split verbatim into `strategies/`; routing audited twice; one source per number; [CHANGELOG](CHANGELOG.md#v3-2026-12-02-best-practice-playbook-wired-in-routing-audited-structure-consolidated) |
@@ -46,9 +47,9 @@ Three layers, one rule each. The trunk (SKILL.md, routing.md, build.md, operate.
 
 ## Install
 
-Claude Code: put the whole folder at `~/.claude/skills/tt-ads-launch-industry-best-practice-strategy/`; it takes effect in a new session. Type `/tt-ads-launch-industry-best-practice-strategy` in the conversation to trigger it manually.
+This Skill ships inside the `tt-ads-assistant` Claude plugin (github.com/tt-agentic-solutions/tt-ads-assistant). Install the plugin and the Skill comes with it; its command is then `/tt-ads-assistant:tt-ads-launch-industry-best-practice-strategy`. The plugin README has the install commands for Claude Code and Cowork.
 
-claude.ai: Settings → Skills → upload a zip of this folder.
+Standalone alternatives: in Claude Code, put the whole folder at `~/.claude/skills/tt-ads-launch-industry-best-practice-strategy/` (takes effect in a new session; command `/tt-ads-launch-industry-best-practice-strategy`); on claude.ai, Settings → Skills → upload a zip of this folder.
 
 Prerequisite: the session has the TikTok Ads MCP connected (connector or local server, either works) with an authorized, usable ad account. If it isn't connected, the Skill points to the official connection guide and keeps planning. Creating a draft needs a payment method on the account; the Skill says so before it tries.
 
@@ -74,11 +75,10 @@ Prerequisite: the session has the TikTok Ads MCP connected (connector or local s
 - glossary.md: terms and what to say to the advertiser
 - persona-cards/: one per customer type, 7 in all (decision table, asset checklist with stage facts, first-launch steps, operations, Next-step triggers, which strategy files apply)
 - ads-products/: 10 ad product parameter files (pre-checks, field names, read back, known pitfalls; values come from strategies/)
-- strategies/: the Best Practice playbook (2026-12-02) split by product, the wiring (00-how-to-use.md, with the three "new" definitions), where to write settings (01), the country-to-region table, the new-customer fallback and the dated Q4 incentive
+- strategies/: the Best Practice playbook (2026-12-02) split by product, the wiring (00-how-to-use.md, with the three "new" definitions), where to write settings (01), the country-to-region table, and the new-customer fallback
 - CHANGELOG.md: maintainer-level record of every change
 
 ## Maintenance
 
 - A new playbook edition: re-split it into `strategies/` (every file carries the edition date in its header) and update the date here and in `strategies/00-how-to-use.md`; numbers are never edited by hand inside a strategy file.
-- `strategies/program-2026q4-traffic-incentive.md` is dated; delete it after 2027-01-10 and remove the pointer in `strategies/newbie-fallback.md`.
-- AOS draft updates: edit the matching numbered section of `operate-aos.md` only; re-check its Section 3 against the tool schema in the session first.
+- Diagnosis agent (AOS) updates: edit the matching numbered section of `operate-aos.md` only; re-check its Section 3 against the tool schema in the session first.

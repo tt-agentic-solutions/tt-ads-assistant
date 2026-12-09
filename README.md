@@ -8,13 +8,13 @@ A Claude plugin that helps advertisers launch and diagnose TikTok ads by chattin
 
 **Numbers from the playbook.** Every budget, creative count, duration, bid strategy and optimization setting it proposes comes from TikTok's campaign creation Best Practice playbook (2026-12-02 edition, kept verbatim inside the skill), matched to your objective, business line, stage and registered region. Each value says where it came from: TikTok Best Practice, a platform limit, your call, or a starter value when no rule fits. A brand-new account that can't say what it wants gets a low-risk Traffic start instead of a guess.
 
-**Diagnose.** For ads that are already running (results dropped, no spend, want to scale, rejected), the skill reads reports, shows a diagnosis card with the most likely cause, proposes exactly one action, and applies it after you confirm. For standard auction campaigns it also hands the symptom to TikTok's own AOS diagnosis agent and merges its root cause and recommendations into the same card; Smart+, GMV Max, TikTok Shop, Reach & Frequency and brand campaigns keep their own diagnosis order.
+**Diagnose.** For ads that are already running (results dropped, no spend, want to scale, rejected), the skill reads reports, shows a diagnosis card with the most likely cause, proposes exactly one action, and applies it after you confirm. For standard auction campaigns it also hands the symptom to TikTok's own diagnosis agent (called AOS) and merges its root cause and recommendations into the same card; Smart+, GMV Max, TikTok Shop, Reach & Frequency and brand campaigns keep their own diagnosis order.
 
 ## What is inside
 
 | Component | Name | Purpose |
 | --- | --- | --- |
-| Skill | `tt-ads-launch-industry-best-practice-strategy` | Conversation flow, seven advertiser cards, ten ad-product parameter sheets, the Best Practice strategy library, the AOS diagnosis module, guardrails |
+| Skill | `tt-ads-launch-industry-best-practice-strategy` (v3.3) | Conversation flow, seven advertiser cards, ten ad-product parameter sheets, the Best Practice strategy library, the TikTok diagnosis agent (AOS) module, guardrails |
 | Connector | `tiktok-ads` | Remote MCP server at `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-flat` |
 
 The skill instructions are written in English. The skill replies in the language you write in.
@@ -23,21 +23,25 @@ Where the host renders them, the skill also uses three UI cards from the connect
 
 ## Install
 
-Claude Code, one step:
+Claude Code, from a terminal:
 
 ```
 claude plugin install tt-ads-assistant --marketplace tt-agentic-solutions/tt-ads-assistant
 ```
 
-Inside a session:
+Claude Code, inside a session (add the marketplace once, then install):
 
 ```
-/plugin install tt-ads-assistant --marketplace tt-agentic-solutions/tt-ads-assistant
+/plugin marketplace add tt-agentic-solutions/tt-ads-assistant
+```
+
+```
+/plugin install tt-ads-assistant@tt-agentic-solutions
 ```
 
 Cowork: Customize, then Plugins, then Add marketplace, enter `tt-agentic-solutions/tt-ads-assistant`, and install TT Ads Assistant.
 
-After installing, open Connectors and sign in to the TikTok Ads connector once with the TikTok for Business account that owns your ad accounts.
+Then sign in to the TikTok Ads connector once, with the TikTok for Business account that owns your ad accounts: in Claude Code, run `/mcp` and pick `tiktok-ads`; in Cowork, open Connectors. The skill starts on its own when you talk about TikTok ads; to call it by name, type `/tt-ads-assistant:tt-ads-launch-industry-best-practice-strategy`.
 
 ## Try it
 
@@ -54,7 +58,9 @@ The skill's own README and CHANGELOG (inside `skills/tt-ads-launch-industry-best
 
 - The plugin connects to one destination only: the TikTok Ads MCP server at `business-api.tiktok.com`. It sends nothing to any other service.
 - Sign-in uses OAuth in your Claude client. The plugin contains no credentials and never asks for passwords or tokens.
-- Through the connector, Claude reads the ad account data needed for the task (account info, campaigns, ad groups, ads, pixels, catalogs, reports) and, when you ask, creates or updates campaigns, ad groups and ads in your account.
+- Through the connector, Claude reads the ad account data needed for the task (account info, Business Centers, campaigns, ad groups, ads, creatives, pixels and events, catalogs, audiences, apps, reports) and, when you ask, writes to your account. Objects it can create or update: campaigns, ad groups and ads (standard, Smart+, GMV Max, Reach & Frequency), uploaded videos and images, pixels and custom conversions, catalogs and product feeds, lookalike audiences, app registrations, TikTok post authorizations, GMV Max store authorizations, and automated rules. Every write is announced before it happens, and anything that can spend money (turning on, budget, bid, top-up, an automated rule that can pause or change budget) waits for your explicit yes.
+- If you have several ad accounts, the skill lists them by name and asks which one to use; it touches only that account. Creating a draft needs a payment method on the account; the skill says so before it tries.
+- Diagnosis of a running campaign sends that campaign's or ad group's ID and your question to TikTok's diagnosis agent, which is part of the same TikTok Ads MCP server; nothing leaves TikTok's service.
 - Everything the skill builds is created paused. Turning anything on, changing budgets or bids, and other spend-affecting changes each need your explicit confirmation. GMV Max campaigns have no paused state, so the skill tells you this and waits for your go-ahead before creating one.
 - The payment and account-connection cards only open TikTok's own pages; the plugin never handles payment details or account credentials, and never reports a payment or authorization as complete without reading it back from the account.
 - The plugin has no hooks, scripts, or local programs, and stores no data of its own.

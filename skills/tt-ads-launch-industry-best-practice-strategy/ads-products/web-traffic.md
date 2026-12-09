@@ -18,6 +18,6 @@ adgroup_create:
 | placements | PLACEMENT_TYPE_NORMAL + ["PLACEMENT_TIKTOK"] |
 | operation_status | DISABLE |
 
-No pixel_id needed. ad_create is the same as web-conversions.md; the newbie row's image creatives go in as single-image ads only where the destination and placement support them, otherwise say what the Best Practice (and, while valid, the incentive) would still need.
+No pixel_id needed. ad_create is the same as web-conversions.md; the newbie row's image creatives go in as single-image ads only where the destination and placement support them, otherwise say what the Best Practice would still need.
 
 Do at the same time: if there is no Pixel, pixel_create and give installation instructions; if there is a Pixel, have the user add ViewContent, AddToCart and CompletePayment. Agreement: once pixel_list_get shows the purchase event firing within 7 days, create a new conversion adgroup.

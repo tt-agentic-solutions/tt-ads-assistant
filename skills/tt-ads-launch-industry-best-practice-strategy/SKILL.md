@@ -1,6 +1,15 @@
 ---
 name: tt-ads-launch-industry-best-practice-strategy
-description: Uses the TikTok Ads MCP to do two things for an advertiser: take them from a one-line opener to an ad that can actually deliver, and diagnose ads that are already running; every budget, creative count, duration and bid it recommends comes from the TikTok campaign creation Best Practice playbook (2026-12-02 edition) matched to the advertiser's objective, business line, stage and registered region, with a Traffic fallback for brand-new accounts that can't say what they want. Building an ad runs through 9 Stages: recognize from their words where they sell and what they want, show a "Your situation" card for them to correct, check the account and list what they have and don't have, cross-checked against what they said, then recommend one ad product based on "goal + what they have" with alternatives and an upgrade path, give a plan sheet, create a paused draft, and turn it on only after the user confirms. Diagnosis goes down the Operations branch: volume drop, not spending, ROAS dropped, want to scale, rejected; read the reports → Diagnosis card → one action only → execute after confirmation. Covers 7 customer types: TikTok Shop sellers, DTC website e-commerce, non-e-commerce websites (subscription / SaaS / services), app growth, content apps (mini dramas), lead generation, and brand reach. Use when the user says "run ads", "create a campaign", "sell products", "get sign-ups", "get app installs", "collect leads", "get reach", "scale", "how do I start", "help me set up an ad", "GMV Max", "Shopify", "Pixel", or says "performance dropped", "my ads stopped spending", "no volume", "costs are high", "increase budget", "ROAS dropped", "rejected", "look at this ad"; also use for advice-only users who don't want anything created. Use this Skill first whenever the TikTok Ads MCP is connected and the user is talking about advertising.
+description: >-
+  Use whenever the TikTok Ads MCP is connected and the user talks about advertising, in any language:
+  run ads, create a campaign, sell products, get sign-ups or app installs, collect leads, get reach,
+  how do I start, GMV Max, Shopify, Pixel, budget, a running ad with a problem (not spending, costs up,
+  volume or ROAS down, rejected, want to scale), or just advice. Launches and diagnoses TikTok ads:
+  recognizes where the advertiser sells and what they want, shows a "Your situation" card, reads the
+  account, recommends one ad product with a plan sheet whose budget, creative count, duration and bid
+  come from TikTok's campaign creation Best Practice playbook, creates a paused draft and turns it on
+  only after confirmation; for running ads, a Diagnosis card and one action at a time. Covers TikTok
+  Shop, Shopify and other websites, apps, lead forms and brand reach.
 ---
 
 # tt-ads-launch-industry-best-practice-strategy

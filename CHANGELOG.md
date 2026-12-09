@@ -2,9 +2,26 @@
 
 All notable changes to this plugin. Versions follow `plugin.json`; each version is a git tag (`v0.2.0`) and a GitHub Release.
 
+## 0.3.1 - 2026-12-09
+
+Release-readiness pass for external advertisers; the bundled skill is now v3.3.
+
+Skill changes (details in the skill's own CHANGELOG.md):
+
+- SKILL.md frontmatter description rewritten as a folded YAML block under 1024 characters, trigger phrases first. The 0.3.0 description was 1850 characters, so the diagnosis triggers were cut off in the skill index, and it was not strict YAML.
+- Payment card: called regardless of the operator's finance permission; the finance-permission result is handled as the card's content, never as a failed call; the ad account's owner Business Center is required for the card; the Ads Manager billing path stays as the fallback for clients that don't render cards.
+- The dated 2026 Q4 Traffic incentive file and all pointers to it are removed (third-party sourced terms, expiring 2026-12-31).
+- Internal notes removed from rule files (draft and person attributions, dated test asides); the skill README now points to this plugin for installation.
+
+Plugin changes:
+
+- README: in-session install is `/plugin marketplace add` then `/plugin install tt-ads-assistant@tt-agentic-solutions`; sign-in path for Claude Code (`/mcp`) and Cowork (Connectors); the namespaced slash command; "Data and safety" lists every object type the skill can create or update, the multi-account rule and the payment-method prerequisite, and that diagnosis sends campaign IDs to TikTok's diagnosis agent on the same server.
+- The 0.3.0 release tag predates the removal of some internal notes from the skill files; 0.3.1 supersedes it.
+- `.gitignore` added.
+
 ## 0.3.0 - 2026-12-09
 
-The bundled skill is now `tt-ads-launch-industry-best-practice-strategy` (skill version v3.2), which replaces `tt-ads-launch-diagnose`. It keeps the whole v2 trunk (nine stages, seven advertiser cards, ten ad-product sheets, Operations branch, guardrails) and adds three things. Install name and slash command change with it: `/tt-ads-launch-industry-best-practice-strategy`.
+The bundled skill is now `tt-ads-launch-industry-best-practice-strategy` (skill version v3.2), which replaces `tt-ads-launch-diagnose`. It keeps the whole v2 trunk (nine stages, seven advertiser cards, ten ad-product sheets, Operations branch, guardrails) and adds three things. Install name and slash command change with it: `/tt-ads-assistant:tt-ads-launch-industry-best-practice-strategy`.
 
 Skill changes (details in the skill's own CHANGELOG.md):
 
