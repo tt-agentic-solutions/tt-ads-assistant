@@ -81,4 +81,4 @@ Prerequisite: the session has the TikTok Ads MCP connected (connector or local s
 
 - A new playbook edition: re-split it into `strategies/` (every file carries the edition date in its header) and update the date here and in `strategies/00-how-to-use.md`; numbers are never edited by hand inside a strategy file.
 - `strategies/program-2026q4-traffic-incentive.md` is dated; delete it after 2027-01-10 and remove the pointer in `strategies/newbie-fallback.md`.
-- AOS draft updates: edit the matching numbered section of `operate-aos.md` only; re-check its Section 3 against the tool schema in the session first. During dogfooding, collect screenshots of well-formed AOS outputs for the internal showcase the draft asks for (not part of the Skill's behaviour).
+- AOS draft updates: edit the matching numbered section of `operate-aos.md` only; re-check its Section 3 against the tool schema in the session first.
