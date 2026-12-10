@@ -2,6 +2,14 @@
 
 Detailed, maintainer-level record of every change to this Skill. The README tells the story from the advertiser's side; this file records what moved in which file and why. Newest first.
 
+## v3.4 (2026-12-10): lead export by region
+
+- `ads-products/lead-gen.md` "Lead export" is now a full procedure built on the TikTok Ads leads MCP (tt-ads-lead-multi-regions-mcp): find the form or ad, decide the storage region from adgroup_get location_ids translated with tool_region_get and confirm it with the user (never guess), page_lead_task_create with lead_region, poll with the same region, page_lead_task_download with the same region, ten-minute file expiry, zero rows in one region is not "no leads", one task per region when the ads target several, Admin-only permission. Tool choice when two connectors carry the same names: the version with a `lead_region` parameter for the two task tools (the TikTok Ads MCP's version returns only `other` leads), the TikTok Ads MCP's version for everything else. page_field_get (form definition), lead_field_get and lead_get placed as reads; page_library_transfer named as a permanent write needing explicit confirmation.
+- operate.md Step 3 gains an "Export leads / leads missing / zero rows" row with region as the first check; SKILL.md triage adds "export my leads" and "where are my leads"; the frontmatter description adds "export or download leads".
+- Card 6: operations order starts with page_field_get before lead_get, adds the missing-leads cause; first-launch step 6 points to the export procedure.
+- guardrails.md: leads are personal data (counts and field names by default, rows only on request, never into another tool, region confirmed first); page_library_transfer treated like a spending action.
+- glossary.md: "Lead region (us / eu / other)".
+
 ## v3.3 (2026-12-09): payment card, release cleanup
 
 ### payment_setup_ui and finance permission

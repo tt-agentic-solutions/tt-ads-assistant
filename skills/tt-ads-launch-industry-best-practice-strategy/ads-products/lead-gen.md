@@ -38,7 +38,22 @@ Instant Form: creative_list carries page_id, video, identity, ad_text, call_to_a
 
 ## Lead export
 
-lead_get reads by page_id or adgroup; for large volumes use page_lead_task_create + page_lead_task_download. Connecting a CRM: crm_list_get to see whether one exists, crm_create to create the event set; only after that talk about optimizing for lead quality.
+Leads are personal data (names, phone numbers, emails). Default output is counts, field names and where the file went; show lead rows only when the user asks for them, and never pass them into another tool.
+
+**Which tools**: TikTok stores leads in three regional storages, `us` (ads targeting the United States), `eu` (EEA, Switzerland, United Kingdom) and `other` (every other country), and a download task reads only one of them. The session may have two connectors with the same tool names: the TikTok Ads MCP and the TikTok Ads leads MCP (tt-ads-lead-multi-regions-mcp). For page_lead_task_create and page_lead_task_download, use the version whose schema has a `lead_region` parameter; without it, the task only returns `other` leads, so if only that version is in the session and the ads target the US or Europe, say in one sentence that those leads can't be exported here and need the leads connector. For every tool both connectors have (page_get, lead_get, adgroup_get, ad_get, tool_region_get), use the TikTok Ads MCP's.
+
+**Flow**, one form or one ad at a time:
+1. Find the form: page_get (business_type LEAD_GEN) for the page_id, or the ad_id from ad_get. If the account's leads were migrated to a Business Center, page_library_get gives the library_id, which replaces advertiser_id in every call below.
+2. Decide the region before creating anything. Never guess it: read the ad group's location_ids with adgroup_get, translate them with tool_region_get, map to us / eu / other, and confirm with the user in one sentence ("your ads target Germany and France, so I'll pull the EU storage"). If the ad groups target several storages, say so and run one task per region.
+3. page_lead_task_create with lead_region and page_id or ad_id; keep calling it with the returned task_id and the same lead_region until status SUCCEED.
+4. page_lead_task_download with the same task_id and lead_region. The result is CSV text up to 10 MB, a ZIP above that. The file expires 10 minutes after the task succeeded; "file not exist" means create a new task.
+5. Zero leads in one region is not "no leads": ask whether the ads also target another region before concluding. With several regions, merge the results and name any region that didn't complete.
+
+**Permissions**: only ad account Admins can create tasks or download (Business Center Admins when leads were migrated). A permission error is reported as that, with the role needed; don't retry.
+
+**Related reads**: page_field_get shows what an Instant Form asks (fields and custom questions) without touching leads, for CRM mapping or a pre-export check; lead_field_get shows the field names in collected leads; lead_get reads one lead (for a quality spot-check, with the user's OK). page_library_transfer migrates an account's leads into a Business Center for good: a write that needs the user's explicit confirmation, never a step on the way to an export.
+
+Connecting a CRM: crm_list_get to see whether one exists, crm_create to create the event set; only after that talk about optimizing for lead quality.
 
 ## Known pitfalls
 

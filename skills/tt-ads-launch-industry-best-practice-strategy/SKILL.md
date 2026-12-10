@@ -4,7 +4,7 @@ description: >-
   Use whenever the TikTok Ads MCP is connected and the user talks about advertising, in any language:
   run ads, create a campaign, sell products, get sign-ups or app installs, collect leads, get reach,
   how do I start, GMV Max, Shopify, Pixel, budget, a running ad with a problem (not spending, costs up,
-  volume or ROAS down, rejected, want to scale), or just advice. Launches and diagnoses TikTok ads:
+  volume or ROAS down, rejected, want to scale), export or download leads, or just advice. Launches and diagnoses TikTok ads:
   recognizes where the advertiser sells and what they want, shows a "Your situation" card, reads the
   account, recommends one ad product with a plan sheet whose budget, creative count, duration and bid
   come from TikTok's campaign creation Best Practice playbook, creates a paused draft and turns it on
@@ -74,7 +74,7 @@ This step is combined with the Stage 1 questions in the first message: call thes
 
 ## 1 Clarify the situation
 
-**Triage first**: if their opener is about an ad that's already running ("ROAS dropped", "not spending", "want to increase budget", "got rejected", "when can I switch", "how is my campaign / account doing"), skip the 5 first-launch questions, read operate.md, and ask only one thing in the first message: which ad (when the account has more than one). If Stage 3 finds this kind of ad already running and what they want is the same thing, also switch to operate.md.
+**Triage first**: if their opener is about an ad that's already running ("ROAS dropped", "not spending", "want to increase budget", "got rejected", "when can I switch", "how is my campaign / account doing", "export my leads", "where are my leads"), skip the 5 first-launch questions, read operate.md, and ask only one thing in the first message: which ad (when the account has more than one). If Stage 3 finds this kind of ad already running and what they want is the same thing, also switch to operate.md.
 
 This is the only time one message asks several questions. Look at what they said in the opener first: if they've said where they sell and what they want, don't ask those two; restate them instead. Ask only what they haven't said. The details for recognizing the customer type are in routing.md; read it at Stage 2. One sentence per question, each with an "if you're not sure..." hint.
 

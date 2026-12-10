@@ -2,6 +2,19 @@
 
 All notable changes to this plugin. Versions follow `plugin.json`; each version is a git tag (`v0.2.0`) and a GitHub Release.
 
+## 0.4.0 - 2026-12-10
+
+Second connector: `tiktok-ads-leads`, the TikTok Ads leads MCP server (`tt-ads-lead-multi-regions-mcp`). It carries the lead download tools with a `lead_region` parameter (us / eu / other), so Instant Form leads from ads targeting the United States and Europe can be exported; the first connector's version of those tools returns only leads from other regions. The bundled skill is v3.4.
+
+Skill changes (details in the skill's own CHANGELOG.md):
+
+- Lead export rewritten as a procedure: region decided from the ad group's locations and confirmed with the user, one task per region, same region for create, poll and download, zero rows in one region is not "no leads", Admin-only.
+- Operations row, triage phrases and description for "export my leads"; Card 6 hooks; guardrail that leads are personal data (counts by default, rows on request, never into another tool) and that migrating leads to a Business Center is a confirmed, permanent write.
+
+Plugin changes:
+
+- `.mcp.json` adds `tiktok-ads-leads`; README lists both connectors, the second sign-in, the claude.ai note, a lead-export prompt, and the lead-data paragraph under "Data and safety".
+
 ## 0.3.1 - 2026-12-09
 
 Release-readiness pass for external advertisers; the bundled skill is now v3.3.

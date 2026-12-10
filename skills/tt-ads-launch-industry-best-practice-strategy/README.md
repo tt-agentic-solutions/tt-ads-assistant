@@ -2,7 +2,7 @@
 
 A Skill for the TikTok Ads MCP that takes an advertiser from one sentence ("I want to run ads") to a campaign draft they can review and turn on, and that diagnoses ads already running. Every budget, creative count, duration and bid it proposes comes from TikTok's campaign creation Best Practice playbook, matched to the advertiser's objective, business line, stage and registered region, and every value says where it came from. Nothing goes live without the advertiser saying so.
 
-Current version: **v3.3 (2026-12-09)**. The Skill does not update itself; if this line doesn't match your copy, update the plugin or copy the folder again. Detailed change records are in [CHANGELOG.md](CHANGELOG.md).
+Current version: **v3.4 (2026-12-10)**. The Skill does not update itself; if this line doesn't match your copy, update the plugin or copy the folder again. Detailed change records are in [CHANGELOG.md](CHANGELOG.md).
 
 ## What the advertiser gets
 
@@ -38,7 +38,8 @@ Three layers, one rule each. The trunk (SKILL.md, routing.md, build.md, operate.
 
 | Version | Date | What the advertiser notices | Under the hood |
 |---|---|---|---|
-| v3.3 | 2026-12-09 | The payment card appears even when the login lacks finance permission, with a plain sentence on who can set up payment; the expired Q4 Traffic incentive is gone; the Skill now triggers reliably on diagnosis phrases | Payment card rules rewritten from what the tool returns; owner Business Center required for the card; frontmatter description shortened under the 1024-character limit and made strict YAML; internal notes removed; ships inside the tt-ads-assistant plugin 0.3.1; [CHANGELOG](CHANGELOG.md#v33-2026-12-09-payment-card-release-cleanup) |
+| v3.4 | 2026-12-10 | Lead-generation advertisers can export their leads from the US and Europe, with the storage region confirmed first and counts shown by default | Lead export rewritten in `ads-products/lead-gen.md` around the TikTok Ads leads MCP (lead_region on the download task, page_field_get, form libraries); Operations row, Card 6 hooks, guardrail on lead data; ships inside tt-ads-assistant 0.4.0; [CHANGELOG](CHANGELOG.md#v34-2026-12-10-lead-export-by-region) |
+| v3.3 | 2026-12-09 | The payment card appears even when the login lacks finance permission, with a plain sentence on who can set up payment; the expired Q4 Traffic incentive is gone; the Skill now triggers reliably on diagnosis phrases | Payment card rules rewritten from what the tool returns; owner Business Center required for the card; frontmatter description shortened under the 1024-character limit and made strict YAML; internal notes removed; shipped inside the tt-ads-assistant plugin 0.3.1; [CHANGELOG](CHANGELOG.md#v33-2026-12-09-payment-card-release-cleanup) |
 | v3.2 | 2026-12-07 | Learning-phase and scaling questions reach AOS with their own issue types once TikTok's tool accepts them; nothing changes for the advertiser until then | AOS draft update applied in `operate-aos.md`: seven issue types, two of them gated on the session's tool schema (the live tool still takes five); [CHANGELOG](CHANGELOG.md#v32-2026-12-07-aos-draft-update-seven-issue-types) |
 | v3.1 | 2026-12-03 | Running standard auction ads get TikTok's own diagnosis in the card; app launch rules now apply in the first 30 days | AOS diagnosis module in its own file (`operate-aos.md`); "first activation" defined for App Promotion event optimization; [CHANGELOG](CHANGELOG.md#v31-2026-12-03-first-activation-defined-aos-diagnosis-agent-wired-in) |
 | v3 | 2026-12-02 | Every number has a source label; Smart+ is the default first-launch route; brand newbies get regional budgets; new accounts that can't choose get a Traffic start | Best Practice playbook split verbatim into `strategies/`; routing audited twice; one source per number; [CHANGELOG](CHANGELOG.md#v3-2026-12-02-best-practice-playbook-wired-in-routing-audited-structure-consolidated) |
@@ -51,7 +52,7 @@ This Skill ships inside the `tt-ads-assistant` Claude plugin (github.com/tt-agen
 
 Standalone alternatives: in Claude Code, put the whole folder at `~/.claude/skills/tt-ads-launch-industry-best-practice-strategy/` (takes effect in a new session; command `/tt-ads-launch-industry-best-practice-strategy`); on claude.ai, Settings → Skills → upload a zip of this folder.
 
-Prerequisite: the session has the TikTok Ads MCP connected (connector or local server, either works) with an authorized, usable ad account. If it isn't connected, the Skill points to the official connection guide and keeps planning. Creating a draft needs a payment method on the account; the Skill says so before it tries.
+Prerequisite: the session has the TikTok Ads MCP connected (connector or local server, either works) with an authorized, usable ad account. Exporting leads from ads that target the United States or Europe also needs the TikTok Ads leads MCP (tt-ads-lead-multi-regions-mcp), which the plugin includes; without it the Skill says those leads can't be exported here. If it isn't connected, the Skill points to the official connection guide and keeps planning. Creating a draft needs a payment method on the account; the Skill says so before it tries.
 
 ## Try it
 

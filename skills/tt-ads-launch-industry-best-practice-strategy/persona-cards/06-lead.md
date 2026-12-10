@@ -48,15 +48,16 @@ Check only before creating (Stage 7, before creating the draft):
 3. One-sentence plan: Smart+ Lead Generation, Instant Form or Web Form, Maximum Delivery (no bid cap), daily budget from their number as a starter value (the C&S launch-window budget row is not available on this card: no first activation here, see the stage-facts row), budget at ad group level, creatives per the smart-plus-shared.md row (there is no Lead & Service row for this card, so the Smart+ count is a starter value, not Best Practice).
 4. Create after confirmation; parameters in ads-products/smart-plus.md (Smart+ Lead) with ads-products/lead-gen.md for the shared fields, everything DISABLE. If the Instant Form doesn't exist yet, create campaign and adgroup first, and the ad once the form is built.
 5. Read back; preview; check review.
-6. Turn on after confirmation. Tell the advertiser: check lead counts the next day; export leads with lead_get or page_lead_task_create.
+6. Turn on after confirmation. Tell the advertiser: check lead counts the next day; leads are exported per storage region (us / eu / other) following ads-products/lead-gen.md "Lead export".
 
 ## Operations (a lead campaign is already running; flow in operate.md)
 
 Primary-cause order specific to this card; check these first, then follow the general order in operate.md:
-1. Poor lead quality rather than low volume: sample with lead_get; add qualifying fields or move to Web Form first; only discuss quality optimization after CRM postback is connected (crm_create)
-2. Form issues: more than 5 fields, form not published (page_get status)
-3. Terms or qualifications: term_check, bc_advertiser_qualification_get
-4. Creative fatigue; CPL above the industry benchmark
+1. Poor lead quality rather than low volume: read what the form asks with page_field_get, sample one lead with lead_get (with their OK); add qualifying fields or move to Web Form first; only discuss quality optimization after CRM postback is connected (crm_create)
+2. Form issues: more than 5 fields (page_field_get), form not published (page_get status)
+3. "Leads are missing" or an export with zero rows: the download task read the wrong storage region; ads-products/lead-gen.md "Lead export"
+4. Terms or qualifications: term_check, bc_advertiser_qualification_get
+5. Creative fatigue; CPL above the industry benchmark
 
 Scaling: at ≥ 50 leads in 7 days with stable CPL, increase budget ≤ 30%; enough volume but poor quality → item 1; with a stable CPL, propose a Cost Cap test in a new ad group sized by strategies/lead-gen.md.
 

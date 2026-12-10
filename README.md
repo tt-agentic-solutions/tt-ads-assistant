@@ -1,6 +1,6 @@
 # TT Ads Assistant
 
-A Claude plugin that helps advertisers launch and diagnose TikTok ads by chatting. It bundles one connector (the TikTok Ads MCP server) and one skill that orchestrates it, so you describe a goal in one sentence instead of picking from hundreds of tools.
+A Claude plugin that helps advertisers launch and diagnose TikTok ads by chatting. It bundles two connectors (the TikTok Ads MCP server and the TikTok Ads leads MCP server) and one skill that orchestrates them, so you describe a goal in one sentence instead of picking from hundreds of tools.
 
 ## What it does
 
@@ -14,8 +14,9 @@ A Claude plugin that helps advertisers launch and diagnose TikTok ads by chattin
 
 | Component | Name | Purpose |
 | --- | --- | --- |
-| Skill | `tt-ads-launch-industry-best-practice-strategy` (v3.3) | Conversation flow, seven advertiser cards, ten ad-product parameter sheets, the Best Practice strategy library, the TikTok diagnosis agent (AOS) module, guardrails |
-| Connector | `tiktok-ads` | Remote MCP server at `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-flat` |
+| Skill | `tt-ads-launch-industry-best-practice-strategy` (v3.4) | Conversation flow, seven advertiser cards, ten ad-product parameter sheets, the Best Practice strategy library, the TikTok diagnosis agent (AOS) module, guardrails |
+| Connector | `tiktok-ads` | Remote MCP server at `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-flat`: accounts, campaigns, creatives, reports, diagnosis, UI cards |
+| Connector | `tiktok-ads-leads` | Remote MCP server at `https://business-api.tiktok.com/open_mcp/tt-ads-lead-multi-regions-mcp`: Instant Form lead export by storage region (US, Europe, other), form fields, form libraries |
 
 The skill instructions are written in English. The skill replies in the language you write in.
 
@@ -41,9 +42,9 @@ Claude Code, inside a session (add the marketplace once, then install):
 
 Cowork: Customize, then Plugins, then Add marketplace, enter `tt-agentic-solutions/tt-ads-assistant`, and install TT Ads Assistant.
 
-claude.ai (no plugin support): download the skill on its own from the latest release, `tt-ads-launch-industry-best-practice-strategy-v3.3.zip` under Assets at https://github.com/tt-agentic-solutions/tt-ads-assistant/releases/latest, then upload it under Settings, Skills. Add the TikTok Ads connector separately under Connectors, using the URL from `.mcp.json`.
+claude.ai (no plugin support): download the skill on its own from the latest release, `tt-ads-launch-industry-best-practice-strategy-v3.4.zip` under Assets at https://github.com/tt-agentic-solutions/tt-ads-assistant/releases/latest, then upload it under Settings, Skills. Add the two TikTok Ads connectors separately under Connectors, using the URLs from `.mcp.json` (the leads one is only needed for exporting leads).
 
-Then sign in to the TikTok Ads connector once, with the TikTok for Business account that owns your ad accounts: in Claude Code, run `/mcp` and pick `tiktok-ads`; in Cowork, open Connectors. The skill starts on its own when you talk about TikTok ads; to call it by name, type `/tt-ads-assistant:tt-ads-launch-industry-best-practice-strategy`.
+Then sign in to each connector once, with the TikTok for Business account that owns your ad accounts: in Claude Code, run `/mcp` and pick `tiktok-ads`, then `tiktok-ads-leads`; in Cowork, open Connectors. The leads connector is used only when you ask to export leads; everything else works with the first one. The skill starts on its own when you talk about TikTok ads; to call it by name, type `/tt-ads-assistant:tt-ads-launch-industry-best-practice-strategy`.
 
 ## Try it
 
@@ -53,15 +54,17 @@ Then sign in to the TikTok Ads connector once, with the TikTok for Business acco
 - "This ad group is not spending. Can you check it?"
 - "I'm new to TikTok ads and not sure what to run. My site is example.com."
 - "How is my account doing overall?"
+- "Download the leads from my inquiry form for the last campaign."
 
 The skill's own README and CHANGELOG (inside `skills/tt-ads-launch-industry-best-practice-strategy/`) describe its stages, files and version history in detail.
 
 ## Data and safety
 
-- The plugin connects to one destination only: the TikTok Ads MCP server at `business-api.tiktok.com`. It sends nothing to any other service.
+- The plugin connects to one destination only: TikTok's MCP servers at `business-api.tiktok.com` (two endpoints, one for ads and one for leads). It sends nothing to any other service.
 - Sign-in uses OAuth in your Claude client. The plugin contains no credentials and never asks for passwords or tokens.
 - Through the connector, Claude reads the ad account data needed for the task (account info, Business Centers, campaigns, ad groups, ads, creatives, pixels and events, catalogs, audiences, apps, reports) and, when you ask, writes to your account. Objects it can create or update: campaigns, ad groups and ads (standard, Smart+, GMV Max, Reach & Frequency), uploaded videos and images, pixels and custom conversions, catalogs and product feeds, lookalike audiences, app registrations, TikTok post authorizations, GMV Max store authorizations, and automated rules. Every write is announced before it happens, and anything that can spend money (turning on, budget, bid, top-up, an automated rule that can pause or change budget) waits for your explicit yes.
 - If you have several ad accounts, the skill lists them by name and asks which one to use; it touches only that account. Creating a draft needs a payment method on the account; the skill says so before it tries.
+- Exporting leads returns personal data (names, phone numbers, emails) into the conversation. The skill asks which storage region to read, shows counts and field names by default, and shows the rows only when you ask; it never sends them to another tool. Only ad account Admins can export leads.
 - Diagnosis of a running campaign sends that campaign's or ad group's ID and your question to TikTok's diagnosis agent, which is part of the same TikTok Ads MCP server; nothing leaves TikTok's service.
 - Everything the skill builds is created paused. Turning anything on, changing budgets or bids, and other spend-affecting changes each need your explicit confirmation. GMV Max campaigns have no paused state, so the skill tells you this and waits for your go-ahead before creating one.
 - The payment and account-connection cards only open TikTok's own pages; the plugin never handles payment details or account credentials, and never reports a payment or authorization as complete without reading it back from the account.

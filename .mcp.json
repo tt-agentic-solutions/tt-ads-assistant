@@ -3,6 +3,10 @@
     "tiktok-ads": {
       "type": "http",
       "url": "https://business-api.tiktok.com/open_mcp/tt-ads-mcp-flat"
+    },
+    "tiktok-ads-leads": {
+      "type": "http",
+      "url": "https://business-api.tiktok.com/open_mcp/tt-ads-lead-multi-regions-mcp"
     }
   }
 }

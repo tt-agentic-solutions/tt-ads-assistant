@@ -19,6 +19,7 @@ The left column is how it's written in the cards and parameter files; the right 
 | SKAN | Apple's privacy-preserving attribution method; required on iOS 14.5 and above |
 | Instant Form | A form inside TikTok; no need to build your own web page |
 | Web Form | A form on your own website |
+| Lead region (us / eu / other) | Where TikTok stores the leads of a form: United States; EEA, Switzerland and the UK; everywhere else. An export reads one region at a time, so the region has to be confirmed before downloading |
 | CPL / CPA / CPI | Cost per lead, per conversion, per install |
 | ROAS | How much in sales each dollar spent brings in |
 | Maximum Delivery (formerly Lowest Cost; bid_type BID_TYPE_NO_BID) | Automatic bidding: no bid set; the system spends the budget to get as many results as it can |
