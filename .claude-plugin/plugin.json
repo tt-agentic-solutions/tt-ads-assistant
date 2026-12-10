@@ -1,7 +1,7 @@
 {
   "name": "tt-ads-assistant",
   "displayName": "TT Ads Assistant",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Launch and diagnose TikTok ads by chatting. Connects the TikTok Ads MCP server, takes you from a one-line goal to a paused, review-ready campaign with every budget, creative count and bid taken from TikTok's campaign creation Best Practice playbook, and diagnoses live ads (results dropped, no spend, scaling, rejections) one action at a time, with TikTok's own AOS diagnosis agent for standard auction campaigns, and exports Instant Form leads from the US, Europe and other regions through the TikTok Ads leads MCP.",
   "author": {
     "name": "TT Agentic Solutions"

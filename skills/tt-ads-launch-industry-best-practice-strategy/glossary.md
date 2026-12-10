@@ -11,6 +11,7 @@ The left column is how it's written in the cards and parameter files; the right 
 | Web Traffic / LPV | Ads that bring people to your website first, used to build up data |
 | Catalog | Your product catalog; platforms like Shopify can sync it automatically |
 | GMV Max | Automated shopping ads for your TikTok Shop; the system picks the products and videos itself |
+| VSA / PSA / LSA (Video, Product, LIVE Shopping Ads) | The manual TikTok Shop ad types, retired in July 2025: they can't be created, edited or copied any more. When an advertiser asks for them, the answer is GMV Max |
 | Smart+ | Automated delivery mode; the system decides the audience and placements itself |
 | MAI | Optimized for "installing the app" |
 | AEO | Optimized for "actions inside the app", such as registration or payment |

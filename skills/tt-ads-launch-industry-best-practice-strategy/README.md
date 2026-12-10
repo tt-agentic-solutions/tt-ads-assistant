@@ -2,7 +2,7 @@
 
 A Skill for the TikTok Ads MCP that takes an advertiser from one sentence ("I want to run ads") to a campaign draft they can review and turn on, and that diagnoses ads already running. Every budget, creative count, duration and bid it proposes comes from TikTok's campaign creation Best Practice playbook, matched to the advertiser's objective, business line, stage and registered region, and every value says where it came from. Nothing goes live without the advertiser saying so.
 
-Current version: **v3.4 (2026-12-10)**. The Skill does not update itself; if this line doesn't match your copy, update the plugin or copy the folder again. Detailed change records are in [CHANGELOG.md](CHANGELOG.md).
+Current version: **v3.5 (2026-12-10)**. The Skill does not update itself; if this line doesn't match your copy, update the plugin or copy the folder again. Detailed change records are in [CHANGELOG.md](CHANGELOG.md).
 
 ## What the advertiser gets
 
@@ -38,7 +38,8 @@ Three layers, one rule each. The trunk (SKILL.md, routing.md, build.md, operate.
 
 | Version | Date | What the advertiser notices | Under the hood |
 |---|---|---|---|
-| v3.4 | 2026-12-10 | Lead-generation advertisers can export their leads from the US and Europe, with the storage region confirmed first and counts shown by default | Lead export rewritten in `ads-products/lead-gen.md` around the TikTok Ads leads MCP (lead_region on the download task, page_field_get, form libraries); Operations row, Card 6 hooks, guardrail on lead data; ships inside tt-ads-assistant 0.4.0; [CHANGELOG](CHANGELOG.md#v34-2026-12-10-lead-export-by-region) |
+| v3.5 | 2026-12-10 | TikTok Shop sellers who ask for Video, Product or LIVE Shopping Ads are told those were retired in July 2025 and are taken to GMV Max instead; nothing tries to build them | `ads-products/shop-ads-manual.md` deleted; Card 1 row replaced, header and don'ts updated; SKILL.md file list, operate-aos.md scope and glossary follow; open-loop catalog ads untouched; ships inside tt-ads-assistant 0.4.1; [CHANGELOG](CHANGELOG.md#v35-2026-12-10-manual-shop-ads-removed) |
+| v3.4 | 2026-12-10 | Lead-generation advertisers can export their leads from the US and Europe, with the storage region confirmed first and counts shown by default | Lead export rewritten in `ads-products/lead-gen.md` around the TikTok Ads leads MCP (lead_region on the download task, page_field_get, form libraries); Operations row, Card 6 hooks, guardrail on lead data; shipped inside tt-ads-assistant 0.4.0; [CHANGELOG](CHANGELOG.md#v34-2026-12-10-lead-export-by-region) |
 | v3.3 | 2026-12-09 | The payment card appears even when the login lacks finance permission, with a plain sentence on who can set up payment; the expired Q4 Traffic incentive is gone; the Skill now triggers reliably on diagnosis phrases | Payment card rules rewritten from what the tool returns; owner Business Center required for the card; frontmatter description shortened under the 1024-character limit and made strict YAML; internal notes removed; shipped inside the tt-ads-assistant plugin 0.3.1; [CHANGELOG](CHANGELOG.md#v33-2026-12-09-payment-card-release-cleanup) |
 | v3.2 | 2026-12-07 | Learning-phase and scaling questions reach AOS with their own issue types once TikTok's tool accepts them; nothing changes for the advertiser until then | AOS draft update applied in `operate-aos.md`: seven issue types, two of them gated on the session's tool schema (the live tool still takes five); [CHANGELOG](CHANGELOG.md#v32-2026-12-07-aos-draft-update-seven-issue-types) |
 | v3.1 | 2026-12-03 | Running standard auction ads get TikTok's own diagnosis in the card; app launch rules now apply in the first 30 days | AOS diagnosis module in its own file (`operate-aos.md`); "first activation" defined for App Promotion event optimization; [CHANGELOG](CHANGELOG.md#v31-2026-12-03-first-activation-defined-aos-diagnosis-agent-wired-in) |
@@ -75,7 +76,7 @@ Prerequisite: the session has the TikTok Ads MCP connected (connector or local s
 - guardrails.md: hard limits and execution rules
 - glossary.md: terms and what to say to the advertiser
 - persona-cards/: one per customer type, 7 in all (decision table, asset checklist with stage facts, first-launch steps, operations, Next-step triggers, which strategy files apply)
-- ads-products/: 10 ad product parameter files (pre-checks, field names, read back, known pitfalls; values come from strategies/)
+- ads-products/: 9 ad product parameter files (pre-checks, field names, read back, known pitfalls; values come from strategies/)
 - strategies/: the Best Practice playbook (2026-12-02) split by product, the wiring (00-how-to-use.md, with the three "new" definitions), where to write settings (01), the country-to-region table, and the new-customer fallback
 - CHANGELOG.md: maintainer-level record of every change
 

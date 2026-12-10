@@ -14,7 +14,7 @@ A Claude plugin that helps advertisers launch and diagnose TikTok ads by chattin
 
 | Component | Name | Purpose |
 | --- | --- | --- |
-| Skill | `tt-ads-launch-industry-best-practice-strategy` (v3.4) | Conversation flow, seven advertiser cards, ten ad-product parameter sheets, the Best Practice strategy library, the TikTok diagnosis agent (AOS) module, guardrails |
+| Skill | `tt-ads-launch-industry-best-practice-strategy` (v3.5) | Conversation flow, seven advertiser cards, nine ad-product parameter sheets, the Best Practice strategy library, the TikTok diagnosis agent (AOS) module, guardrails |
 | Connector | `tiktok-ads` | Remote MCP server at `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-flat`: accounts, campaigns, creatives, reports, diagnosis, UI cards |
 | Connector | `tiktok-ads-leads` | Remote MCP server at `https://business-api.tiktok.com/open_mcp/tt-ads-lead-multi-regions-mcp`: Instant Form lead export by storage region (US, Europe, other), form fields, form libraries |
 
@@ -42,7 +42,7 @@ Claude Code, inside a session (add the marketplace once, then install):
 
 Cowork: Customize, then Plugins, then Add marketplace, enter `tt-agentic-solutions/tt-ads-assistant`, and install TT Ads Assistant.
 
-claude.ai (no plugin support): download the skill on its own from the latest release, `tt-ads-launch-industry-best-practice-strategy-v3.4.zip` under Assets at https://github.com/tt-agentic-solutions/tt-ads-assistant/releases/latest, then upload it under Settings, Skills. Add the two TikTok Ads connectors separately under Connectors, using the URLs from `.mcp.json` (the leads one is only needed for exporting leads).
+claude.ai (no plugin support): download the skill on its own from the latest release, `tt-ads-launch-industry-best-practice-strategy-v3.5.zip` under Assets at https://github.com/tt-agentic-solutions/tt-ads-assistant/releases/latest, then upload it under Settings, Skills. Add the two TikTok Ads connectors separately under Connectors, using the URLs from `.mcp.json` (the leads one is only needed for exporting leads).
 
 Then sign in to each connector once, with the TikTok for Business account that owns your ad accounts: in Claude Code, run `/mcp` and pick `tiktok-ads`, then `tiktok-ads-leads`; in Cowork, open Connectors. The leads connector is used only when you ask to export leads; everything else works with the first one. The skill starts on its own when you talk about TikTok ads; to call it by name, type `/tt-ads-assistant:tt-ads-launch-industry-best-practice-strategy`.
 

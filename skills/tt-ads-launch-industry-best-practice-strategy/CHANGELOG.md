@@ -2,6 +2,15 @@
 
 Detailed, maintainer-level record of every change to this Skill. The README tells the story from the advertiser's side; this file records what moved in which file and why. Newest first.
 
+## v3.5 (2026-12-10): manual Shop Ads removed
+
+Since July 2025, GMV Max is the only TikTok Shop ad type; Video, Product and LIVE Shopping Ads (VSA, PSA, LSA) can no longer be created, edited or copied. The Skill still carried them as a Card 1 route, so an advertiser asking for them would have been sent into create calls that no longer work. Scope of this change: closed-loop commerce (Card 1) only.
+
+- Deleted `ads-products/shop-ads-manual.md` (campaign_create PRODUCT_SALES with campaign_product_source STORE and the three adgroup_create shapes). ads-products now has 9 files.
+- `persona-cards/01-tt-shop.md`: header states the retirement; the "wants to control products and bids → Manual Shop Ads" row is now "asks for VSA / PSA / LSA by name → GMV Max Product (or LIVE) with selected products and an ROI target", with one sentence that the manual types were retired and no attempt at the old create calls; the two "manual Shop Ads" phrases in "Not recommended by default" and the operations "Don't" line are removed.
+- SKILL.md ads-products list drops the file; operate-aos.md scope says "GMV Max is closed-loop commerce"; glossary gains a VSA / PSA / LSA row.
+- Untouched on purpose: catalog Video Shopping Ads for websites (`ads-products/catalog-shopping.md` Path 2, `web-conversions.md`), which are open-loop catalog ads under Card 2, and every `shopping_ads_type PRODUCT / LIVE` in the GMV Max files, which are GMV Max's own parameters.
+
 ## v3.4 (2026-12-10): lead export by region
 
 - `ads-products/lead-gen.md` "Lead export" is now a full procedure built on the TikTok Ads leads MCP (tt-ads-lead-multi-regions-mcp): find the form or ad, decide the storage region from adgroup_get location_ids translated with tool_region_get and confirm it with the user (never guess), page_lead_task_create with lead_region, poll with the same region, page_lead_task_download with the same region, ten-minute file expiry, zero rows in one region is not "no leads", one task per region when the ads target several, Admin-only permission. Tool choice when two connectors carry the same names: the version with a `lead_region` parameter for the two task tools (the TikTok Ads MCP's version returns only `other` leads), the TikTok Ads MCP's version for everything else. page_field_get (form definition), lead_field_get and lead_get placed as reads; page_library_transfer named as a permanent write needing explicit confirmation.

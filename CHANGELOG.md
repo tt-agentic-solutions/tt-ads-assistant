@@ -2,6 +2,10 @@
 
 All notable changes to this plugin. Versions follow `plugin.json`; each version is a git tag (`v0.2.0`) and a GitHub Release.
 
+## 0.4.1 - 2026-12-10
+
+Bundled skill v3.5: the manual TikTok Shop ad types (Video, Product and LIVE Shopping Ads) are removed from the TikTok Shop card, since GMV Max has been the only Shop Ads type since July 2025. An advertiser who asks for them by name is told so and taken to GMV Max with selected products and an ROI target. Open-loop catalog ads for websites are unchanged. No plugin or connector changes.
+
 ## 0.4.0 - 2026-12-10
 
 Second connector: `tiktok-ads-leads`, the TikTok Ads leads MCP server (`tt-ads-lead-multi-regions-mcp`). It carries the lead download tools with a `lead_region` parameter (us / eu / other), so Instant Form leads from ads targeting the United States and Europe can be exported; the first connector's version of those tools returns only leads from other regions. The bundled skill is v3.4.
