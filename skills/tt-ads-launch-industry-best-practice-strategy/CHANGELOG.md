@@ -4,6 +4,10 @@ Detailed, maintainer-level record of every change to this Skill. The README tell
 
 ## v3.5 (2026-12-10): manual Shop Ads removed
 
+### Platform-neutral wording (same day)
+
+- build.md Smart+ review panel: "stated scope is Claude and ChatGPT" replaced by "where the host renders it", the same rule the other UI tools already follow. README Install no longer names a client; per-client steps live in the plugin README.
+
 Since July 2025, GMV Max is the only TikTok Shop ad type; Video, Product and LIVE Shopping Ads (VSA, PSA, LSA) can no longer be created, edited or copied. The Skill still carried them as a Card 1 route, so an advertiser asking for them would have been sent into create calls that no longer work. Scope of this change: closed-loop commerce (Card 1) only.
 
 - Deleted `ads-products/shop-ads-manual.md` (campaign_create PRODUCT_SALES with campaign_product_source STORE and the three adgroup_create shapes). ads-products now has 9 files.

@@ -49,9 +49,7 @@ Three layers, one rule each. The trunk (SKILL.md, routing.md, build.md, operate.
 
 ## Install
 
-This Skill ships inside the `tt-ads-assistant` Claude plugin (github.com/tt-agentic-solutions/tt-ads-assistant). Install the plugin and the Skill comes with it; its command is then `/tt-ads-assistant:tt-ads-launch-industry-best-practice-strategy`. The plugin README has the install commands for Claude Code and Cowork.
-
-Standalone alternatives: in Claude Code, put the whole folder at `~/.claude/skills/tt-ads-launch-industry-best-practice-strategy/` (takes effect in a new session; command `/tt-ads-launch-industry-best-practice-strategy`); on claude.ai, Settings → Skills → upload a zip of this folder.
+Put this folder (or its zip) wherever your AI client loads skills, keeping the folder name `tt-ads-launch-industry-best-practice-strategy`; it takes effect in a new session. The same folder is also packaged as the `tt-ads-assistant` plugin (github.com/tt-agentic-solutions/tt-ads-assistant), whose README has the per-client install steps and the connector URLs.
 
 Prerequisite: the session has the TikTok Ads MCP connected (connector or local server, either works) with an authorized, usable ad account. Exporting leads from ads that target the United States or Europe also needs the TikTok Ads leads MCP (tt-ads-lead-multi-regions-mcp), which the plugin includes; without it the Skill says those leads can't be exported here. If it isn't connected, the Skill points to the official connection guide and keeps planning. Creating a draft needs a payment method on the account; the Skill says so before it tries.
 
