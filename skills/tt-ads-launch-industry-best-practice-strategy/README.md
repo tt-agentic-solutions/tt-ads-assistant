@@ -49,9 +49,14 @@ Three layers, one rule each. The trunk (SKILL.md, routing.md, build.md, operate.
 
 ## Install
 
-Put this folder (or its zip) wherever your AI client loads skills, keeping the folder name `tt-ads-launch-industry-best-practice-strategy`; it takes effect in a new session. The same folder is also packaged as the `tt-ads-assistant` plugin (github.com/tt-agentic-solutions/tt-ads-assistant), whose README has the per-client install steps and the connector URLs.
+Put this folder (or its zip) wherever your AI client loads skills, keeping the folder name `tt-ads-launch-industry-best-practice-strategy`; it takes effect in a new session. The same folder is also packaged as the `tt-ads-assistant` plugin (github.com/tt-agentic-solutions/tt-ads-assistant), whose README has the per-client install steps.
 
-Prerequisite: the session has the TikTok Ads MCP connected (connector or local server, either works) with an authorized, usable ad account. Exporting leads from ads that target the United States or Europe also needs the TikTok Ads leads MCP (tt-ads-lead-multi-regions-mcp), which the plugin includes; without it the Skill says those leads can't be exported here. If it isn't connected, the Skill points to the official connection guide and keeps planning. Creating a draft needs a payment method on the account; the Skill says so before it tries.
+Connect the TikTok Ads MCP in the same client (add it as a remote MCP server or connector by URL, then sign in with the TikTok for Business account that owns the ad accounts):
+
+- TikTok Ads MCP: `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-flat`
+- TikTok Ads leads MCP (only for exporting leads): `https://biz-api.tiktok.com/open_mcp/tt-ads-lead-multi-regions-mcp`
+
+Prerequisite: the session has the TikTok Ads MCP connected (`https://business-api.tiktok.com/open_mcp/tt-ads-mcp-flat`, as a connector or a local server, either works) with an authorized, usable ad account. Exporting leads from ads that target the United States or Europe also needs the TikTok Ads leads MCP (`https://biz-api.tiktok.com/open_mcp/tt-ads-lead-multi-regions-mcp`), which the plugin includes; without it the Skill says those leads can't be exported here. If it isn't connected, the Skill points to the official connection guide and keeps planning. Creating a draft needs a payment method on the account; the Skill says so before it tries.
 
 ## Try it
 
