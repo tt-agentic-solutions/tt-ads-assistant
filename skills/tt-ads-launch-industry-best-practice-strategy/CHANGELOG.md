@@ -2,11 +2,14 @@
 
 Detailed, maintainer-level record of every change to this Skill. The README tells the story from the advertiser's side; this file records what moved in which file and why. Newest first.
 
+## v3.6 (2026-12-17): version check
+
+- New `VERSION` file (plain `3.6`); the published copy lives at https://raw.githubusercontent.com/tt-agentic-solutions/tt-ads-assistant/main/skills/tt-ads-launch-industry-best-practice-strategy/VERSION.
+- SKILL.md "Version: use the latest": once per conversation, in the first reply, if a web-fetch tool exists, read the published VERSION and compare; when newer, one closing line with https://github.com/tt-agentic-solutions/tt-ads-assistant/releases/latest and the update path (Claude Code: `claude plugin update tt-ads-assistant@tt-agentic-solutions` then `/reload-plugins`; elsewhere the new zip). With a shell tool and a plugin-cache path, offer to run the update and run it only on the user's yes. Never blocks, never repeats, silent on no fetch tool, fetch failure or equal versions.
+- README: version line explains the check; new "Updates" section; Install lists both MCP server URLs (TikTok Ads MCP and TikTok Ads leads MCP) for clients that add servers by URL.
+- build.md and README Install no longer name an AI client (moved here from the v3.5 note).
+
 ## v3.5 (2026-12-10): manual Shop Ads removed
-
-### Platform-neutral wording (same day)
-
-- build.md Smart+ review panel: "stated scope is Claude and ChatGPT" replaced by "where the host renders it", the same rule the other UI tools already follow. README Install no longer names a client; per-client steps live in the plugin README.
 
 Since July 2025, GMV Max is the only TikTok Shop ad type; Video, Product and LIVE Shopping Ads (VSA, PSA, LSA) can no longer be created, edited or copied. The Skill still carried them as a Card 1 route, so an advertiser asking for them would have been sent into create calls that no longer work. Scope of this change: closed-loop commerce (Card 1) only.
 

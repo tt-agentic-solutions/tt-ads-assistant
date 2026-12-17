@@ -14,7 +14,7 @@ A Claude plugin that helps advertisers launch and diagnose TikTok ads by chattin
 
 | Component | Name | Purpose |
 | --- | --- | --- |
-| Skill | `tt-ads-launch-industry-best-practice-strategy` (v3.5) | Conversation flow, seven advertiser cards, nine ad-product parameter sheets, the Best Practice strategy library, the TikTok diagnosis agent (AOS) module, guardrails |
+| Skill | `tt-ads-launch-industry-best-practice-strategy` (v3.6) | Conversation flow, seven advertiser cards, nine ad-product parameter sheets, the Best Practice strategy library, the TikTok diagnosis agent (AOS) module, guardrails |
 | Connector | `tiktok-ads` | Remote MCP server at `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-flat`: accounts, campaigns, creatives, reports, diagnosis, UI cards |
 | Connector | `tiktok-ads-leads` | Remote MCP server at `https://business-api.tiktok.com/open_mcp/tt-ads-lead-multi-regions-mcp`: Instant Form lead export by storage region (US, Europe, other), form fields, form libraries |
 
@@ -44,13 +44,24 @@ Cowork: Customize, then Plugins, then Add marketplace, enter `tt-agentic-solutio
 
 claude.ai and other AI clients (anything that loads skills but not this plugin format): install from the GitHub link instead.
 
-1. Download the skill on its own: `tt-ads-launch-industry-best-practice-strategy-v3.5.zip` under Assets at https://github.com/tt-agentic-solutions/tt-ads-assistant/releases/latest (or the `skills/tt-ads-launch-industry-best-practice-strategy/` folder of this repository).
+1. Download the skill on its own: `tt-ads-launch-industry-best-practice-strategy-v3.6.zip` under Assets (the file name carries the skill version) at https://github.com/tt-agentic-solutions/tt-ads-assistant/releases/latest (or the `skills/tt-ads-launch-industry-best-practice-strategy/` folder of this repository).
 2. Load it where your client keeps skills (claude.ai: Settings, Skills, upload the zip), keeping the folder name.
 3. Add the TikTok MCP servers as remote MCP servers or connectors by URL, and sign in with the TikTok for Business account that owns your ad accounts:
    - TikTok Ads MCP: `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-flat`
    - TikTok Ads leads MCP (only needed for exporting leads): `https://biz-api.tiktok.com/open_mcp/tt-ads-lead-multi-regions-mcp`
 
 Then sign in to each connector once, with the TikTok for Business account that owns your ad accounts: in Claude Code, run `/mcp` and pick `tiktok-ads`, then `tiktok-ads-leads`; in Cowork, open Connectors. The leads connector is used only when you ask to export leads; everything else works with the first one. The skill starts on its own when you talk about TikTok ads; to call it by name, type `/tt-ads-assistant:tt-ads-launch-industry-best-practice-strategy`.
+
+## Updates
+
+Always use the latest version; each release is a git tag and a GitHub Release at https://github.com/tt-agentic-solutions/tt-ads-assistant/releases/latest.
+
+- Check what you have: `claude plugin list` (shows the plugin version); the skill's own version is in its `VERSION` file.
+- Update in Claude Code: `claude plugin update tt-ads-assistant@tt-agentic-solutions`, then `/reload-plugins` (or restart the session). In a session: `/plugin`, Installed tab, select TT Ads Assistant, Update now. Every release bumps the plugin version, so the update pulls it.
+- Auto-update: off by default for marketplaces added from GitHub. Turn it on under `/plugin`, Marketplaces tab, select `tt-agentic-solutions`, or set `"autoUpdate": true` on this marketplace's `extraKnownMarketplaces` entry in your settings; Claude Code then refreshes it shortly after the first message of a session.
+- Cowork: Customize, Plugins, open the marketplace and update from there.
+- claude.ai and other clients: download the latest skill zip from the link above and replace the folder, and keep the two MCP server URLs as they are.
+- The skill itself checks once per conversation whether a newer version is published and tells you in one line with the link; in Claude Code it offers to run the update command and does so only after you say yes.
 
 ## Try it
 

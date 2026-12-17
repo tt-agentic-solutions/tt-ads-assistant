@@ -26,6 +26,10 @@ There is exactly one test: will this file or this tool result appear in the very
 
 Why: the user is waiting every turn; half of what you fetch early goes unused, and they may change their mind or leave midway; content you read early also tempts you to talk about later steps too soon.
 
+## Version: use the latest
+
+This copy's version is in the `VERSION` file beside this one (3.6). Once per conversation, in the first reply, if a web-fetch tool is available, read https://raw.githubusercontent.com/tt-agentic-solutions/tt-ads-assistant/main/skills/tt-ads-launch-industry-best-practice-strategy/VERSION (one attempt, no retry) and compare it with the local file. If the published version is newer, end that reply with one short line: a newer version of this Skill is available at https://github.com/tt-agentic-solutions/tt-ads-assistant/releases/latest; in Claude Code the update is `claude plugin update tt-ads-assistant@tt-agentic-solutions` followed by `/reload-plugins`, elsewhere download the new zip from that page. If a shell tool is available and this file was loaded from a plugin cache (its path contains `/plugins/`), offer to run that update command and run it only after the user says yes, then tell them to run `/reload-plugins` or start a new session. The check never blocks or delays the task, is never repeated in the same conversation, and is skipped silently when there is no fetch tool, the fetch fails, or the versions match.
+
 ## Stage overview
 
 | Stage | What one message does | What the user sees | Tool calls | Read only at this step |

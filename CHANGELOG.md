@@ -2,6 +2,10 @@
 
 All notable changes to this plugin. Versions follow `plugin.json`; each version is a git tag (`v0.2.0`) and a GitHub Release.
 
+## 0.4.2 - 2026-12-17
+
+Bundled skill v3.6: a `VERSION` file and a once-per-conversation check against the published copy on GitHub; when a newer version exists the skill says so in one line with https://github.com/tt-agentic-solutions/tt-ads-assistant/releases/latest and, in Claude Code, offers to run `claude plugin update tt-ads-assistant@tt-agentic-solutions` after the user's yes. README gains an "Updates" section (update command, in-session path, auto-update toggle for this marketplace, other clients) and the skill README lists both MCP server URLs for clients that add servers by URL. Plugin README's install section now covers claude.ai and other AI clients through the GitHub link.
+
 ## 0.4.1 - 2026-12-10
 
 Bundled skill v3.5: the manual TikTok Shop ad types (Video, Product and LIVE Shopping Ads) are removed from the TikTok Shop card, since GMV Max has been the only Shop Ads type since July 2025. An advertiser who asks for them by name is told so and taken to GMV Max with selected products and an ROI target. Open-loop catalog ads for websites are unchanged. No plugin or connector changes.
