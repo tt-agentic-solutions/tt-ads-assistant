@@ -81,6 +81,10 @@ The skill's own README and CHANGELOG (inside `skills/tt-ads-launch-industry-best
 
 [docs/architecture.png](docs/architecture.png) (image, for documents and sharing) and [docs/architecture.html](docs/architecture.html) (the same map as a web page) show the plugin on one sheet: the nine stages, the strategy library, the operations branch, the two connectors and the guardrails as rows, the seven advertiser types as columns, and in each cell the ad product, parameter file and strategy file that apply. Open it in a browser, or view it rendered at https://htmlpreview.github.io/?https://github.com/tt-agentic-solutions/tt-ads-assistant/blob/main/docs/architecture.html .
 
+![Product routing map](docs/routing-map.png)
+
+[docs/routing-map.png](docs/routing-map.png) and [docs/routing-map.html](docs/routing-map.html) show the product routing: for each of the seven advertiser types, which account conditions and goals lead to which ad product (the decision tables of `persona-cards/01` to `07`), including the bridges when events are missing and the hand-offs between cards.
+
 ## Data and safety
 
 - The plugin connects to one destination only: TikTok's MCP servers at `business-api.tiktok.com` (two endpoints, one for ads and one for leads). It sends nothing to any other service.

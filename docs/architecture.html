@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TT Ads Assistant 能力全景图</title>
-<meta name="claude:search" content="TikTok 广告投放插件 tt-ads-assistant 的能力全景图：一张矩阵表，纵向是对话的 9 个阶段、策略库、运维诊断、连接器与守则，横向是 7 类广告主（TikTok Shop、独立站电商、非电商网站、App、内容型 App、线索收集、品牌），每格写明该阶段对这类客户用哪个广告产品、哪个参数文件、哪个策略文件。右侧是插件和 Skill 的文件索引与覆盖校验。架构总览、能力地图、coverage matrix。">
+<meta name="claude:search" content="TikTok 广告投放插件 tt-ads-assistant 的能力全景图：一张矩阵表，纵向是对话的 9 个阶段、策略库、投后诊断、连接器与守则，横向是 7 类广告主（TikTok Shop、独立站电商、非电商网站、App、内容型 App、线索收集、品牌），每格写明该阶段对这类客户用哪个广告产品、哪个参数文件、哪个策略文件。右侧是插件和 Skill 的文件索引与覆盖校验。架构总览、能力地图、coverage matrix。">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -90,8 +90,8 @@ tr.layer-head td.l1{color:var(--ink)}
 </style>
 </head>
 <body>
-<h1>TT Ads Assistant 能力全景图（9 个 Stage + 运维 × 7 类广告主）</h1>
-<p class="sub">底层：对话主干 9 个 Stage + 运维分支（<b>SKILL.md / routing / build / operate</b>）｜ 中层：策略库 <b>strategies/</b> 给数值、参数文件 <b>ads-products/</b> 给字段 ｜ 上层：7 张客户卡 <b>persona-cards/</b> 决定每类客户在每个 Stage 走哪条路 ｜ 插件 <b>tt-ads-assistant 0.4.2</b>，Skill <b>v3.6</b></p>
+<h1>TT Ads Assistant 能力全景图（9 个 Stage + 诊断 × 7 类广告主）</h1>
+<p class="sub">底层：对话主干 9 个 Stage + 诊断分支（<b>SKILL.md / routing / build / operate</b>）｜ 中层：策略库 <b>strategies/</b> 给数值、参数文件 <b>ads-products/</b> 给字段 ｜ 上层：7 张客户卡 <b>persona-cards/</b> 决定每类客户在每个 Stage 走哪条路 ｜ 插件 <b>tt-ads-assistant 0.4.2</b>，Skill <b>v3.6</b></p>
 
 <div class="legend">
   <span class="k">格子含义：</span>
@@ -220,7 +220,7 @@ tr.layer-head td.l1{color:var(--ink)}
   <td colspan="7"><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="f">strategies/00-how-to-use.md（接线与三个"新"的定义）· 01-where-to-write-settings.md（字段落位、预算计算、草稿状态、数量上限）· country-region.md（注册国家 → NA / EUI / METAP / LATAM / APAC）· newbie-fallback.md（说不清要什么的新账户：有 URL 走 Traffic，没有走 Reach / Video Views）· examples.md</div></div></td>
 </tr>
 
-<tr class="layer-head"><td class="l1">C 运维分支</td><td class="l2" colspan="8">已在跑的广告：读报表 → 诊断卡 → 一次只做一个动作 → 确认后复查（operate.md · operate-aos.md）</td></tr>
+<tr class="layer-head"><td class="l1">C 诊断分支</td><td class="l2" colspan="8">已在跑的广告：读报表 → 诊断卡 → 一次只做一个动作 → 确认后复查（operate.md · operate-aos.md）</td></tr>
 
 <tr>
   <td class="l1">诊断</td>
@@ -305,7 +305,7 @@ tr.layer-head td.l1{color:var(--ink)}
     <h3>二、Skill 主干（7 个文件 + VERSION）</h3>
     <div class="item" style="border-color:var(--trunk-ink)"><div class="nm">SKILL.md</div><div class="d">触发描述、9 个 Stage、怎么说话、分流、版本检查</div></div>
     <div class="item" style="border-color:var(--trunk-ink)"><div class="nm">routing.md · build.md</div><div class="d">识别 7 类客户与再路由 ｜ Stage 6–8、UI 卡规则、支付卡三种结果</div></div>
-    <div class="item" style="border-color:var(--trunk-ink)"><div class="nm">operate.md · operate-aos.md</div><div class="d">运维四步 ｜ AOS 字段、issue_type 映射、会话规则</div></div>
+    <div class="item" style="border-color:var(--trunk-ink)"><div class="nm">operate.md · operate-aos.md</div><div class="d">诊断四步 ｜ AOS 字段、issue_type 映射、会话规则</div></div>
     <div class="item" style="border-color:var(--trunk-ink)"><div class="nm">guardrails.md · glossary.md</div><div class="d">硬限制与上线清单 ｜ 术语对客户怎么说</div></div>
 
     <h3>三、7 张客户卡 persona-cards/</h3>
@@ -321,7 +321,7 @@ tr.layer-head td.l1{color:var(--ink)}
     <div class="item" style="border-color:var(--card-ink)"><div class="nm">ads-products/ · 9 个参数文件</div><div class="f">gmv-max · catalog-shopping · web-conversions · web-traffic · smart-plus · app-promotion · growth-max · lead-gen · brand-auction</div></div>
     <div class="item" style="border-color:var(--card-ink)"><div class="nm">strategies/ · 14 个策略文件</div><div class="f">00-how-to-use · 01-where-to-write-settings · country-region · newbie-fallback · first-30-days · smart-plus-shared · web-conversions · web-traffic · app-promotion · lead-gen · gmv-max · gmv-max-sea-beauty-fashion · brand-and-web-traffic-newbie · examples</div></div>
 
-    <div class="ok" style="margin-top:12px"><b>覆盖校验：7 类客户 × 9 个 Stage + 运维全覆盖</b>每类客户在 Stage 3、4、7 和策略库都有专属格子；AOS 覆盖 Card 2–6 的标准 campaign；线索 MCP 只服务 Card 6；3 张 UI 卡按卡分配；守则对 7 卡一致。</div>
+    <div class="ok" style="margin-top:12px"><b>覆盖校验：7 类客户 × 9 个 Stage + 诊断全覆盖</b>每类客户在 Stage 3、4、7 和策略库都有专属格子；AOS 覆盖 Card 2–6 的标准 campaign；线索 MCP 只服务 Card 6；3 张 UI 卡按卡分配；守则对 7 卡一致。</div>
   </div>
 </aside>
 </div>

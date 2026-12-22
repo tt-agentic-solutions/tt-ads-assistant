@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TT Ads Assistant 产品路由图</title>
+<meta name="claude:search" content="TikTok 广告投放插件 tt-ads-assistant 的产品路由图：7 类广告主画像（TikTok Shop、独立站电商、非电商网站、App、内容型 App、线索收集、品牌）各一条泳道，列出在什么账户条件和目标下会被推荐哪个广告产品：GMV Max、Smart+ 网站转化、Smart+ 商品库、Smart+ App AEO / MAI、Growth Max、Smart+ 线索 Instant Form / Web Form、Reach / Video Views / TopView、Web Traffic 桥接，以及转到别的画像和先不建的情况。决策树、路由表、product routing。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: seven swimlanes, one per advertiser card; each row is condition → product; a legend on top and the cross-card rules at the bottom */
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#1c2330; --muted:#5f6b7a; --line:#dde2e9; --cond:#f3f5f8;
+  --c1:#e0245e; --c2:#1f8a5b; --c3:#d97706; --c4:#7c3aed; --c5:#0e7490; --c6:#2563eb; --c7:#0f766e;
+  --p-gmv:#fde7ee; --p-gmv-ink:#b3123f;
+  --p-smart:#efe7ff; --p-smart-ink:#5b21b6;
+  --p-std:#e3f4ef; --p-std-ink:#166b47;
+  --p-growth:#e0f4f8; --p-growth-ink:#0b5f73;
+  --p-brand:#e4f2f0; --p-brand-ink:#0b5c54;
+  --p-bridge:#fff1dc; --p-bridge-ink:#9a5b00;
+  --p-stop:#eceff3; --p-stop-ink:#5f6b7a;
+  --p-route:#f1f3f6; --p-route-ink:#3b4654;
+  --display:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0f141b; --panel:#171d26; --ink:#e7ecf3; --muted:#9aa6b5; --line:#2a3340; --cond:#1b222c;
+    --c1:#ff5c8a; --c2:#3fc48a; --c3:#f5a524; --c4:#a98bff; --c5:#3cc3dd; --c6:#6ea0ff; --c7:#3fbfae;
+    --p-gmv:#3a1422; --p-gmv-ink:#ff8fb0; --p-smart:#2a1f4a; --p-smart-ink:#c9b3ff; --p-std:#12302a; --p-std-ink:#7fdcb0;
+    --p-growth:#0f3038; --p-growth-ink:#7fd6ea; --p-brand:#0f3330; --p-brand-ink:#7fd3c6; --p-bridge:#33270f; --p-bridge-ink:#f1b65a;
+    --p-stop:#1f2730; --p-stop-ink:#9aa6b5; --p-route:#1b222c; --p-route-ink:#b6c0cc;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f141b; --panel:#171d26; --ink:#e7ecf3; --muted:#9aa6b5; --line:#2a3340; --cond:#1b222c;
+  --c1:#ff5c8a; --c2:#3fc48a; --c3:#f5a524; --c4:#a98bff; --c5:#3cc3dd; --c6:#6ea0ff; --c7:#3fbfae;
+  --p-gmv:#3a1422; --p-gmv-ink:#ff8fb0; --p-smart:#2a1f4a; --p-smart-ink:#c9b3ff; --p-std:#12302a; --p-std-ink:#7fdcb0;
+  --p-growth:#0f3038; --p-growth-ink:#7fd6ea; --p-brand:#0f3330; --p-brand-ink:#7fd3c6; --p-bridge:#33270f; --p-bridge-ink:#f1b65a;
+  --p-stop:#1f2730; --p-stop-ink:#9aa6b5; --p-route:#1b222c; --p-route-ink:#b6c0cc;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--display);font-size:13px;line-height:1.45;padding:24px 20px 36px}
+h1{font-size:24px;margin:0 0 4px;font-weight:700;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 14px}
+.sub b{color:var(--ink);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.legend .k{color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid transparent;font-weight:500}
+.pill.gmv{background:var(--p-gmv);color:var(--p-gmv-ink)}
+.pill.smart{background:var(--p-smart);color:var(--p-smart-ink)}
+.pill.std{background:var(--p-std);color:var(--p-std-ink)}
+.pill.growth{background:var(--p-growth);color:var(--p-growth-ink)}
+.pill.brand{background:var(--p-brand);color:var(--p-brand-ink)}
+.pill.bridge{background:var(--p-bridge);color:var(--p-bridge-ink)}
+.pill.stop{background:var(--p-stop);color:var(--p-stop-ink)}
+.pill.route{background:var(--p-route);color:var(--p-route-ink);border-color:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lane{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;border-top:4px solid var(--lc)}
+.lane header{display:flex;align-items:baseline;gap:10px;padding:10px 14px 8px;border-bottom:1px solid var(--line)}
+.lane header .num{font-size:11px;font-weight:700;color:#fff;background:var(--lc);border-radius:6px;padding:2px 8px}
+.lane header h2{font-size:15px;margin:0;font-weight:700}
+.lane header .who{color:var(--muted);font-size:12px}
+.rows{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:minmax(0,1.15fr) 22px minmax(0,1fr);gap:8px;align-items:stretch;padding:8px 12px;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row.default{background:color-mix(in srgb,var(--lc) 6%,transparent)}
+.cond{background:var(--cond);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12px;line-height:1.4}
+.cond .g{font-weight:700;display:block;margin-bottom:2px}
+.cond .g .def{font-size:10.5px;font-weight:600;color:#fff;background:var(--lc);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+.cond .c{color:var(--muted)}
+.cond code{font-family:var(--mono);font-size:10.5px}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:16px}
+.prod{border-radius:8px;padding:7px 9px;font-size:12px;line-height:1.4;border:1px solid transparent}
+.prod .p{font-weight:700;display:block}
+.prod .r{font-size:11.5px;margin-top:2px;opacity:.9}
+.prod.gmv{background:var(--p-gmv);color:var(--p-gmv-ink)}
+.prod.smart{background:var(--p-smart);color:var(--p-smart-ink)}
+.prod.std{background:var(--p-std);color:var(--p-std-ink)}
+.prod.growth{background:var(--p-growth);color:var(--p-growth-ink)}
+.prod.brand{background:var(--p-brand);color:var(--p-brand-ink)}
+.prod.bridge{background:var(--p-bridge);color:var(--p-bridge-ink)}
+.prod.stop{background:var(--p-stop);color:var(--p-stop-ink)}
+.prod.route{background:var(--p-route);color:var(--p-route-ink);border-color:var(--line)}
+.lane footer{padding:8px 14px 10px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+.lane footer b{color:var(--ink);font-weight:500}
+.bottom{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.box h3{font-size:14px;margin:0 0 8px}
+.box ul{margin:0;padding-left:18px}
+.box li{margin:4px 0;font-size:12.5px}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:11.5px}
+.sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.foot{color:var(--muted);font-size:11.5px;margin-top:12px;line-height:1.6}
+@media (max-width:1000px){.grid,.bottom{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h1>TT Ads Assistant 产品路由图：7 类画像 × 什么条件 → 推荐哪个广告产品</h1>
+<p class="sub">来源：<b>persona-cards/01–07</b> 的决策表（Stage 4 推荐只读这一张表）。每条泳道第一行是"客户只说要投广告"时的默认路线；其余行按账户事实和目标分叉。条件里的工具名是 Stage 3 盘点时实际读的接口。插件 <b>tt-ads-assistant 0.4.2</b>，Skill <b>v3.6</b></p>
+
+<div class="legend">
+  <span class="k">产品族：</span>
+  <span class="pill gmv">GMV Max（闭环电商）</span>
+  <span class="pill smart">Smart+（自动化创建路线）</span>
+  <span class="pill std">标准竞价 campaign</span>
+  <span class="pill growth">Growth Max（Ads Manager 手建）</span>
+  <span class="pill brand">品牌目标 / 预约</span>
+  <span class="pill bridge">过渡桥接（事件没好之前）</span>
+  <span class="pill stop">先不建 · 先补前置</span>
+  <span class="pill route">转到别的画像</span>
+</div>
+
+<div class="grid">
+
+<!-- Card 1 -->
+<section class="lane" style="--lc:var(--c1)">
+  <header><span class="num">Card 1</span><h2>TikTok Shop 卖家（闭环电商）</h2><span class="who">成交在 TikTok Shop 内</span></header>
+  <div class="rows">
+    <div class="row default"><div class="cond"><span class="g">卖货<span class="def">默认</span></span><span class="c">店铺已授权且 is_gmv_max_available，商品有资格 <code>gmv_max_store_list_get · store_product_get</code></span></div><div class="arrow">→</div><div class="prod gmv"><span class="p">GMV Max Product</span><span class="r">预算、ROI 目标、素材数来自 strategies/gmv-max.md；即建即投，创建前多确认一次</span></div></div>
+    <div class="row"><div class="cond"><span class="g">直播带货</span><span class="c">有 live_gmv_max_available 的 LIVE 身份 <code>gmv_max_identity_get</code></span></div><div class="arrow">→</div><div class="prod gmv"><span class="p">LIVE GMV Max</span><span class="r">可与 Product 并行</span></div></div>
+    <div class="row"><div class="cond"><span class="g">直播带货</span><span class="c">没有 LIVE 身份</span></div><div class="arrow">→</div><div class="prod gmv"><span class="p">GMV Max Product + 身份连接卡</span><span class="r">扫码连上直播账号、确认 live_gmv_max_available 后再给 LIVE GMV Max</span></div></div>
+    <div class="row"><div class="cond"><span class="g">点名要 VSA / PSA / LSA，或想自己控品控价</span><span class="c">店铺已授权</span></div><div class="arrow">→</div><div class="prod gmv"><span class="p">GMV Max Product（选品 + ROI 目标）</span><span class="r">说一次：手动 Shop Ads 自 2025-07 起已下线，不再尝试旧创建调用</span></div></div>
+    <div class="row"><div class="cond"><span class="g">卖货</span><span class="c">没有店铺 / is_gmv_max_available 为 false / 独家授权给了别的账户</span></div><div class="arrow">→</div><div class="prod bridge"><span class="p">先给授权或切换账户的步骤；着急就 Web Traffic 引到店铺链接</span><span class="r">GMV Max 建不了，不去试；桥接作为选项说出来，不默默切换</span></div></div>
+    <div class="row"><div class="cond"><span class="g">卖货，但成交在自己网站</span><span class="c">Pixel 有网站事件 <code>pixel_list_get</code></span></div><div class="arrow">→</div><div class="prod route"><span class="p">转 Card 2</span><span class="r">两张卡都适用时先问成交在哪</span></div></div>
+    <div class="row"><div class="cond"><span class="g">要曝光</span><span class="c">任意</span></div><div class="arrow">→</div><div class="prod route"><span class="p">转 Card 7：Reach / Video Views</span></div></div>
+  </div>
+  <footer>默认不推荐：店铺未授权时创建 GMV Max；用 Promote（站内一键加热）代替 GMV Max。</footer>
+</section>
+
+<!-- Card 2 -->
+<section class="lane" style="--lc:var(--c2)">
+  <header><span class="num">Card 2</span><h2>独立站电商（开环电商）</h2><span class="who">Shopify / 自建站，成交在网站</span></header>
+  <div class="rows">
+    <div class="row default"><div class="cond"><span class="g">卖货<span class="def">默认</span></span><span class="c">Pixel 7 天内有购物事件回传，且有商品库 feed、SKU 多 <code>pixel_list_get · catalog_get</code></span></div><div class="arrow">→</div><div class="prod smart"><span class="p">Smart+ 商品库广告（Catalog）</span><span class="r">ads-products/catalog-shopping.md；商品库须与 Pixel 绑定事件源</span></div></div>
+    <div class="row"><div class="cond"><span class="g">卖货</span><span class="c">Pixel 7 天内有购物事件；没有商品库或 SKU 少</span></div><div class="arrow">→</div><div class="prod smart"><span class="p">Smart+ 网站转化（优化购买）</span><span class="r">想完全手控受众和出价时，标准网站转化是"也可以"</span></div></div>
+    <div class="row"><div class="cond"><span class="g">卖货</span><span class="c">有购物事件但近 7 天没回传</span></div><div class="arrow">→</div><div class="prod smart"><span class="p">自报 ≥50 单/周 → 仍优化购买并提醒核验回传；不足 → 先优化加购</span><span class="r">按账户事实描述，不说"没配置"</span></div></div>
+    <div class="row"><div class="cond"><span class="g">卖货</span><span class="c">只有加购事件（ON_WEB_CART），没有购买事件</span></div><div class="arrow">→</div><div class="prod smart"><span class="p">Smart+ 网站转化，优化加购，同时补 CompletePayment</span><span class="r">不写成"购买优化"；OLE 启动倍数不适用</span></div></div>
+    <div class="row"><div class="cond"><span class="g">卖货</span><span class="c">连加购事件都没有，或没有 Pixel</span></div><div class="arrow">→</div><div class="prod bridge"><span class="p">Web Traffic 先跑起来，同时装 Pixel 补事件</span><span class="r">作为选项说出来（先配事件 / 先跑流量），不是新客默认</span></div></div>
+    <div class="row"><div class="cond"><span class="g">卖货</span><span class="c">pixel_list_get 没返回事件明细或权限报错</span></div><div class="arrow">→</div><div class="prod smart"><span class="p">按客户自报：≥50 单/周 → 购买，否则加购</span><span class="r">创建被拒再退到加购或 Traffic 并说明原因</span></div></div>
+    <div class="row"><div class="cond"><span class="g">卖货，想控制回报</span><span class="c">每周 &gt;50 笔带价值的购买、回报可比、tool_vbo_status_check 通过</span></div><div class="arrow">→</div><div class="prod smart"><span class="p">VBO（optimization_goal=VALUE）叠在 Smart+ 路线上</span><span class="r">门槛是筛选条件，不是自动资格</span></div></div>
+    <div class="row"><div class="cond"><span class="g">卖货，有稳定购买 CPA、要成本稳定</span><span class="c">有 7 天购买 CPA，每天 &gt;10 单或有明确 CPA 目标</span></div><div class="arrow">→</div><div class="prod smart"><span class="p">Cost Cap 叠在 Smart+ 路线上</span><span class="r">首投无历史不用</span></div></div>
+    <div class="row"><div class="cond"><span class="g">成交在 TikTok Shop</span><span class="c">gmv_max_store_list_get 有店铺</span></div><div class="arrow">→</div><div class="prod route"><span class="p">转 Card 1</span></div></div>
+    <div class="row"><div class="cond"><span class="g">要曝光</span><span class="c">任意</span></div><div class="arrow">→</div><div class="prod route"><span class="p">转 Card 7</span></div></div>
+  </div>
+  <footer>默认不推荐：事件没回传就建转化；第一天就用 VBO 或 Cost Cap；SKU 多却不用商品库。</footer>
+</section>
+
+<!-- Card 3 -->
+<section class="lane" style="--lc:var(--c3)">
+  <header><span class="num">Card 3</span><h2>非电商网站</h2><span class="who">订阅 / SaaS / 服务 / 内容 / 金融</span></header>
+  <div class="rows">
+    <div class="row default"><div class="cond"><span class="g">拉注册或付费<span class="def">默认</span></span><span class="c">Pixel 有注册或付费事件</span></div><div class="arrow">→</div><div class="prod smart"><span class="p">Smart+ 网站转化：先优化注册，7 天 ≥50 次付费后切付费</span><span class="r">strategies/smart-plus-shared.md · web-conversions.md</span></div></div>
+    <div class="row"><div class="cond"><span class="g">拉注册或付费</span><span class="c">没有事件</span></div><div class="arrow">→</div><div class="prod bridge"><span class="p">Web Traffic 先跑，同时装 Pixel 定义事件</span><span class="r">作为选项说出来；不建转化</span></div></div>
+    <div class="row"><div class="cond"><span class="g">拉付费，想控制回报</span><span class="c">付费事件带价值、每周 &gt;50 次、回报可比、tool_vbo_status_check 通过</span></div><div class="arrow">→</div><div class="prod smart"><span class="p">VBO</span><span class="r">门槛或资格不满足不切</span></div></div>
+    <div class="row"><div class="cond"><span class="g">拉注册或付费，有稳定目标成本</span><span class="c">有同事件 7 天 CPA 或明确 CPA 目标</span></div><div class="arrow">→</div><div class="prod smart"><span class="p">Cost Cap 叠在 Smart+ 路线上</span><span class="r">注册 / 付费事件没有 playbook 行，预算按客户目标标"starter value"</span></div></div>
+    <div class="row"><div class="cond"><span class="g">卖机票、酒店</span><span class="c">旅游行业，有商品库</span></div><div class="arrow">→</div><div class="prod std"><span class="p">Travel Ads（catalog_enabled）</span><span class="r">白名单功能，先读 schema</span></div></div>
+    <div class="row"><div class="cond"><span class="g">收线索后续跟进（表单 / 电话 / 消息）</span><span class="c">任意</span></div><div class="arrow">→</div><div class="prod route"><span class="p">转 Card 6</span><span class="r">本卡没有表单行</span></div></div>
+    <div class="row"><div class="cond"><span class="g">拉 App 用户</span><span class="c">app_list_get 有 App</span></div><div class="arrow">→</div><div class="prod route"><span class="p">转 Card 4</span><span class="r">先问主战场是网站还是 App</span></div></div>
+    <div class="row"><div class="cond"><span class="g">要曝光</span><span class="c">任意</span></div><div class="arrow">→</div><div class="prod route"><span class="p">转 Card 7</span></div></div>
+  </div>
+  <footer>默认不推荐：事件没定义就建转化；付费不够就优化付费或 VBO；没基线就 Cost Cap；给受限行业绕审核的办法。</footer>
+</section>
+
+<!-- Card 4 -->
+<section class="lane" style="--lc:var(--c4)">
+  <header><span class="num">Card 4</span><h2>App 增长</h2><span class="who">安装与应用内事件</span></header>
+  <div class="rows">
+    <div class="row default"><div class="cond"><span class="g">拉安装和应用内事件<span class="def">默认</span></span><span class="c">App 已绑定、MMP 回传正常、关键事件 7 天 ≥50 <code>app_list_get · app_optimization_event_get</code></span></div><div class="arrow">→</div><div class="prod smart"><span class="p">Smart+ App Promotion · AEO（优化应用内事件）</span><span class="r">strategies/app-promotion.md；首次激活 30 天内用 first-30-days.md</span></div></div>
+    <div class="row"><div class="cond"><span class="g">拉安装和应用内事件</span><span class="c">新 App，或事件 7 天 &lt;50</span></div><div class="arrow">→</div><div class="prod smart"><span class="p">Smart+ App Promotion · MAI（优化安装），达标后切 AEO</span></div></div>
+    <div class="row"><div class="cond"><span class="g">拉安装和应用内事件</span><span class="c">有安装回传、没有事件回传</span></div><div class="arrow">→</div><div class="prod smart"><span class="p">MAI（优化安装）</span><span class="r">不选 AEO</span></div></div>
+    <div class="row"><div class="cond"><span class="g">拉安装和应用内事件</span><span class="c">连安装回传都没有</span></div><div class="arrow">→</div><div class="prod stop"><span class="p">先接 MMP，什么都不建</span></div></div>
+    <div class="row"><div class="cond"><span class="g">有明确安装成本 KPI</span><span class="c">非游戏 App，有可比的 7 天 CPI</span></div><div class="arrow">→</div><div class="prod smart"><span class="p">Cost Cap on installs</span><span class="r">首投无基线不用</span></div></div>
+    <div class="row"><div class="cond"><span class="g">有明确事件成本 KPI</span><span class="c">事件回传正常，有同事件可比 7 天 CPA</span></div><div class="arrow">→</div><div class="prod smart"><span class="p">Cost Cap on events</span><span class="r">首投无基线不用</span></div></div>
+    <div class="row"><div class="cond"><span class="g">拉购买，想控制回报</span><span class="c">每周 &gt;50 笔带价值购买、价值回传、回报可比、tool_vbo_status_check 通过</span></div><div class="arrow">→</div><div class="prod smart"><span class="p">tROAS 或 HV；符合条件的非游戏 App 可 D0 购买 ROAS</span><span class="r">App Install 下的新价值优化需 CBO</span></div></div>
+    <div class="row"><div class="cond"><span class="g">iOS，要实时信号</span><span class="c">日转化 ≥3、SKAN 延迟影响大、MMP/SAN 已配、Advanced Dedicated 资格</span></div><div class="arrow">→</div><div class="prod std"><span class="p">iOS Advanced Dedicated campaign（标准路线）</span></div></div>
+    <div class="row"><div class="cond"><span class="g">召回老用户</span><span class="c">有安装受众 <code>dmp_custom_audience_list_get</code></span></div><div class="arrow">→</div><div class="prod std"><span class="p">App Retargeting</span><span class="r">拉新稳定后可并行</span></div></div>
+    <div class="row"><div class="cond"><span class="g">只要把人带到商店页</span><span class="c">任意</span></div><div class="arrow">→</div><div class="prod std"><span class="p">App Traffic</span></div></div>
+    <div class="row"><div class="cond"><span class="g">有网站版</span><span class="c">Pixel 有网站事件</span></div><div class="arrow">→</div><div class="prod route"><span class="p">转 Card 3</span><span class="r">先问这次重心在哪一侧</span></div></div>
+    <div class="row"><div class="cond"><span class="g">新品发布要曝光</span><span class="c">任意</span></div><div class="arrow">→</div><div class="prod route"><span class="p">转 Card 7；预约类只读报表</span></div></div>
+  </div>
+  <footer>默认不推荐：没有事件回传就 AEO；没基线第一天就 tROAS / HV / Cost Cap；无上限批量复制。</footer>
+</section>
+
+<!-- Card 5 -->
+<section class="lane" style="--lc:var(--c5)">
+  <header><span class="num">Card 5</span><h2>内容型 App</h2><span class="who">短剧 / TikTok Series / 小游戏</span></header>
+  <div class="rows">
+    <div class="row default"><div class="cond"><span class="g">推短剧或小游戏<span class="def">默认</span></span><span class="c">App 已绑定，付费事件回传正常</span></div><div class="arrow">→</div><div class="prod growth"><span class="p">Growth Max（Mini Dramas / Mini Games），一题一 campaign</span><span class="r">MCP 建不了，给 Ads Manager 步骤；预算与 ROAS 用系统推荐</span></div></div>
+    <div class="row"><div class="cond"><span class="g">推应用内付费剧集</span><span class="c">有 Series 资产</span></div><div class="arrow">→</div><div class="prod growth"><span class="p">Growth Max Series</span></div></div>
+    <div class="row"><div class="cond"><span class="g">推短剧或小游戏，且现在就要用 MCP 建</span><span class="c">付费事件回传正常</span></div><div class="arrow">→</div><div class="prod bridge"><span class="p">短剧 App：标准 App Promotion AEO 桥接；Series / 小游戏：Smart+ Minis</span><span class="r">需客户同意，说明弱于 Growth Max</span></div></div>
+    <div class="row"><div class="cond"><span class="g">推短剧或小游戏</span><span class="c">付费事件没回传</span></div><div class="arrow">→</div><div class="prod stop"><span class="p">先接 MMP，什么都不建</span></div></div>
+    <div class="row"><div class="cond"><span class="g">新剧上线要曝光</span><span class="c">任意</span></div><div class="arrow">→</div><div class="prod route"><span class="p">转 Card 7：Video Views</span></div></div>
+  </div>
+  <footer>默认不推荐：多部剧放一个 campaign；预算低到攒不出付费；频繁改目标 ROAS。</footer>
+</section>
+
+<!-- Card 6 -->
+<section class="lane" style="--lc:var(--c6)">
+  <header><span class="num">Card 6</span><h2>线索收集</h2><span class="who">表单 / 消息 / 电话 / 到店；教育、本地服务、金融、医疗、汽车</span></header>
+  <div class="rows">
+    <div class="row default"><div class="cond"><span class="g">收表单<span class="def">默认</span></span><span class="c">没有自己的落地页</span></div><div class="arrow">→</div><div class="prod smart"><span class="p">Smart+ Lead Generation · Instant Form</span><span class="r">不需要 Pixel；没有表单时先替客户写表单文案 <code>page_get</code></span></div></div>
+    <div class="row"><div class="cond"><span class="g">收表单</span><span class="c">有落地页，且已装 Pixel 有 FORM 事件（或可加）</span></div><div class="arrow">→</div><div class="prod smart"><span class="p">Smart+ Lead Generation · Web Form</span><span class="r">质量更可控</span></div></div>
+    <div class="row"><div class="cond"><span class="g">收表单</span><span class="c">有落地页但没有 Pixel</span></div><div class="arrow">→</div><div class="prod smart"><span class="p">Instant Form 先跑，同时装 Pixel</span><span class="r">不选 Web Form</span></div></div>
+    <div class="row"><div class="cond"><span class="g">收表单，有稳定线索成本</span><span class="c">有可比表单的 7 天 CPL 或明确 CPL 目标</span></div><div class="arrow">→</div><div class="prod smart"><span class="p">Cost Cap 叠在 Smart+ 路线上</span><span class="r">首投无基线不用</span></div></div>
+    <div class="row"><div class="cond"><span class="g">收消息、电话、到店</span><span class="c">任意；多门店需门店资产</span></div><div class="arrow">→</div><div class="prod std"><span class="p">Lead Generation · Messaging / Click-to-call / Multi-store</span><span class="r">消息有地区限制</span></div></div>
+    <div class="row"><div class="cond"><span class="g">卖车，有库存</span><span class="c">汽车行业，商品库有车辆</span></div><div class="arrow">→</div><div class="prod std"><span class="p">Auto Ads（汽车库存广告）</span><span class="r">白名单；未开通就走表单或电话</span></div></div>
+    <div class="row"><div class="cond"><span class="g">量够但质量差</span><span class="c">crm_list_get 没有 CRM</span></div><div class="arrow">→</div><div class="prod stop"><span class="p">先接 CRM 回传，再谈质量优化</span><span class="r">不预先承诺质量</span></div></div>
+    <div class="row"><div class="cond"><span class="g">要曝光</span><span class="c">任意</span></div><div class="arrow">→</div><div class="prod route"><span class="p">转 Card 7</span></div></div>
+  </div>
+  <footer>默认不推荐：没 Pixel 用 Web Form；第一天 Cost Cap；表单超过 5 个字段；没接 CRM 就承诺质量优化；金融医疗跳过资质。</footer>
+</section>
+
+<!-- Card 7 -->
+<section class="lane" style="--lc:var(--c7)">
+  <header><span class="num">Card 7</span><h2>品牌广告主</h2><span class="who">触达 / 观看 / 互动；也是新客兜底落点</span></header>
+  <div class="rows">
+    <div class="row default"><div class="cond"><span class="g">触达<span class="def">默认</span></span><span class="c">自助账户，rf_contract_query_get 没有预约订单</span></div><div class="arrow">→</div><div class="prod brand"><span class="p">Reach（带频次上限）</span><span class="r">ads-products/brand-auction.md</span></div></div>
+    <div class="row"><div class="cond"><span class="g">观看</span><span class="c">同上</span></div><div class="arrow">→</div><div class="prod brand"><span class="p">Video Views（6 秒）</span><span class="r">不用 2 秒</span></div></div>
+    <div class="row"><div class="cond"><span class="g">触达，预算大或有排期</span><span class="c">rf_contract_query_get 有订单</span></div><div class="arrow">→</div><div class="prod brand"><span class="p">TopView / Top Feed / Pulse（预约）</span><span class="r">只读报表；改动走销售</span></div></div>
+    <div class="row"><div class="cond"><span class="g">互动、涨粉</span><span class="c">任意</span></div><div class="arrow">→</div><div class="prod brand"><span class="p">Community Interaction（Engagement）</span></div></div>
+    <div class="row"><div class="cond"><span class="g">找认真看的人</span><span class="c">任意</span></div><div class="arrow">→</div><div class="prod brand"><span class="p">Consideration（15 秒观看或互动）</span></div></div>
+    <div class="row"><div class="cond"><span class="g">把人带到一个页面；或 <b>新客兜底</b>：核实的全新账户说不清要什么</span><span class="c">有能打开的 URL</span></div><div class="arrow">→</div><div class="prod std"><span class="p">Web Traffic（首投 Clicks；页面可靠且以到达为 KPI 时 LPV）</span><span class="r">新客用 strategies/brand-and-web-traffic-newbie.md 的地区档：≥6 条素材含 2 张图、≥14 天</span></div></div>
+    <div class="row"><div class="cond"><span class="g"><b>新客兜底</b>：全新账户说不清要什么</span><span class="c">没有 URL</span></div><div class="arrow">→</div><div class="prod brand"><span class="p">Reach 或 Video Views</span><span class="r">strategies/newbie-fallback.md；永远不以三选一菜单开场</span></div></div>
+    <div class="row"><div class="cond"><span class="g">卖货</span><span class="c">有店铺或 Pixel 事件</span></div><div class="arrow">→</div><div class="prod route"><span class="p">转 Card 1 或 Card 2</span></div></div>
+  </div>
+  <footer>默认不推荐：把品牌 campaign 改成转化目标；2 秒观看；改或取消 R&F 订单；向预约客户推竞价替代；把日预算参考写成 R&F 预约总额。</footer>
+</section>
+
+<!-- cross-card -->
+<section class="lane" style="--lc:var(--muted)">
+  <header><span class="num" style="background:var(--muted)">规则</span><h2>画像之间怎么转、默认一句话</h2><span class="who">routing.md</span></header>
+  <div style="padding:10px 14px">
+    <table>
+      <thead><tr><th>画像</th><th>只说"我要投广告"时的默认产品</th><th>最常见的分叉</th></tr></thead>
+      <tbody>
+        <tr><td><span class="sw" style="background:var(--c1)"></span>1 TikTok Shop</td><td>GMV Max Product</td><td>未授权 → 先授权 / Traffic 桥接；成交在网站 → Card 2</td></tr>
+        <tr><td><span class="sw" style="background:var(--c2)"></span>2 独立站电商</td><td>Smart+ 商品库（SKU 多）/ Smart+ 网站转化</td><td>事件缺 → 加购或 Traffic 桥接；有历史 → VBO / Cost Cap</td></tr>
+        <tr><td><span class="sw" style="background:var(--c3)"></span>3 非电商网站</td><td>Smart+ 网站转化（注册 → 付费）</td><td>无事件 → Traffic 桥接；收线索 → Card 6；有 App → Card 4</td></tr>
+        <tr><td><span class="sw" style="background:var(--c4)"></span>4 App 增长</td><td>Smart+ App AEO</td><td>事件不足 → MAI；无回传 → 先接 MMP；有 KPI 基线 → Cost Cap / tROAS</td></tr>
+        <tr><td><span class="sw" style="background:var(--c5)"></span>5 内容型 App</td><td>Growth Max（Ads Manager）</td><td>要 MCP 立刻建 → AEO / Smart+ Minis 桥接；无回传 → 先接 MMP</td></tr>
+        <tr><td><span class="sw" style="background:var(--c6)"></span>6 线索收集</td><td>Smart+ Lead · Instant Form</td><td>有页有 Pixel → Web Form；有 CPL 基线 → Cost Cap；质量差 → 先接 CRM</td></tr>
+        <tr><td><span class="sw" style="background:var(--c7)"></span>7 品牌</td><td>Reach（频控）</td><td>有预约订单 → 只读报表；带人到页面 → Web Traffic；卖货 → Card 1 / 2</td></tr>
+      </tbody>
+    </table>
+    <ul style="margin-top:10px">
+      <li><b>两张卡都像</b>（既有店铺又有网站、既有网站又有 App、品牌也要卖货）：先问一句"这次成交 / 重心在哪一侧"，再定卡，不猜。</li>
+      <li><b>点名产品</b>（说了 GMV Max、Smart+、AEO、TopView）只当"这次想要什么"的线索，不当画像；说 GMV Max 不代表有可用店铺，仍先盘点。</li>
+      <li><b>已有同类 campaign</b> 且说"再建一个 / 重建 / 复制"：不默默复制，按三种情况处理。</li>
+      <li><b>Promote</b>（站内一键加热）不是任何画像的推荐产品。</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+
+<p class="foot">注：每条泳道只列决策表里有的行；"叠在 Smart+ 路线上"表示 VBO / Cost Cap 不是独立产品，而是在同一 Smart+ 创建路线上改优化目标或出价策略。所有"有历史 / 有基线"的分叉（VBO、Cost Cap、tROAS）都明确写了"首投无历史不用"。Stage 7 创建时各产品的字段在 ads-products/ 对应文件，数值在 strategies/ 对应文件。</p>
+</body>
+</html>
