@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TT Ads Assistant 能力全景图</title>
-<meta name="claude:search" content="TikTok 广告投放插件 tt-ads-assistant 的能力全景图：一张矩阵表，纵向是对话的 9 个阶段、策略库、投后诊断、连接器与守则，横向是 7 类广告主（TikTok Shop、独立站电商、非电商网站、App、内容型 App、线索收集、品牌），每格写明该阶段对这类客户用哪个广告产品、哪个参数文件、哪个策略文件。右侧是插件和 Skill 的文件索引与覆盖校验。架构总览、能力地图、coverage matrix。">
+<title>Master Skill/Plugins 能力全景图</title>
+<meta name="claude:search" content="Master Skill/Plugins（TikTok 广告投放插件 tt-ads-assistant） 的能力全景图：一张矩阵表，纵向是对话的 9 个阶段、策略库、投后诊断、连接器与守则，横向是 7 类广告主（TikTok Shop、独立站电商、非电商网站、App、内容型 App、线索收集、品牌），每格写明该阶段对这类客户用哪个广告产品、哪个参数文件、哪个策略文件。右侧是插件和 Skill 的文件索引与覆盖校验。架构总览、能力地图、coverage matrix。">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -87,10 +87,14 @@ tr.layer-head td.l1{color:var(--ink)}
 .foot{color:var(--muted);font-size:11.5px;margin-top:14px;line-height:1.6}
 .foot code,.l2 code{font-family:var(--mono);font-size:10.5px}
 @media (max-width:1100px){.wrap{grid-template-columns:1fr}.rail{position:static}}
+.byline{position:absolute;top:14px;right:20px;font-size:11px;color:var(--muted);border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 10px;letter-spacing:.2px}
+.byline b{color:var(--ink);font-weight:600}
+body{position:relative}
 </style>
 </head>
 <body>
-<h1>TT Ads Assistant 能力全景图（9 个 Stage + 诊断 × 7 类广告主）</h1>
+<div class="byline">Made by <b>Anna Tian</b></div>
+<h1>Master Skill/Plugins 能力全景图（9 个 Stage + 诊断 × 7 类广告主）</h1>
 <p class="sub">底层：对话主干 9 个 Stage + 诊断分支（<b>SKILL.md / routing / build / operate</b>）｜ 中层：策略库 <b>strategies/</b> 给数值、参数文件 <b>ads-products/</b> 给字段 ｜ 上层：7 张客户卡 <b>persona-cards/</b> 决定每类客户在每个 Stage 走哪条路 ｜ 插件 <b>tt-ads-assistant 0.4.2</b>，Skill <b>v3.6</b></p>
 
 <div class="legend">
@@ -326,6 +330,6 @@ tr.layer-head td.l1{color:var(--ink)}
 </aside>
 </div>
 
-<p class="foot">注：格子里的工具名是该步骤的代表调用，不是全部；"同左"表示与 Card 1 格子相同的通用规则。Card 5 的 Growth Max 没有 playbook 数值，是唯一的"不适用"策略格。两个 MCP 中重名的工具（ad_get、adgroup_get、page_get 等）一律用 tiktok-ads 的版本，只有带 <code>lead_region</code> 参数的线索任务工具用 tiktok-ads-leads。</p>
+<p class="foot">注：格子里的工具名是该步骤的代表调用，不是全部；"同左"表示与 Card 1 格子相同的通用规则。Card 5 的 Growth Max 没有 playbook 数值，是唯一的"不适用"策略格。两个 MCP 中重名的工具（ad_get、adgroup_get、page_get 等）一律用 tiktok-ads 的版本，只有带 <code>lead_region</code> 参数的线索任务工具用 tiktok-ads-leads。 制图：Anna Tian。</p>
 </body>
 </html>

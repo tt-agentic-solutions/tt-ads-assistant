@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TT Ads Assistant 产品路由图</title>
-<meta name="claude:search" content="TikTok 广告投放插件 tt-ads-assistant 的产品路由图：7 类广告主画像（TikTok Shop、独立站电商、非电商网站、App、内容型 App、线索收集、品牌）各一条泳道，列出在什么账户条件和目标下会被推荐哪个广告产品：GMV Max、Smart+ 网站转化、Smart+ 商品库、Smart+ App AEO / MAI、Growth Max、Smart+ 线索 Instant Form / Web Form、Reach / Video Views / TopView、Web Traffic 桥接，以及转到别的画像和先不建的情况。决策树、路由表、product routing。">
+<title>Master Skill/Plugins 产品路由图</title>
+<meta name="claude:search" content="Master Skill/Plugins（TikTok 广告投放插件 tt-ads-assistant） 的产品路由图：7 类广告主画像（TikTok Shop、独立站电商、非电商网站、App、内容型 App、线索收集、品牌）各一条泳道，列出在什么账户条件和目标下会被推荐哪个广告产品：GMV Max、Smart+ 网站转化、Smart+ 商品库、Smart+ App AEO / MAI、Growth Max、Smart+ 线索 Instant Form / Web Form、Reach / Video Views / TopView、Web Traffic 桥接，以及转到别的画像和先不建的情况。决策树、路由表、product routing。">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -97,10 +97,14 @@ th{color:var(--muted);font-weight:500;font-size:11.5px}
 .sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
 .foot{color:var(--muted);font-size:11.5px;margin-top:12px;line-height:1.6}
 @media (max-width:1000px){.grid,.bottom{grid-template-columns:1fr}}
+.byline{position:absolute;top:14px;right:20px;font-size:11px;color:var(--muted);border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 10px;letter-spacing:.2px}
+.byline b{color:var(--ink);font-weight:600}
+body{position:relative}
 </style>
 </head>
 <body>
-<h1>TT Ads Assistant 产品路由图：7 类画像 × 什么条件 → 推荐哪个广告产品</h1>
+<div class="byline">Made by <b>Anna Tian</b></div>
+<h1>Master Skill/Plugins 产品路由图：7 类画像 × 什么条件 → 推荐哪个广告产品</h1>
 <p class="sub">来源：<b>persona-cards/01–07</b> 的决策表（Stage 4 推荐只读这一张表）。每条泳道第一行是"客户只说要投广告"时的默认路线；其余行按账户事实和目标分叉。条件里的工具名是 Stage 3 盘点时实际读的接口。插件 <b>tt-ads-assistant 0.4.2</b>，Skill <b>v3.6</b></p>
 
 <div class="legend">
@@ -258,6 +262,6 @@ th{color:var(--muted);font-weight:500;font-size:11.5px}
 
 </div>
 
-<p class="foot">注：每条泳道只列决策表里有的行；"叠在 Smart+ 路线上"表示 VBO / Cost Cap 不是独立产品，而是在同一 Smart+ 创建路线上改优化目标或出价策略。所有"有历史 / 有基线"的分叉（VBO、Cost Cap、tROAS）都明确写了"首投无历史不用"。Stage 7 创建时各产品的字段在 ads-products/ 对应文件，数值在 strategies/ 对应文件。</p>
+<p class="foot">注：每条泳道只列决策表里有的行；"叠在 Smart+ 路线上"表示 VBO / Cost Cap 不是独立产品，而是在同一 Smart+ 创建路线上改优化目标或出价策略。所有"有历史 / 有基线"的分叉（VBO、Cost Cap、tROAS）都明确写了"首投无历史不用"。Stage 7 创建时各产品的字段在 ads-products/ 对应文件，数值在 strategies/ 对应文件。 制图：Anna Tian。</p>
 </body>
 </html>
