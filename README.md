@@ -77,7 +77,9 @@ The skill's own README and CHANGELOG (inside `skills/tt-ads-launch-industry-best
 
 ## Architecture map
 
-[docs/architecture.html](docs/architecture.html) is a one-page map of the plugin: the nine stages, the strategy library, the operations branch, the two connectors and the guardrails as rows, the seven advertiser types as columns, and in each cell the ad product, parameter file and strategy file that apply. Open it in a browser, or view it rendered at https://htmlpreview.github.io/?https://github.com/tt-agentic-solutions/tt-ads-assistant/blob/main/docs/architecture.html .
+![Architecture map](docs/architecture.png)
+
+[docs/architecture.png](docs/architecture.png) (image, for documents and sharing) and [docs/architecture.html](docs/architecture.html) (the same map as a web page) show the plugin on one sheet: the nine stages, the strategy library, the operations branch, the two connectors and the guardrails as rows, the seven advertiser types as columns, and in each cell the ad product, parameter file and strategy file that apply. Open it in a browser, or view it rendered at https://htmlpreview.github.io/?https://github.com/tt-agentic-solutions/tt-ads-assistant/blob/main/docs/architecture.html .
 
 ## Data and safety
 
