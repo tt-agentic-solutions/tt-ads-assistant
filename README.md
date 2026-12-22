@@ -75,6 +75,10 @@ Always use the latest version; each release is a git tag and a GitHub Release at
 
 The skill's own README and CHANGELOG (inside `skills/tt-ads-launch-industry-best-practice-strategy/`) describe its stages, files and version history in detail.
 
+## Architecture map
+
+[docs/architecture.html](docs/architecture.html) is a one-page map of the plugin: the nine stages, the strategy library, the operations branch, the two connectors and the guardrails as rows, the seven advertiser types as columns, and in each cell the ad product, parameter file and strategy file that apply. Open it in a browser, or view it rendered at https://htmlpreview.github.io/?https://github.com/tt-agentic-solutions/tt-ads-assistant/blob/main/docs/architecture.html .
+
 ## Data and safety
 
 - The plugin connects to one destination only: TikTok's MCP servers at `business-api.tiktok.com` (two endpoints, one for ads and one for leads). It sends nothing to any other service.

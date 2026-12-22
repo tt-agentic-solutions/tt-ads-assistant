@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TT Ads Assistant 能力全景图</title>
+<meta name="claude:search" content="TikTok 广告投放插件 tt-ads-assistant 的能力全景图：一张矩阵表，纵向是对话的 9 个阶段、策略库、运维诊断、连接器与守则，横向是 7 类广告主（TikTok Shop、独立站电商、非电商网站、App、内容型 App、线索收集、品牌），每格写明该阶段对这类客户用哪个广告产品、哪个参数文件、哪个策略文件。右侧是插件和 Skill 的文件索引与覆盖校验。架构总览、能力地图、coverage matrix。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: a wide matrix (rows = capability layers, columns = advertiser cards) with an index rail on the right */
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#1c2330; --muted:#5f6b7a; --line:#dde2e9;
+  --trunk:#e8f6ef; --trunk-ink:#1f7a4d; --trunk-line:#9ad4b5;
+  --card:#fff4e3; --card-ink:#9a5b00; --card-line:#f0c98a;
+  --na:#f1f3f6; --na-ink:#a4adb8;
+  --c1:#e0245e; --c2:#1f8a5b; --c3:#d97706; --c4:#7c3aed; --c5:#0e7490; --c6:#2563eb; --c7:#0f766e;
+  --ops:#475569;
+  --display:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0f141b; --panel:#171d26; --ink:#e7ecf3; --muted:#9aa6b5; --line:#2a3340;
+    --trunk:#12302a; --trunk-ink:#6fd1a0; --trunk-line:#1f5a45;
+    --card:#33270f; --card-ink:#f1b65a; --card-line:#5a4518;
+    --na:#1b222c; --na-ink:#55606e;
+    --c1:#ff5c8a; --c2:#3fc48a; --c3:#f5a524; --c4:#a98bff; --c5:#3cc3dd; --c6:#6ea0ff; --c7:#3fbfae;
+    --ops:#9aa6b5;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f141b; --panel:#171d26; --ink:#e7ecf3; --muted:#9aa6b5; --line:#2a3340;
+  --trunk:#12302a; --trunk-ink:#6fd1a0; --trunk-line:#1f5a45;
+  --card:#33270f; --card-ink:#f1b65a; --card-line:#5a4518;
+  --na:#1b222c; --na-ink:#55606e;
+  --c1:#ff5c8a; --c2:#3fc48a; --c3:#f5a524; --c4:#a98bff; --c5:#3cc3dd; --c6:#6ea0ff; --c7:#3fbfae;
+  --ops:#9aa6b5;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--display);font-size:13px;line-height:1.45;padding:24px 20px 40px}
+h1{font-size:24px;margin:0 0 4px;font-weight:700;letter-spacing:.2px;text-wrap:balance}
+.sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.sub b{color:var(--ink);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.legend .k{color:var(--muted);margin-right:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
+.chip.trunk{background:var(--trunk);border-color:var(--trunk-line);color:var(--trunk-ink)}
+.chip.card{background:var(--card);border-color:var(--card-line);color:var(--card-ink)}
+.chip.na{background:var(--na);color:var(--na-ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.scroller{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;min-width:1480px;width:100%;font-size:12px}
+thead th{position:sticky;top:0;background:var(--panel);z-index:2;text-align:left;padding:10px 10px;border-bottom:2px solid var(--line);font-weight:700;font-size:13px;vertical-align:bottom}
+thead th .vt{display:block;font-size:11px;font-weight:500;color:#fff;border-radius:6px;padding:3px 8px;margin-bottom:6px;width:fit-content}
+th.l1,td.l1{width:120px;background:var(--panel);position:sticky;left:0;z-index:1;border-right:1px solid var(--line);font-weight:700;vertical-align:top;padding:12px 10px;font-size:13px}
+th.l2,td.l2{width:150px;background:var(--panel);position:sticky;left:120px;z-index:1;border-right:1px solid var(--line);padding:10px;vertical-align:top;color:var(--ink)}
+td{border-bottom:1px solid var(--line);padding:6px;vertical-align:top}
+tr.layer-head td{background:var(--na);color:var(--muted);font-weight:700;padding:8px 10px;font-size:12px;letter-spacing:.3px}
+tr.layer-head td.l1{color:var(--ink)}
+.cell{min-height:52px;border-radius:8px;padding:7px 8px;border:1px solid var(--line);height:100%}
+.cell.trunk{background:var(--trunk);border-color:var(--trunk-line)}
+.cell.card{background:var(--card);border-color:var(--card-line)}
+.cell.na{background:var(--na);border-style:dashed;color:var(--na-ink);text-align:center;padding-top:16px}
+.cell .tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;margin-bottom:4px}
+.cell.trunk .tag{color:var(--trunk-ink)}
+.cell.card .tag{color:var(--card-ink)}
+.cell .t{font-weight:500;line-height:1.35}
+.cell .f{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:4px;word-break:break-all;line-height:1.4}
+.cell .n{font-size:11px;color:var(--muted);margin-top:3px}
+.l2 .f{font-family:var(--mono);font-size:10.5px;color:var(--muted);display:block;margin-top:3px}
+.rail{position:sticky;top:16px;display:flex;flex-direction:column;gap:12px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.box h2{font-size:15px;margin:0 0 10px}
+.box h3{font-size:12px;color:var(--muted);margin:12px 0 6px;font-weight:500;letter-spacing:.3px}
+.item{border-left:4px solid var(--line);padding:6px 10px;margin:6px 0;border-radius:4px;background:var(--bg)}
+.item .nm{font-weight:700;font-size:12.5px}
+.item .nm .pill{font-size:10px;color:#fff;border-radius:5px;padding:1px 6px;margin-right:6px;font-weight:600;vertical-align:1px}
+.item .d{font-size:11.5px;color:var(--muted);margin-top:2px}
+.item .f{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.ok{background:var(--trunk);border:1px solid var(--trunk-line);color:var(--trunk-ink);border-radius:10px;padding:10px 12px;font-size:12px}
+.ok b{display:block;font-size:13px;margin-bottom:3px}
+.foot{color:var(--muted);font-size:11.5px;margin-top:14px;line-height:1.6}
+.foot code,.l2 code{font-family:var(--mono);font-size:10.5px}
+@media (max-width:1100px){.wrap{grid-template-columns:1fr}.rail{position:static}}
+</style>
+</head>
+<body>
+<h1>TT Ads Assistant 能力全景图（9 个 Stage + 运维 × 7 类广告主）</h1>
+<p class="sub">底层：对话主干 9 个 Stage + 运维分支（<b>SKILL.md / routing / build / operate</b>）｜ 中层：策略库 <b>strategies/</b> 给数值、参数文件 <b>ads-products/</b> 给字段 ｜ 上层：7 张客户卡 <b>persona-cards/</b> 决定每类客户在每个 Stage 走哪条路 ｜ 插件 <b>tt-ads-assistant 0.4.2</b>，Skill <b>v3.6</b></p>
+
+<div class="legend">
+  <span class="k">格子含义：</span>
+  <span class="chip trunk"><span class="dot"></span>通用必走（每类客户相同）</span>
+  <span class="chip card"><span class="dot"></span>卡片专属（这类客户自己的产品 / 检查 / 文件）</span>
+  <span class="chip na">不适用 / 跳过</span>
+  <span class="k" style="margin-left:14px">7 类客户卡：</span>
+  <span class="chip"><span class="sw" style="background:var(--c1)"></span>1 TikTok Shop</span>
+  <span class="chip"><span class="sw" style="background:var(--c2)"></span>2 独立站电商</span>
+  <span class="chip"><span class="sw" style="background:var(--c3)"></span>3 非电商网站</span>
+  <span class="chip"><span class="sw" style="background:var(--c4)"></span>4 App 增长</span>
+  <span class="chip"><span class="sw" style="background:var(--c5)"></span>5 内容型 App</span>
+  <span class="chip"><span class="sw" style="background:var(--c6)"></span>6 线索收集</span>
+  <span class="chip"><span class="sw" style="background:var(--c7)"></span>7 品牌触达</span>
+</div>
+
+<div class="wrap">
+<div class="scroller">
+<table>
+<thead>
+<tr>
+  <th class="l1">L1 能力层</th>
+  <th class="l2">L2 步骤 / 能力</th>
+  <th><span class="vt" style="background:var(--c1)">Card 1 · 闭环电商</span>TikTok Shop 卖家</th>
+  <th><span class="vt" style="background:var(--c2)">Card 2 · 开环电商</span>独立站（Shopify 等）</th>
+  <th><span class="vt" style="background:var(--c3)">Card 3 · 非电商网站</span>订阅 / SaaS / 服务 / 金融</th>
+  <th><span class="vt" style="background:var(--c4)">Card 4 · App</span>App 增长</th>
+  <th><span class="vt" style="background:var(--c5)">Card 5 · 内容型 App</span>短剧 / Series / 小游戏</th>
+  <th><span class="vt" style="background:var(--c6)">Card 6 · 线索</span>表单 / 消息 / 电话 / 到店</th>
+  <th><span class="vt" style="background:var(--c7)">Card 7 · 品牌</span>触达 / 观看 / 互动</th>
+</tr>
+</thead>
+<tbody>
+
+<tr class="layer-head"><td class="l1">A 对话主干</td><td class="l2" colspan="8">9 个 Stage，一条消息做一件事；每条回复只读这一步要用的文件</td></tr>
+
+<tr>
+  <td class="l1">Stage 0–2<br>识别</td>
+  <td class="l2">账户 → 澄清 → "你的情况"卡<span class="f">SKILL.md · routing.md</span></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">列账户让用户选；认出开场白里的成交地和目标；出一张卡让用户纠正</div><div class="f">auth_advertiser_get</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">同左；Shopify / Pixel / 商品库 是 Card 2 的识别词</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">同左；注册 / 订阅 / 付费 是识别词</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">同左；安装 / AEO / MMP 是识别词</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">同左；短剧 / Series / 小游戏 是识别词</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">同左；表单 / 咨询 / 没有网站 是识别词</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">同左；触达 / 频次 / TopView 是识别词；说不清要什么的新账户也落到这里</div><div class="f">strategies/newbie-fallback.md</div></div></td>
+</tr>
+
+<tr>
+  <td class="l1">Stage 3<br>盘点</td>
+  <td class="l2">查账户：有什么、缺什么、交叉核对<span class="f">persona card "Check before planning"</span></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="t">店铺授权与 GMV Max 可用性、商品资格、LIVE 身份、推荐 ROI</div><div class="f">gmv_max_store_list_get · store_product_get · gmv_max_bid_recommend_get</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="t">Pixel 购物事件 7 天内是否回传、商品库与 feed、落地页可达</div><div class="f">pixel_list_get · catalog_get · tool_url_validate</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="t">Pixel 注册 / 付费事件、页面可达、行业资质</div><div class="f">pixel_list_get · bc_advertiser_qualification_get</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="t">App 注册、MMP 回传与可优化事件、SKAN</div><div class="f">app_list_get · app_optimization_event_get</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="t">MMP 回传、Growth Max 可用性、Series / 小游戏对象</div><div class="f">app_list_get · minis_get</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="t">已发布的 Instant Form、线索条款、Pixel 表单事件、CRM</div><div class="f">page_get · term_check · crm_list_get</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="t">身份与可授权帖子、R&F 合约、是否符合新账户定义</div><div class="f">identity_get · rf_contract_query_get</div></div></td>
+</tr>
+
+<tr>
+  <td class="l1">Stage 4<br>推荐</td>
+  <td class="l2">目标 + 已有 → 一个产品、两个备选、升级路径<span class="f">persona card 决策表</span></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="t">GMV Max Product（默认）/ LIVE GMV Max；点名 VSA·PSA·LSA 的告知已下线并转 GMV Max</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="t">Smart+ 商品库广告（多 SKU）/ Smart+ 网站转化（默认）/ 无事件先 Traffic 桥接 / VBO</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="t">Smart+ 网站转化：先注册后付费 / Cost Cap / 旅游类 Travel Ads</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="t">Smart+ App：AEO（默认）/ MAI 过渡 / Cost Cap / tROAS · HV</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="t">Growth Max（短剧 / 小游戏 / Series，一题一 campaign）/ 急建时 App AEO 桥接</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="t">Smart+ 线索：Instant Form（默认）/ Web Form / Cost Cap / 消息·电话·多门店 / 汽车 Auto Ads</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="t">Reach（默认）/ Video Views / TopView · Pulse 预约 / 互动 / Consideration / Web Traffic</div></div></td>
+</tr>
+
+<tr>
+  <td class="l1">Stage 5–6<br>方案与素材</td>
+  <td class="l2">方案单 → 找已有素材（三层数量规则）<span class="f">routing.md · build.md</span></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">方案单只给数不给公式；素材先搜账户再问用户</div><div class="n">Shop 可直接用授权帖子 / 商品图</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">同左</div><div class="f">file_video_ad_search · identity_video_get</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">同左</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">同左</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">同左</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">同左；没有表单时先替用户写表单文案</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">同左；Traffic 新账户 ≥6 条含 2 张图</div></div></td>
+</tr>
+
+<tr>
+  <td class="l1">Stage 7<br>建草稿</td>
+  <td class="l2">创建、全部暂停、逐个读回<span class="f">ads-products/ 字段 · strategies/01 落位</span></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="t">GMV Max 即建即投、无暂停态，创建前多一次确认</div><div class="f">ads-products/gmv-max.md</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="f">ads-products/catalog-shopping.md<br>ads-products/web-conversions.md<br>ads-products/smart-plus.md</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="f">ads-products/web-conversions.md<br>ads-products/smart-plus.md</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="f">ads-products/app-promotion.md<br>ads-products/smart-plus.md</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="t">Growth Max 由 MCP 建不了的部分给 Ads Manager 路径</div><div class="f">ads-products/growth-max.md<br>ads-products/app-promotion.md</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="f">ads-products/lead-gen.md<br>ads-products/smart-plus.md</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="f">ads-products/brand-auction.md<br>ads-products/web-traffic.md</div></div></td>
+</tr>
+
+<tr>
+  <td class="l1">Stage 8<br>开启</td>
+  <td class="l2">确认 → 支付与余额 → 上线清单 → 自上而下开启<span class="f">build.md · guardrails.md</span></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">支付卡不看权限直接调；40002 = 卡片内容；Ads Manager 账单页做兜底</div><div class="f">payment_setup_ui</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">同左 + Smart+ 审核面板（宿主能渲染时）</div><div class="f">review_smart_plus_campaign</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">同左 + Smart+ 审核面板</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">同左 + Smart+ 审核面板</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">同左</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">同左 + Smart+ 审核面板</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">同左</div></div></td>
+</tr>
+
+<tr class="layer-head"><td class="l1">B 策略库</td><td class="l2" colspan="8">TikTok 投放 Best Practice playbook（2026-12-02 版）按产品拆分，原文逐字保存；Stage 4 读数、Stage 7 再读字段覆盖</td></tr>
+
+<tr>
+  <td class="l1">数值来源</td>
+  <td class="l2">预算、素材数、时长、出价、优化设置<span class="f">strategies/ · 每个值标来源</span></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="f">strategies/gmv-max.md<br>strategies/gmv-max-sea-beauty-fashion.md</div><div class="n">预算由客单价与推荐 ROI 推出</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="f">strategies/web-conversions.md<br>strategies/smart-plus-shared.md<br>strategies/first-30-days.md</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="f">strategies/web-conversions.md<br>strategies/smart-plus-shared.md<br>strategies/first-30-days.md</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="f">strategies/app-promotion.md<br>strategies/smart-plus-shared.md<br>strategies/first-30-days.md</div></div></td>
+  <td><div class="cell na">playbook 无 Growth Max 规则<br>用系统推荐预算与 ROAS</div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="f">strategies/lead-gen.md<br>strategies/smart-plus-shared.md<br>strategies/first-30-days.md</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="f">strategies/brand-and-web-traffic-newbie.md<br>strategies/web-traffic.md</div><div class="n">新账户按注册地区分档</div></div></td>
+</tr>
+
+<tr>
+  <td class="l1">通用规则</td>
+  <td class="l2">怎么读、写到哪个字段、地区分档、新客兜底<span class="f">优先级：主干 &gt; 策略数值 &gt; 新客兜底</span></td>
+  <td colspan="7"><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="f">strategies/00-how-to-use.md（接线与三个"新"的定义）· 01-where-to-write-settings.md（字段落位、预算计算、草稿状态、数量上限）· country-region.md（注册国家 → NA / EUI / METAP / LATAM / APAC）· newbie-fallback.md（说不清要什么的新账户：有 URL 走 Traffic，没有走 Reach / Video Views）· examples.md</div></div></td>
+</tr>
+
+<tr class="layer-head"><td class="l1">C 运维分支</td><td class="l2" colspan="8">已在跑的广告：读报表 → 诊断卡 → 一次只做一个动作 → 确认后复查（operate.md · operate-aos.md）</td></tr>
+
+<tr>
+  <td class="l1">诊断</td>
+  <td class="l2">7 天 vs 30 天、素材衰减、审核、余额、基准、受众<span class="f">operate.md Step 1–2</span></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">GMV Max 报表与 ROI 诊断；不因 ROAS 短期下探就降目标</div><div class="f">gmv_max_report_get</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">Pixel 回传与商品库健康是首查项</div><div class="f">report_integrated_get</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">事件回传、注册→付费切换时机</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">MMP 回传、首次激活定义、AEO 切换门槛</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">同 App，按题目看</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">先看表单问了什么、线索质量抽样、CRM 回传</div><div class="f">page_field_get · lead_get</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">触达进度、频次、VTR</div></div></td>
+</tr>
+
+<tr>
+  <td class="l1">AOS 诊断 agent</td>
+  <td class="l2">TikTok 自有诊断：根因 + 建议，自己不改任何东西<span class="f">operate-aos.md · 5 种 issue_type（草案 7 种，按 schema 门控）</span></td>
+  <td><div class="cell na">不适用<br>闭环电商走自己的诊断顺序</div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>固定步骤</span><div class="t">标准竞价 campaign 必调；Smart+ 对象不覆盖</div><div class="f">tiktok_ads_diagnosis_agent</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>固定步骤</span><div class="t">同左</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>固定步骤</span><div class="t">同左</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>固定步骤</span><div class="t">同左</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>固定步骤</span><div class="t">同左</div></div></td>
+  <td><div class="cell na">不适用<br>R&F 与品牌触达</div></td>
+</tr>
+
+<tr>
+  <td class="l1">动作</td>
+  <td class="l2">加预算 ≤30% / 换素材 / 改出价 / 扩受众 / 申诉 / 充值 / 自动规则<span class="f">operate.md Step 3</span></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="t">调 ROI 目标与预算不同时改；Promotion Days</div><div class="f">campaign_gmv_max_update</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">通用动作表</div><div class="f">adgroup_budget_update · ad_status_update</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">通用动作表</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">通用动作表；MAI → AEO 切换</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">通用动作表</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="t">导出线索：先定存储地区（us / eu / other）再建任务，一区一任务，默认只给数量</div><div class="f">page_lead_task_create · page_lead_task_download</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>卡片专属</span><div class="t">频次上限、预约类改期走合约</div></div></td>
+</tr>
+
+<tr class="layer-head"><td class="l1">D 连接器与卡片</td><td class="l2" colspan="8">插件自带 2 个远程 MCP；3 张 UI 卡宿主能渲染就用，不能就走文字路径，卡片出现不等于事情做完</td></tr>
+
+<tr>
+  <td class="l1">MCP</td>
+  <td class="l2">tiktok-ads<span class="f">business-api.tiktok.com/open_mcp/tt-ads-mcp-flat</span><br>tiktok-ads-leads<span class="f">biz-api.tiktok.com/open_mcp/tt-ads-lead-multi-regions-mcp</span></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>tiktok-ads</span><div class="t">账户、店铺、GMV Max、报表</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>tiktok-ads</span><div class="t">Pixel、商品库、Smart+、标准 campaign</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>tiktok-ads</span><div class="t">同左</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>tiktok-ads</span><div class="t">App、MMP 事件、Smart+</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>tiktok-ads</span><div class="t">Growth Max 读取、App</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>两个都用</span><div class="t">tiktok-ads 建投；tiktok-ads-leads 按地区导出线索（主 MCP 同名工具只能拿 other 地区）</div></div></td>
+  <td><div class="cell trunk"><span class="tag"><span class="dot"></span>tiktok-ads</span><div class="t">R&F 合约、竞价品牌目标</div></div></td>
+</tr>
+
+<tr>
+  <td class="l1">UI 卡</td>
+  <td class="l2">支付卡 · 身份连接二维码 · Smart+ 审核面板<span class="f">build.md "UI tools"</span></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>支付 + 身份</span><div class="t">LIVE 无身份时出身份连接卡</div><div class="f">payment_setup_ui · tiktok_identity_connect_ui</div></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>支付 + 审核面板</span></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>支付 + 审核面板</span></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>支付 + 审核面板</span></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>支付</span></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>支付 + 审核面板</span></div></td>
+  <td><div class="cell card"><span class="tag"><span class="dot"></span>支付 + 身份</span><div class="t">投自己帖子（Spark）需帖子授权</div></div></td>
+</tr>
+
+<tr class="layer-head"><td class="l1">E 守则</td><td class="l2" colspan="8">guardrails.md：7 条硬限制 + 执行规则 + 上线清单，Stage 7 前必读，全程生效</td></tr>
+<tr>
+  <td class="l1">硬限制</td>
+  <td class="l2">对所有卡相同</td>
+  <td colspan="7"><div class="cell trunk"><span class="tag"><span class="dot"></span>通用必走</span><div class="t">默认暂停创建，用户说"开"才开启；预算只算一次，每次 ≤30%、间隔 2 天；学习期 7 天 / 50 个事件内不改目标、受众、出价；读回后才报状态；限额不是建议；激励只说条件不承诺；线索是个人数据，默认只给数量，迁移到 BC 需明确确认；部分失败保留已建对象，删或续由用户定；每次对话首回检查版本，发现新版本一句话提示 GitHub 链接</div></div></td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<aside class="rail">
+  <div class="box">
+    <h2>组件索引（插件 0.4.2 · Skill v3.6）</h2>
+    <h3>一、插件 tt-ads-assistant</h3>
+    <div class="item" style="border-color:var(--ops)"><div class="nm">.claude-plugin/plugin.json · .mcp.json</div><div class="d">版本号、2 个远程 MCP；每次发布升版本号，否则客户端拉不到更新</div></div>
+    <div class="item" style="border-color:var(--ops)"><div class="nm">README · CHANGELOG · GitHub Release</div><div class="d">安装、更新、自动更新开关、Data and safety；Release 附独立 skill zip</div></div>
+
+    <h3>二、Skill 主干（7 个文件 + VERSION）</h3>
+    <div class="item" style="border-color:var(--trunk-ink)"><div class="nm">SKILL.md</div><div class="d">触发描述、9 个 Stage、怎么说话、分流、版本检查</div></div>
+    <div class="item" style="border-color:var(--trunk-ink)"><div class="nm">routing.md · build.md</div><div class="d">识别 7 类客户与再路由 ｜ Stage 6–8、UI 卡规则、支付卡三种结果</div></div>
+    <div class="item" style="border-color:var(--trunk-ink)"><div class="nm">operate.md · operate-aos.md</div><div class="d">运维四步 ｜ AOS 字段、issue_type 映射、会话规则</div></div>
+    <div class="item" style="border-color:var(--trunk-ink)"><div class="nm">guardrails.md · glossary.md</div><div class="d">硬限制与上线清单 ｜ 术语对客户怎么说</div></div>
+
+    <h3>三、7 张客户卡 persona-cards/</h3>
+    <div class="item" style="border-color:var(--c1)"><div class="nm"><span class="pill" style="background:var(--c1)">1</span>TikTok Shop 卖家</div><div class="d">GMV Max Product / LIVE；手动 Shop Ads 已下线</div></div>
+    <div class="item" style="border-color:var(--c2)"><div class="nm"><span class="pill" style="background:var(--c2)">2</span>独立站电商</div><div class="d">Smart+ 商品库 / 网站转化、Traffic 桥接、VBO</div></div>
+    <div class="item" style="border-color:var(--c3)"><div class="nm"><span class="pill" style="background:var(--c3)">3</span>非电商网站</div><div class="d">注册→付费、Cost Cap、Travel Ads</div></div>
+    <div class="item" style="border-color:var(--c4)"><div class="nm"><span class="pill" style="background:var(--c4)">4</span>App 增长</div><div class="d">AEO / MAI / Cost Cap / tROAS，MMP 先行</div></div>
+    <div class="item" style="border-color:var(--c5)"><div class="nm"><span class="pill" style="background:var(--c5)">5</span>内容型 App</div><div class="d">Growth Max 短剧 / 小游戏 / Series</div></div>
+    <div class="item" style="border-color:var(--c6)"><div class="nm"><span class="pill" style="background:var(--c6)">6</span>线索收集</div><div class="d">Instant Form / Web Form、按地区导出线索</div></div>
+    <div class="item" style="border-color:var(--c7)"><div class="nm"><span class="pill" style="background:var(--c7)">7</span>品牌触达</div><div class="d">Reach / Video Views / R&F、新客 Traffic 兜底</div></div>
+
+    <h3>四、参数与策略</h3>
+    <div class="item" style="border-color:var(--card-ink)"><div class="nm">ads-products/ · 9 个参数文件</div><div class="f">gmv-max · catalog-shopping · web-conversions · web-traffic · smart-plus · app-promotion · growth-max · lead-gen · brand-auction</div></div>
+    <div class="item" style="border-color:var(--card-ink)"><div class="nm">strategies/ · 14 个策略文件</div><div class="f">00-how-to-use · 01-where-to-write-settings · country-region · newbie-fallback · first-30-days · smart-plus-shared · web-conversions · web-traffic · app-promotion · lead-gen · gmv-max · gmv-max-sea-beauty-fashion · brand-and-web-traffic-newbie · examples</div></div>
+
+    <div class="ok" style="margin-top:12px"><b>覆盖校验：7 类客户 × 9 个 Stage + 运维全覆盖</b>每类客户在 Stage 3、4、7 和策略库都有专属格子；AOS 覆盖 Card 2–6 的标准 campaign；线索 MCP 只服务 Card 6；3 张 UI 卡按卡分配；守则对 7 卡一致。</div>
+  </div>
+</aside>
+</div>
+
+<p class="foot">注：格子里的工具名是该步骤的代表调用，不是全部；"同左"表示与 Card 1 格子相同的通用规则。Card 5 的 Growth Max 没有 playbook 数值，是唯一的"不适用"策略格。两个 MCP 中重名的工具（ad_get、adgroup_get、page_get 等）一律用 tiktok-ads 的版本，只有带 <code>lead_region</code> 参数的线索任务工具用 tiktok-ads-leads。</p>
+</body>
+</html>
